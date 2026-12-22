@@ -1,0 +1,85 @@
+{
+  "registered_at": "2026-12-01 12:35:27",
+  "rule": "lowest hold-out MAE; within 2% -> lower CV MAE std, then fewer models",
+  "candidates": [
+    {
+      "name": "CatBoost",
+      "spec": {
+        "type": "single",
+        "learner": "CatBoost",
+        "form": "mm",
+        "params": {}
+      },
+      "cv_MAE_mean": 4.152769845521195,
+      "cv_MAE_std": 0.651626904171954,
+      "cv_RMSE_mean": 6.5522955946649954,
+      "cv_RMSE_std": 0.9943490039883268,
+      "cv_R2_mean": 0.9752435043820803,
+      "cv_R2_std": 0.006978352924539923,
+      "cv_MedAE_mean": 2.6433236517299497,
+      "cv_MedAE_std": 0.24911457027397776,
+      "cv_MAPE_%_mean": 5.610488544692275,
+      "cv_MAPE_%_std": 0.6645701075159831,
+      "seconds": 18.9
+    },
+    {
+      "name": "ExtraTrees",
+      "spec": {
+        "type": "single",
+        "learner": "ExtraTrees",
+        "form": "mm",
+        "params": {
+          "max_features": 0.7322370567394015,
+          "min_samples_leaf": 2,
+          "n_estimators": 321
+        }
+      },
+      "cv_MAE_mean": 4.236497035281504,
+      "cv_MAE_std": 0.6050919722186262,
+      "cv_RMSE_mean": 6.426486626092533,
+      "cv_RMSE_std": 1.0082623602581615,
+      "cv_R2_mean": 0.9761616677026621,
+      "cv_R2_std": 0.00681769868608162,
+      "cv_MedAE_mean": 2.7232210290133603,
+      "cv_MedAE_std": 0.16673743107374636,
+      "cv_MAPE_%_mean": 5.667740284779531,
+      "cv_MAPE_%_std": 0.7413510708765901,
+      "seconds": 11.3
+    },
+    {
+      "name": "Mean ensemble",
+      "spec": {
+        "type": "mean",
+        "members": [
+          {
+            "type": "single",
+            "learner": "CatBoost",
+            "form": "mm",
+            "params": {}
+          },
+          {
+            "type": "single",
+            "learner": "ExtraTrees",
+            "form": "mm",
+            "params": {
+              "max_features": 0.7322370567394015,
+              "min_samples_leaf": 2,
+              "n_estimators": 321
+            }
+          }
+        ]
+      },
+      "cv_MAE_mean": 4.046617099156025,
+      "cv_MAE_std": 0.5748866869815294,
+      "cv_RMSE_mean": 6.301867788835875,
+      "cv_RMSE_std": 0.8727672677409852,
+      "cv_R2_mean": 0.9771888143896229,
+      "cv_R2_std": 0.005397457058973771,
+      "cv_MedAE_mean": 2.539602114684608,
+      "cv_MedAE_std": 0.17728629678637126,
+      "cv_MAPE_%_mean": 5.431000650956707,
+      "cv_MAPE_%_std": 0.6178345044644289,
+      "seconds": 30.3
+    }
+  ]
+}

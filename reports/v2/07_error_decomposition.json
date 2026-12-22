@@ -1,0 +1,99 @@
+{
+  "finalist": "S|et|F3|T2",
+  "caveat": "full-vs-filtered differences also reflect a change of evaluated population and difficulty.\nNote: the finalist here uses its final hyper-parameters (tuned on the whole training split), so its CV\nnumbers in this stage are mildly optimistic and are used only for relative decomposition.",
+  "repeatability": {
+    "rows": 787,
+    "mape_vs_cell_median": 0.538225982557614,
+    "definition": "rows sharing size, load%, pressure and campaign reference"
+  },
+  "multi_campaign_cells": {
+    "rows": 360,
+    "mape_vs_cell_median": 1.5619329905433965
+  },
+  "cells_containing_flagged_rows": {
+    "rows": 182,
+    "mape_vs_cell_median": 5.985664191117528
+  },
+  "finalist_group_cv_by_category": {
+    "all": {
+      "rows": 2502,
+      "mape": 2.0532212086375052
+    },
+    "flagged_load_inconsistent": {
+      "rows": 91,
+      "mape": 5.4258766992032665
+    },
+    "unflagged_in_multi_campaign_cell": {
+      "rows": 360,
+      "mape": 2.4095493440704723
+    },
+    "unflagged_single_campaign_cell": {
+      "rows": 2051,
+      "mape": 1.8410370163423553
+    },
+    "size_has_multiple_campaigns": {
+      "rows": 1354,
+      "mape": 2.3469646123085166
+    },
+    "size_single_campaign": {
+      "rows": 1148,
+      "mape": 1.7067677516945179
+    }
+  },
+  "finalist_group_cv_fold_mape": {
+    "mean": 2.039280085338383,
+    "std": 0.38539887082605645
+  },
+  "qa_training_variant_cv": {
+    "all_rows": {
+      "mape": 2.039280085338383,
+      "mape_consistent": 1.9087338661265214
+    },
+    "qa_filtered": {
+      "mape": 2.1411553327344586,
+      "mape_consistent": 1.9571926918298195
+    },
+    "paired_delta_filtered_minus_all": {
+      "mean": 0.10187524739607635,
+      "std": 0.05894570562630532
+    },
+    "selected_training_variant": "all_rows"
+  },
+  "leaky_row_kfold_diagnostic": {
+    "mape": 1.8207618041051348,
+    "label": "LEAKY diagnostic (same tyre sizes in train and validation) - not a performance estimate"
+  },
+  "generalisation_gap_pp": 0.23245940453237046,
+  "error_vs_od_distance_mm": {
+    "<=5": {
+      "mape": 1.784289633688859,
+      "n": 4592
+    },
+    "5-15": {
+      "mape": 2.4121646683225753,
+      "n": 1801
+    },
+    "15-30": {
+      "mape": 3.018987908045104,
+      "n": 825
+    },
+    "30-60": {
+      "mape": 1.6694021824972387,
+      "n": 183
+    },
+    ">60": {
+      "mape": 0.7385352661972505,
+      "n": 105
+    }
+  },
+  "cv_od_extrapolation": {
+    "rows_x_folds_ood": 147,
+    "mape_ood": 0.6100845753676698,
+    "mape_in_range": 2.082048642404412
+  },
+  "small_od_groups_cv": {
+    "n_groups": 2,
+    "mape_mean": 0.7653435097839856,
+    "note": "groups below the next-smallest OD; evidence for small-OD extrapolation"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "split_sha256": "afeaba4561b903e17417b5367c1d041ecab5bf00b0d53ae05497ce88cab74994",
+  "accepted_seed": 3,
+  "relaxed_constraints": [
+    "c_if_vf_both_sides"
+  ],
+  "constraint_checks": {
+    "a_row_share": true,
+    "b_all_quintiles": true,
+    "c_if_vf_both_sides": false,
+    "d_extremes_in_train": true
+  },
+  "train": {
+    "rows": 2502,
+    "groups": 95,
+    "components": 72,
+    "od_range": [
+      626.0,
+      2172.0
+    ]
+  },
+  "holdout": {
+    "rows": 599,
+    "row_share": 0.1932,
+    "groups": 23,
+    "components": 18,
+    "od_range": [
+      748.0,
+      2089.0
+    ],
+    "qa_consistent_rows": 575,
+    "qa_consistent_coverage_pct": 95.99,
+    "rows_in_multi_campaign_sizes": 358,
+    "ood_rows": 21,
+    "ood_by_feature": {
+      "outer_dia_(mm)": 0,
+      "section_width_(mm)": 0,
+      "measured_aspect_ratio": 21,
+      "pressure_psi": 0,
+      "load_percent": 0,
+      "relative_inflation": 0
+    },
+    "flexion_classes": [
+      "STD"
+    ]
+  },
+  "train_qa_flagged_rows": 91,
+  "cv_folds": {
+    "size_seed0": [
+      416,
+      476,
+      423,
+      566,
+      621
+    ],
+    "size_seed1": [
+      461,
+      441,
+      702,
+      552,
+      346
+    ],
+    "size_seed2": [
+      426,
+      435,
+      391,
+      724,
+      526
+    ],
+    "component_seed0": [
+      515,
+      638,
+      438,
+      435,
+      476
+    ]
+  },
+  "applicability_domain_note": "Min-OD (626 mm) and max-OD components are forced into training, so the holdout cannot measure extrapolation beyond the training OD range; small-OD extrapolation evidence comes from CV folds (where those groups are held out) and is reported separately.",
+  "disclosure": "All groups were seen in earlier project iterations; no new-holdout group influences any selection in this round. The legacy GroupShuffleSplit test set is reported only for continuity."
+}

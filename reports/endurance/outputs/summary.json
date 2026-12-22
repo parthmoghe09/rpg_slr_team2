@@ -1,0 +1,160 @@
+{
+  "audit": {
+    "historical rows": 805,
+    "matched to original Row ID": 805,
+    "Size identical": 1.0,
+    "Tyre OD identical": 1.0,
+    "Observed Hours = original Total Duration": 1.0,
+    "original rows not in clean file": 29,
+    "development tests": 642,
+    "development Sizes": 214,
+    "hold-out tests": 163,
+    "hold-out Sizes": 54,
+    "demo (new product) tests": 8,
+    "protocol x result": {
+      "FAIL": {
+        "A: Load step-up at 20 km/h": 38,
+        "B: Speed step-up at ~135% load": 2,
+        "C: Cyclic 120% load, 10/30 km/h": 23,
+        "D: Other / non-standard": 26
+      },
+      "PASS": {
+        "A: Load step-up at 20 km/h": 528,
+        "B: Speed step-up at ~135% load": 147,
+        "C: Cyclic 120% load, 10/30 km/h": 12,
+        "D: Other / non-standard": 29
+      }
+    },
+    "duration by protocol (median h)": {
+      "A: Load step-up at 20 km/h": 95.0,
+      "B: Speed step-up at ~135% load": 86.42,
+      "C: Cyclic 120% load, 10/30 km/h": 90.85,
+      "D: Other / non-standard": 35.1
+    },
+    "final load missing (historical)": 0
+  },
+  "report": {
+    "Total Duration (hrs)": {
+      "selected": "Extra Trees",
+      "tuned_params": null,
+      "cv": {
+        "model": "Extra Trees",
+        "cv_MAE": 22.401616263454663,
+        "cv_RMSE": 31.781604212274257,
+        "cv_R2": 0.17832242481475147,
+        "cv_MedAE": 14.465449638888881,
+        "cv_MAPE_%": 50.9024996303592,
+        "cv_MAE_failed_tests": 29.281401090928437,
+        "cv_MAE_std": 2.9359761870243877,
+        "cv_R2_std": 0.11845875365297605,
+        "tuned": "fixed",
+        "seconds": 8.2
+      },
+      "best_baseline": "Baseline: median per protocol family",
+      "baseline_cv_MAE": 22.561794191003763,
+      "holdout": {
+        "MAE": 17.06527320179777,
+        "RMSE": 23.47501477696228,
+        "R2": 0.38395817443475355,
+        "MedAE": 12.559517529761948,
+        "MAPE_%": 25.031690241141625,
+        "MAE_failed_tests": 29.567370910607682
+      },
+      "holdout_baseline": {
+        "MAE": 19.470858895705526,
+        "RMSE": 30.75297277265774,
+        "R2": -0.0572377408408542,
+        "MedAE": 6.234999999999999,
+        "MAPE_%": 25.295842596293504,
+        "MAE_failed_tests": 44.03750000000001
+      },
+      "holdout_by_protocol": {
+        "A: Load step-up at 20 km/h": {
+          "tests": 114,
+          "MAE": 17.74,
+          "mean_actual": 103.34
+        },
+        "B: Speed step-up at ~135% load": {
+          "tests": 31,
+          "MAE": 8.79,
+          "mean_actual": 80.83
+        },
+        "C: Cyclic 120% load, 10/30 km/h": {
+          "tests": 13,
+          "MAE": 20.59,
+          "mean_actual": 73.91
+        },
+        "D: Other / non-standard": {
+          "tests": 5,
+          "MAE": 43.85,
+          "mean_actual": 26.17
+        }
+      },
+      "derived_95h_decision_holdout": {
+        "tests": 163,
+        "observed >=95 & predicted PASS": 71,
+        "observed >=95 & predicted FAIL": 20,
+        "observed <95 & predicted FAIL": 60,
+        "observed <95 & predicted PASS": 12,
+        "recorded failures predicted FAIL": "21/22"
+      }
+    },
+    "Final Stage Load (kg)": {
+      "selected": "Random Forest (ratio to rated load)",
+      "tuned_params": null,
+      "cv": {
+        "model": "Random Forest (ratio to rated load)",
+        "cv_MAE": 478.40544688306403,
+        "cv_RMSE": 749.0010990967472,
+        "cv_R2": 0.9457335246238253,
+        "cv_MedAE": 288.5884902129784,
+        "cv_MAPE_%": 7.922798645274138,
+        "cv_MAE_failed_tests": 566.5231146444611,
+        "cv_MAE_std": 74.07551592525579,
+        "cv_R2_std": 0.02034906616364923,
+        "tuned": "fixed",
+        "seconds": 13.4
+      },
+      "best_baseline": "Baseline: rated load x median ratio per protocol",
+      "baseline_cv_MAE": 570.6000833295674,
+      "holdout": {
+        "MAE": 322.2570485478394,
+        "RMSE": 466.5226310860342,
+        "R2": 0.9839669930061814,
+        "MedAE": 185.71704678326205,
+        "MAPE_%": 5.030386947365948,
+        "MAE_failed_tests": 555.3912261528163
+      },
+      "holdout_baseline": {
+        "MAE": 303.6437169448825,
+        "RMSE": 539.2196393355501,
+        "R2": 0.9785809131102372,
+        "MedAE": 92.73395061728388,
+        "MAPE_%": 4.754779083895873,
+        "MAE_failed_tests": 189.68439674523015
+      },
+      "holdout_by_protocol": {
+        "A: Load step-up at 20 km/h": {
+          "tests": 114,
+          "MAE": 371.1,
+          "mean_actual": 6280.51
+        },
+        "B: Speed step-up at ~135% load": {
+          "tests": 31,
+          "MAE": 38.35,
+          "mean_actual": 5626.77
+        },
+        "C: Cyclic 120% load, 10/30 km/h": {
+          "tests": 13,
+          "MAE": 316.87,
+          "mean_actual": 11100.0
+        },
+        "D: Other / non-standard": {
+          "tests": 5,
+          "MAE": 982.95,
+          "mean_actual": 11100.0
+        }
+      }
+    }
+  }
+}

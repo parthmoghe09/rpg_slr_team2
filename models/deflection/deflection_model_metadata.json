@@ -1,0 +1,229 @@
+{
+  "target": "Deflection (mm)",
+  "unit": "mm",
+  "selected": "Mean ensemble",
+  "spec": {
+    "type": "mean",
+    "members": [
+      {
+        "type": "single",
+        "learner": "CatBoost",
+        "form": "mm",
+        "params": {}
+      },
+      {
+        "type": "single",
+        "learner": "ExtraTrees",
+        "form": "mm",
+        "params": {
+          "max_features": 0.7322370567394015,
+          "min_samples_leaf": 2,
+          "n_estimators": 321
+        }
+      }
+    ]
+  },
+  "features_numeric": [
+    "Nominal Section Width (mm)",
+    "Aspect Ratio",
+    "LI 1",
+    "LI 2",
+    "Ply Rating (num)",
+    "Tyre Weight D&D Spec. (kg)",
+    "Tyre Weight Plant Spec. (kg)",
+    "Drum Set",
+    "Bead Width BW (Layout, mm)",
+    "Toe to Toe Width (Layout, mm)",
+    "Under Tread Centre UT (Layout, mm)",
+    "Under Tread Shoulder UT1 (Layout, mm)",
+    "Rubber Centre AA (Layout, mm)",
+    "Rubber Shoulder C1 (Layout, mm)",
+    "Rubber Off-Shoulder C2 (Layout, mm)",
+    "Rubber Off-Shoulder C3 (Layout, mm)",
+    "Rubber Off-Shoulder C4 (Layout, mm)",
+    "Rubber Off-Shoulder C5 (Layout, mm)",
+    "Rubber Off-Shoulder C6 (Layout, mm)",
+    "Rubber RCL F1 (Layout, mm)",
+    "Rubber SW F (Layout, mm)",
+    "Carcass Centre M (Layout, mm)",
+    "Carcass Shoulder M1 (Layout, mm)",
+    "Carcass Section Width M2 (Layout, mm)",
+    "Total Centre (Layout, mm)",
+    "Total Shoulder (Layout, mm)",
+    "Total SW (Layout, mm)",
+    "Breaker Width #1 (Layout, mm)",
+    "Breaker Width #2 (Layout, mm)",
+    "Cured Mat Under Bead (Layout, mm)",
+    "Turn-up Height Ply1 Q1 (Layout, mm)",
+    "Turn-up Height Ply2 Q2 (Layout, mm)",
+    "Turn-up Height Ply3 Q3 (Layout, mm)",
+    "Flipper Height 1 (Layout, mm)",
+    "Chaffer Height 1 (Layout, mm)",
+    "Ply IP Angle (deg) (Spec)",
+    "Ply IP EPI (Spec)",
+    "Ply OP Angle (deg) (Spec)",
+    "Ply OP EPI (Spec)",
+    "Breaker Angle (deg) (Spec)",
+    "Breaker EPI (Spec)",
+    "Ply IP Cord EPI",
+    "Ply OP Cord EPI",
+    "Qty of Plies",
+    "Breaker Cord EPI",
+    "Qty of Breakers",
+    "Bead Wire Strands (W)",
+    "Bead Wire Turns (T)",
+    "Ply IP Cord Denier (num)",
+    "Ply OP Cord Denier (num)",
+    "Weight (kgf)",
+    "Tyre OD (mm)",
+    "Width (mm)",
+    "Sec. Height (mm)",
+    "Hardness Tread",
+    "Hardness SW",
+    "Rim Width (in)",
+    "Rim Diameter (in)",
+    "Pressure (PSI)",
+    "Load 100% (kgf)",
+    "Load %",
+    "Force (kgf)",
+    "FE log Force",
+    "FE log Pressure",
+    "FE Load-to-inflation",
+    "FE Force per Pressure",
+    "FE Load100 per Pressure",
+    "FE Section Ratio (H/W)",
+    "FE Rim Width Ratio",
+    "FE Geometric Section Height",
+    "FE Carcass Strength Index",
+    "FE Weight per Envelope"
+  ],
+  "features_categorical": [
+    "Tyre Type",
+    "VF/IF",
+    "CHO/CFO/NRO",
+    "SS 1",
+    "SS 2",
+    "TL/TT",
+    "Belt Type",
+    "Construction Turn-up (U)",
+    "Construction Turn-down (D)",
+    "Construction Breaker / Belt (B)",
+    "Breaker Cord Type",
+    "Tread Compound Code",
+    "Rim Code",
+    "Breaker Cord Family",
+    "Size Format"
+  ],
+  "excluded": {
+    "Row ID": "identifier",
+    "Size": "validation group key (components kept as Nominal Section Width, Aspect Ratio, Rim Diameter)",
+    "S.L.R. (mm)": "forbidden; = OD/2 - deflection",
+    "Radial Stiffness (kgf/mm)": "= Force / deflection",
+    "Deflection %": "= deflection / Sec. Height",
+    "Static Load (kgf)": "not the applied force; encodes the sweep's maximum force (other load steps)",
+    "Ply IP Cord (Denier)": "text duplicate of the numeric denier",
+    "Ply OP Cord (Denier)": "text duplicate of the numeric denier",
+    "Breaker Cord (Denier / Steel construction)": "replaced by normalised Breaker Cord Family",
+    "Type (TL/TT)": "duplicate of TL/TT"
+  },
+  "engineered": {
+    "FE log Force": [
+      "ln(Force)",
+      "power-law response: deflection ~ a x Force^b is linear in logs"
+    ],
+    "FE log Pressure": [
+      "ln(Pressure)",
+      "inflation stiffness enters multiplicatively"
+    ],
+    "FE Load-to-inflation": [
+      "Force x 9.81 / (Pressure x 6895 x sqrt(Width x OD) x 1e-6)",
+      "Rhyne-type footprint term: load carried relative to air pressure x characteristic area"
+    ],
+    "FE Force per Pressure": [
+      "Force / Pressure",
+      "load per unit inflation (contact-area proxy)"
+    ],
+    "FE Load100 per Pressure": [
+      "Load 100% / Pressure",
+      "rated load per psi"
+    ],
+    "FE Section Ratio (H/W)": [
+      "Sec. Height / Width",
+      "measured aspect ratio; taller sections deflect more"
+    ],
+    "FE Rim Width Ratio": [
+      "Rim Width x 25.4 / Width",
+      "rim-to-section fit"
+    ],
+    "FE Geometric Section Height": [
+      "(OD - Rim Diameter x 25.4) / 2",
+      "section height implied by OD and rim"
+    ],
+    "FE Carcass Strength Index": [
+      "Qty of Plies x mean(IP EPI x IP denier, OP EPI x OP denier) / 1000",
+      "cord strength in the carcass"
+    ],
+    "FE Weight per Envelope": [
+      "Tyre Weight D&D Spec / (OD x Width x Sec. Height) x 1e9",
+      "material density of the build"
+    ]
+  },
+  "group_key": "Size",
+  "development": {
+    "rows": 8200,
+    "sizes": 149
+  },
+  "holdout": {
+    "rows": 2096,
+    "sizes": 38,
+    "bias_sizes": 3
+  },
+  "holdout_metrics": {
+    "MAE": 5.063869782050154,
+    "RMSE": 7.178236315403137,
+    "R2": 0.9760613082684395,
+    "MedAE": 3.5468848708367204,
+    "MAPE_%": 5.6344025758806575
+  },
+  "holdout_by_type": {
+    "Bias": {
+      "rows": 468.0,
+      "MAE": 6.86,
+      "MAPE_%": 6.938,
+      "mean_residual": 4.862
+    },
+    "Radial": {
+      "rows": 1628.0,
+      "MAE": 4.548,
+      "MAPE_%": 5.26,
+      "mean_residual": 1.103
+    }
+  },
+  "cv": {
+    "cv_MAE_mean": 4.046617099156025,
+    "cv_MAE_std": 0.5748866869815294,
+    "cv_RMSE_mean": 6.301867788835875,
+    "cv_RMSE_std": 0.8727672677409852,
+    "cv_R2_mean": 0.9771888143896229,
+    "cv_R2_std": 0.005397457058973771,
+    "cv_MedAE_mean": 2.539602114684608,
+    "cv_MedAE_std": 0.17728629678637126,
+    "cv_MAPE_%_mean": 5.431000650956707,
+    "cv_MAPE_%_std": 0.6178345044644289
+  },
+  "physical_consistency": {
+    "observed_sweeps_monotone_share": 1.0,
+    "dense_curve_monotone_share": 1.0
+  },
+  "versions": {
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.49.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "seed": 42,
+  "usage": "joblib.load -> .predict(DataFrame) with the cleaned columns of d1 (data_clean/deflection_clean.csv) after dmodels.add_features(); extra columns are ignored."
+}

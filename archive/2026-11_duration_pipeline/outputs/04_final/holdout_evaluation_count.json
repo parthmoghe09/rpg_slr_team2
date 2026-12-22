@@ -1,0 +1,5 @@
+{
+  "count": 2,
+  "last_run": "2026-11-02 09:16:41",
+  "note": "Number of times the hold-out has been scored. Re-running reproduces identical numbers (fixed seeds and a shortlist frozen in step 3); it must not be used to iterate on models."
+}

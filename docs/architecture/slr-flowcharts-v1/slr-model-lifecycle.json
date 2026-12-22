@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "CEAT SLR - Model Registry, Selection and Promotion Lifecycle",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-model-lifecycle.html"
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Registry + selection path"
+    },
+    {
+      "id": "manual",
+      "label": "Promotion (manual, not built)"
+    },
+    {
+      "id": "boot",
+      "label": "API process start"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal outcomes"
+    }
+  ],
+  "states": [
+    {
+      "id": "trained",
+      "type": "start",
+      "label": "Artifact saved",
+      "sublabel": "joblib .pkl",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "registered",
+      "type": "active",
+      "label": "Registered",
+      "sublabel": "model_registry.json",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "requested",
+      "type": "active",
+      "label": "Select request",
+      "sublabel": "POST /models/select",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "checked",
+      "type": "decision",
+      "label": "Servable check",
+      "sublabel": "SERVABLE_MODEL_IDS",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "served",
+      "type": "success",
+      "label": "Served",
+      "sublabel": "model-tuned-rf",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "startup",
+      "type": "start",
+      "label": "API startup",
+      "sublabel": "load_active_model",
+      "lane": "boot",
+      "col": 4
+    },
+    {
+      "id": "promote",
+      "type": "waiting",
+      "label": "Code change",
+      "sublabel": "edit id set + loader",
+      "lane": "manual",
+      "col": 4,
+      "tag": "not automated"
+    },
+    {
+      "id": "archived",
+      "type": "failure",
+      "label": "Not loadable",
+      "sublabel": "9 files missing",
+      "lane": "terminal",
+      "col": 1
+    },
+    {
+      "id": "rejected",
+      "type": "failure",
+      "label": "400 rejected",
+      "sublabel": "missing or unservable",
+      "lane": "terminal",
+      "col": 3
+    },
+    {
+      "id": "not_loaded",
+      "type": "failure",
+      "label": "Model not loaded",
+      "sublabel": "predict returns 500",
+      "lane": "terminal",
+      "col": 4
+    }
+  ],
+  "transitions": [
+    {
+      "from": "trained",
+      "to": "registered",
+      "label": "entry",
+      "variant": "emphasis"
+    },
+    {
+      "from": "registered",
+      "to": "requested",
+      "label": "UI Select",
+      "variant": "emphasis"
+    },
+    {
+      "from": "requested",
+      "to": "checked",
+      "label": "model_id",
+      "variant": "emphasis"
+    },
+    {
+      "from": "checked",
+      "to": "served",
+      "label": "in set",
+      "variant": "emphasis"
+    },
+    {
+      "from": "checked",
+      "to": "rejected",
+      "label": "not in set",
+      "variant": "security"
+    },
+    {
+      "from": "registered",
+      "to": "archived",
+      "label": "no file",
+      "variant": "dashed"
+    },
+    {
+      "from": "startup",
+      "to": "served",
+      "label": "pkl found",
+      "variant": "emphasis",
+      "route": "right-channel",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "from": "startup",
+      "to": "not_loaded",
+      "label": "pkl missing",
+      "variant": "security"
+    },
+    {
+      "from": "promote",
+      "to": "served",
+      "label": "redeploy",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Registered now",
+      "items": [
+        "12 entries; 3 artifact files exist",
+        "model-tuned-rf: served, metrics on legacy holdout",
+        "v2 candidate: isSelected false, servable false"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Not implemented",
+      "items": [
+        "No compatibility check between registry featureIds and the loaded model",
+        "No hot-swap: inference always uses the Tuned RF loaded at startup",
+        "No rollback mechanism beyond a registry backup file"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Discrepancies",
+      "items": [
+        "The UI shows a success toast before the 400 arrives",
+        "10 legacy entries carry an inaccurate metricsBasis label",
+        "4 archived entries list force_kgf as a feature"
+      ]
+    }
+  ]
+}

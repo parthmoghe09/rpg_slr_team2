@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CEAT SLR - Prediction Sequence (1/2): Load and Submit",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-prediction-sequence-load.html",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Engineer",
+      "sublabel": "browser"
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "Prediction page",
+      "sublabel": "SlrPredictionView"
+    },
+    {
+      "id": "store",
+      "type": "frontend",
+      "label": "Store",
+      "sublabel": "useAppStore"
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "API client",
+      "sublabel": "slr-model.ts"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "main.py"
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 342,
+      "label": "Load metadata"
+    },
+    {
+      "from": 350,
+      "to": 534,
+      "label": "Edit + submit"
+    }
+  ],
+  "messages": [
+    {
+      "id": "open-page",
+      "from": "user",
+      "to": "page",
+      "label": "open page",
+      "y": 170
+    },
+    {
+      "id": "sync",
+      "from": "store",
+      "to": "client",
+      "label": "sync on rehydrate",
+      "y": 202
+    },
+    {
+      "id": "get-features",
+      "from": "client",
+      "to": "api",
+      "label": "GET /api/features",
+      "note": "via /api/backend rewrite",
+      "y": 234
+    },
+    {
+      "id": "features-back",
+      "from": "api",
+      "to": "client",
+      "label": "defs + sample",
+      "variant": "return",
+      "y": 266
+    },
+    {
+      "id": "seed",
+      "from": "client",
+      "to": "store",
+      "label": "seed if empty",
+      "variant": "return",
+      "y": 298
+    },
+    {
+      "id": "render-form",
+      "from": "store",
+      "to": "page",
+      "label": "form values",
+      "variant": "return",
+      "y": 330
+    },
+    {
+      "id": "edit",
+      "from": "user",
+      "to": "page",
+      "label": "edit fields",
+      "y": 362
+    },
+    {
+      "id": "set-input",
+      "from": "page",
+      "to": "store",
+      "label": "setInput",
+      "y": 394
+    },
+    {
+      "id": "click",
+      "from": "user",
+      "to": "page",
+      "label": "Predict SLR",
+      "variant": "emphasis",
+      "note": "enabled only when all fields filled",
+      "y": 426
+    },
+    {
+      "id": "run",
+      "from": "page",
+      "to": "store",
+      "label": "runPrediction",
+      "variant": "emphasis",
+      "y": 458
+    },
+    {
+      "id": "call",
+      "from": "store",
+      "to": "client",
+      "label": "predictSLRAsync",
+      "variant": "emphasis",
+      "y": 490
+    },
+    {
+      "id": "post",
+      "from": "client",
+      "to": "api",
+      "label": "POST /api/predict",
+      "variant": "emphasis",
+      "note": "continues in sequence 2/2",
+      "y": 522
+    }
+  ],
+  "activations": [
+    {
+      "participant": "page",
+      "from": 165,
+      "to": 463,
+      "type": "frontend"
+    },
+    {
+      "participant": "store",
+      "from": 197,
+      "to": 495,
+      "type": "frontend"
+    },
+    {
+      "participant": "client",
+      "from": 197,
+      "to": 527,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 229,
+      "to": 271,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Metadata load",
+      "items": [
+        "Rehydration triggers 4 parallel GETs (features, models, datasets, telemetry)",
+        "sample_baseline seeds the form only if inputs are empty"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Client validation",
+      "items": [
+        "Predict is disabled until every independent field is non-empty",
+        "No range checks; numbers come from type=number inputs"
+      ]
+    }
+  ]
+}

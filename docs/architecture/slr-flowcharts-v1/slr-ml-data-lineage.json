@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "CEAT SLR - Training Data Lineage",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-ml-data-lineage.html",
+    "viewBox": [
+      1080,
+      520
+    ],
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "dashed": {
+          "label": "offline / audit only"
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "label": "Sources"
+    },
+    {
+      "label": "Extract + clean"
+    },
+    {
+      "label": "Features + QA"
+    },
+    {
+      "label": "Split + train"
+    },
+    {
+      "label": "Artifacts"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw_book",
+      "type": "database",
+      "label": "Raw test workbook",
+      "sublabel": "CEAT_Tyre_Data.xlsx",
+      "stage": 0,
+      "row": 0,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "cleaning",
+      "type": "backend",
+      "label": "Clean + dedup",
+      "sublabel": "5,186 to 3,103 rows",
+      "stage": 1,
+      "row": 0,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "features_v1",
+      "type": "backend",
+      "label": "v1 feature table",
+      "sublabel": "29 inputs, raw SLR",
+      "stage": 2,
+      "row": 0,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "legacy",
+      "type": "backend",
+      "label": "Legacy split",
+      "sublabel": "GroupShuffleSplit",
+      "stage": 3,
+      "row": 0,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "served",
+      "type": "database",
+      "label": "Tuned RF .pkl",
+      "sublabel": "served by API",
+      "stage": 4,
+      "row": 0,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "load_qa",
+      "type": "security",
+      "label": "load_with_qa",
+      "sublabel": "qa_* flags, offline",
+      "stage": 1,
+      "row": 1,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "features_v2",
+      "type": "backend",
+      "label": "v2 features F3",
+      "sublabel": "39 inputs, T2 target",
+      "stage": 2,
+      "row": 1,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "v2_split",
+      "type": "backend",
+      "label": "Locked holdout",
+      "sublabel": "component groups",
+      "stage": 3,
+      "row": 1,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "candidate",
+      "type": "database",
+      "label": "v2 candidate .pkl",
+      "sublabel": "registered only",
+      "stage": 4,
+      "row": 1,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "param_book",
+      "type": "database",
+      "label": "Additional params",
+      "sublabel": "20 rows, no SLR",
+      "stage": 0,
+      "row": 2,
+      "width": 140,
+      "height": 58
+    },
+    {
+      "id": "param_audit",
+      "type": "security",
+      "label": "Workbook audit",
+      "sublabel": "never joined",
+      "stage": 1,
+      "row": 2,
+      "width": 140,
+      "height": 58
+    }
+  ],
+  "flows": [
+    {
+      "id": "raw-to-clean",
+      "from": "raw_book",
+      "to": "cleaning",
+      "label": "row records",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clean-to-v1",
+      "from": "cleaning",
+      "to": "features_v1",
+      "label": "v1 table",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "v1-to-legacy",
+      "from": "features_v1",
+      "to": "legacy",
+      "label": "3,101 rows",
+      "variant": "emphasis"
+    },
+    {
+      "id": "legacy-to-served",
+      "from": "legacy",
+      "to": "served",
+      "label": "joblib",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clean-to-qa",
+      "from": "cleaning",
+      "to": "load_qa",
+      "label": "load_base()",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelDy": 25
+    },
+    {
+      "id": "qa-to-v2",
+      "from": "load_qa",
+      "to": "features_v2",
+      "label": "v2 table"
+    },
+    {
+      "id": "v2-to-split",
+      "from": "features_v2",
+      "to": "v2_split",
+      "label": "2,502 / 599"
+    },
+    {
+      "id": "split-to-candidate",
+      "from": "v2_split",
+      "to": "candidate",
+      "label": "joblib",
+      "variant": "dashed"
+    },
+    {
+      "id": "params-to-audit",
+      "from": "param_book",
+      "to": "param_audit",
+      "label": "audit only",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Never a predictor",
+      "items": [
+        "force_kgf, deflection, slr_mm, TYRE label and qa_* flags",
+        "Additional-parameter fields (no reliable join key)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ownership rule",
+      "items": [
+        "Each SLR row belongs to its TYRE SIZE on the same sheet row",
+        "No join by outer diameter or by the TYRE label"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Filters",
+      "items": [
+        "Drop match column, 364 duplicates, 1,719 incomplete rows",
+        "Validity filter 0 < SLR < 1500 removes 2 rows"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CEAT SLR UI - Navigation and Role Access",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-ui-navigation.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "UI page / component"
+        },
+        "security": {
+          "label": "Guard / rejection"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "entry",
+      "label": "Login (browser only)"
+    },
+    {
+      "id": "guard",
+      "label": "Routing + RoleGuard"
+    },
+    {
+      "id": "pages",
+      "label": "Sidebar items by role"
+    },
+    {
+      "id": "reject",
+      "label": "Rejected / redirected",
+      "variant": "exception"
+    }
+  ],
+  "groups": [
+    {
+      "id": "nav_items",
+      "label": "getNavItems(role)",
+      "lane": "pages",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "lane": "guard",
+      "col": 0,
+      "type": "frontend",
+      "label": "/ (root page)",
+      "sublabel": "waits for hydration",
+      "width": 150
+    },
+    {
+      "id": "login",
+      "lane": "entry",
+      "col": 1,
+      "type": "frontend",
+      "label": "/login form",
+      "sublabel": "username + password",
+      "width": 150
+    },
+    {
+      "id": "creds",
+      "lane": "entry",
+      "col": 2,
+      "type": "security",
+      "label": "CREDENTIALS check",
+      "sublabel": "sample-data.ts",
+      "tag": "client-side",
+      "width": 150
+    },
+    {
+      "id": "guard",
+      "lane": "guard",
+      "col": 3,
+      "type": "security",
+      "label": "RoleGuard",
+      "sublabel": "segment rank check",
+      "width": 150
+    },
+    {
+      "id": "sidebar",
+      "lane": "pages",
+      "col": 4,
+      "type": "frontend",
+      "label": "AppSidebar",
+      "sublabel": "nav items + sign out",
+      "width": 150,
+      "yOffset": 0
+    },
+    {
+      "id": "p_predict",
+      "lane": "pages",
+      "col": 5,
+      "type": "frontend",
+      "label": "SLR Prediction",
+      "sublabel": "all roles",
+      "width": 150,
+      "yOffset": -180
+    },
+    {
+      "id": "p_whatif",
+      "lane": "pages",
+      "col": 5,
+      "type": "frontend",
+      "label": "What-If Analysis",
+      "sublabel": "all roles",
+      "width": 150,
+      "yOffset": -90
+    },
+    {
+      "id": "p_data",
+      "lane": "pages",
+      "col": 5,
+      "type": "frontend",
+      "label": "Data Versioning",
+      "sublabel": "admin + master",
+      "width": 150,
+      "yOffset": 0
+    },
+    {
+      "id": "p_model",
+      "lane": "pages",
+      "col": 5,
+      "type": "frontend",
+      "label": "Model Versioning",
+      "sublabel": "admin + master",
+      "width": 150,
+      "yOffset": 90
+    },
+    {
+      "id": "p_dash",
+      "lane": "pages",
+      "col": 5,
+      "type": "frontend",
+      "label": "Master Dashboard",
+      "sublabel": "master only",
+      "width": 150,
+      "yOffset": 180
+    },
+    {
+      "id": "bad_login",
+      "lane": "entry",
+      "col": 3,
+      "type": "security",
+      "label": "Invalid credentials",
+      "sublabel": "inline error",
+      "width": 150
+    },
+    {
+      "id": "bounce",
+      "lane": "reject",
+      "col": 3,
+      "type": "security",
+      "label": "Redirect",
+      "sublabel": "own role home",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "root-no-session",
+      "from": "root",
+      "to": "login",
+      "label": "no session",
+      "variant": "emphasis"
+    },
+    {
+      "id": "login-submit",
+      "from": "login",
+      "to": "creds",
+      "label": "submit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "creds-ok",
+      "from": "creds",
+      "to": "guard",
+      "label": "match",
+      "variant": "emphasis"
+    },
+    {
+      "id": "root-session",
+      "from": "root",
+      "to": "guard",
+      "label": "persisted auth",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "creds-fail",
+      "from": "creds",
+      "to": "bad_login",
+      "label": "no match",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "guard-ok",
+      "from": "guard",
+      "to": "sidebar",
+      "label": "rank equal",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guard-mismatch",
+      "from": "guard",
+      "to": "bounce",
+      "label": "rank differs",
+      "role": "error",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "nav-predict",
+      "from": "sidebar",
+      "to": "p_predict"
+    },
+    {
+      "id": "nav-whatif",
+      "from": "sidebar",
+      "to": "p_whatif"
+    },
+    {
+      "id": "nav-data",
+      "from": "sidebar",
+      "to": "p_data"
+    },
+    {
+      "id": "nav-model",
+      "from": "sidebar",
+      "to": "p_model"
+    },
+    {
+      "id": "nav-dash",
+      "from": "sidebar",
+      "to": "p_dash"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Access control is client-side",
+      "items": [
+        "login() matches a hard-coded list bundled into the browser",
+        "Auth is persisted in localStorage (ceat-slr-simulator-store)",
+        "RoleGuard only redirects in the browser; the API checks nothing"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Routing facts",
+      "items": [
+        "/user, /admin and /master pages redirect to slr-prediction",
+        "A higher role on a lower URL is sent to its own segment",
+        "Theme toggle lives in SiteHeader on every page",
+        "Sidebar footer: Sign out calls logout() and returns to /login"
+      ]
+    }
+  ]
+}

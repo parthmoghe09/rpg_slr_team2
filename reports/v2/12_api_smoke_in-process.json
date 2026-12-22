@@ -1,0 +1,83 @@
+{
+  "predict": [
+    {
+      "before": 363.89,
+      "after": 363.89,
+      "identical": true,
+      "shap_sum_diff_mm": 0.0,
+      "metrics": {
+        "mae": 16.0355,
+        "rmse": 23.4085,
+        "r2": 0.9872,
+        "mape": 3.2913
+      }
+    },
+    {
+      "before": 403.1,
+      "after": 403.1,
+      "identical": true,
+      "shap_sum_diff_mm": 0.0,
+      "metrics": {
+        "mae": 16.0355,
+        "rmse": 23.4085,
+        "r2": 0.9872,
+        "mape": 3.2913
+      }
+    },
+    {
+      "before": 562.47,
+      "after": 562.47,
+      "identical": true,
+      "shap_sum_diff_mm": 0.0,
+      "metrics": {
+        "mae": 16.0355,
+        "rmse": 23.4085,
+        "r2": 0.9872,
+        "mape": 3.2913
+      }
+    },
+    {
+      "before": 842.93,
+      "after": 842.93,
+      "identical": true,
+      "shap_sum_diff_mm": 0.0,
+      "metrics": {
+        "mae": 16.0355,
+        "rmse": 23.4085,
+        "r2": 0.9872,
+        "mape": 3.2913
+      }
+    },
+    {
+      "before": 842.01,
+      "after": 842.01,
+      "identical": true,
+      "shap_sum_diff_mm": 0.0,
+      "metrics": {
+        "mae": 16.0355,
+        "rmse": 23.4085,
+        "r2": 0.9872,
+        "mape": 3.2913
+      }
+    }
+  ],
+  "mode": "in-process",
+  "what_if": "identical to snapshot",
+  "models": {
+    "selected": [
+      "model-tuned-rf"
+    ],
+    "candidates": [
+      {
+        "id": "model-v2-candidate-20261005_000314",
+        "isSelected": false,
+        "servable": false,
+        "status": "Candidate - pending approval (not served)"
+      }
+    ]
+  },
+  "select_bogus": 400,
+  "select_candidate": 400,
+  "select_served": 200,
+  "telemetry_mape_benchmark": "3.2913% (legacy holdout)"
+}

@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CEAT SLR Simulator design tokens.
+ * Canonical brand values (mandatory): --ceat-blue #003B7A, --ceat-orange #F36F21 and the light/dark
+ * background, card, text, muted and border values below. Every other token is derived from them.
+ * No green in either theme: success/live states use CEAT blue + icon + text.
+ */
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-ceat-blue: var(--ceat-blue);
+  --color-ceat-orange: var(--ceat-orange);
+  --color-sunken: var(--sunken);
+  --color-data-up: var(--data-up);
+  --color-data-down: var(--data-down);
+  --color-data-base: var(--data-base);
+  --color-gridline: var(--gridline);
+  --color-scrim: var(--scrim);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-panel: var(--panel-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+
+  /* Motion tokens: one strong ease-out for UI feedback, a drawer curve for sheets. */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-value-in: value-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-reveal: reveal 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+
+  @keyframes value-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --ceat-blue: #003B7A;
+  --ceat-orange: #F36F21;
+
+  --background: #F6F7F4;
+  --foreground: #003B7A;
+  --card: #FFFFFF;
+  --card-foreground: #003B7A;
+  --popover: #FFFFFF;
+  --popover-foreground: #003B7A;
+  --primary: #003B7A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAEFF5;
+  --secondary-foreground: #003B7A;
+  --muted: #EAEFF5;
+  --muted-foreground: #5F6B7A;
+  --accent: #F36F21;
+  --accent-foreground: #071A33;
+  --destructive: #C62828;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE2E8;
+  --input: #C3CCD6;
+  --ring: #003B7A;
+  --sunken: #F6F7F4;
+
+  --chart-1: #003B7A;
+  --chart-2: #F36F21;
+  --chart-3: #5F6B7A;
+  --chart-4: #6F93C2;
+  --chart-5: #AEBCCC;
+  --data-up: #F36F21;
+  --data-down: #003B7A;
+  --data-base: #5F6B7A;
+  --gridline: #E3E8ED;
+
+  --scrim: rgb(7 26 51 / 0.32);
+  --panel-shadow: 0 1px 2px 0 rgb(0 59 122 / 0.05);
+  --overlay-shadow: 0 12px 32px -8px rgb(0 59 122 / 0.18), 0 2px 6px -2px rgb(0 59 122 / 0.08);
+  --radius: 0.375rem;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #003B7A;
+  --sidebar-primary: #003B7A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAEFF5;
+  --sidebar-accent-foreground: #003B7A;
+  --sidebar-border: #DCE2E8;
+  --sidebar-ring: #003B7A;
+}
+
+/* Dark tokens. Kept identical in both blocks below: the class block wins once next-themes runs,
+   the media block covers the first paint and no-JS. */
+.dark {
+  color-scheme: dark;
+  --ceat-blue: #003B7A;
+  --ceat-orange: #F36F21;
+
+  --background: #071A33;
+  --foreground: #F4F6F8;
+  --card: #0D2747;
+  --card-foreground: #F4F6F8;
+  --popover: #0D2747;
+  --popover-foreground: #F4F6F8;
+  --primary: #8DB6E6;
+  --primary-foreground: #071A33;
+  --secondary: #12304F;
+  --secondary-foreground: #F4F6F8;
+  --muted: #12304F;
+  --muted-foreground: #AEBCCC;
+  --accent: #F36F21;
+  --accent-foreground: #071A33;
+  --destructive: #F07171;
+  --destructive-foreground: #071A33;
+  --border: #23415F;
+  --input: #2E5072;
+  --ring: #8DB6E6;
+  --sunken: #071A33;
+
+  --chart-1: #8DB6E6;
+  --chart-2: #F36F21;
+  --chart-3: #AEBCCC;
+  --chart-4: #3F6FA6;
+  --chart-5: #5F6B7A;
+  --data-up: #F36F21;
+  --data-down: #8DB6E6;
+  --data-base: #AEBCCC;
+  --gridline: #1B3757;
+
+  --scrim: rgb(2 8 18 / 0.6);
+  --panel-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.24);
+  --overlay-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.55), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+
+  --sidebar: #071A33;
+  --sidebar-foreground: #F4F6F8;
+  --sidebar-primary: #8DB6E6;
+  --sidebar-primary-foreground: #071A33;
+  --sidebar-accent: #0D2747;
+  --sidebar-accent-foreground: #F4F6F8;
+  --sidebar-border: #23415F;
+  --sidebar-ring: #8DB6E6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --ceat-blue: #003B7A;
+    --ceat-orange: #F36F21;
+
+    --background: #071A33;
+    --foreground: #F4F6F8;
+    --card: #0D2747;
+    --card-foreground: #F4F6F8;
+    --popover: #0D2747;
+    --popover-foreground: #F4F6F8;
+    --primary: #8DB6E6;
+    --primary-foreground: #071A33;
+    --secondary: #12304F;
+    --secondary-foreground: #F4F6F8;
+    --muted: #12304F;
+    --muted-foreground: #AEBCCC;
+    --accent: #F36F21;
+    --accent-foreground: #071A33;
+    --destructive: #F07171;
+    --destructive-foreground: #071A33;
+    --border: #23415F;
+    --input: #2E5072;
+    --ring: #8DB6E6;
+    --sunken: #071A33;
+
+    --chart-1: #8DB6E6;
+    --chart-2: #F36F21;
+    --chart-3: #AEBCCC;
+    --chart-4: #3F6FA6;
+    --chart-5: #5F6B7A;
+    --data-up: #F36F21;
+    --data-down: #8DB6E6;
+    --data-base: #AEBCCC;
+    --gridline: #1B3757;
+
+    --scrim: rgb(2 8 18 / 0.6);
+    --panel-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.24);
+    --overlay-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.55), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+
+    --sidebar: #071A33;
+    --sidebar-foreground: #F4F6F8;
+    --sidebar-primary: #8DB6E6;
+    --sidebar-primary-foreground: #071A33;
+    --sidebar-accent: #0D2747;
+    --sidebar-accent-foreground: #F4F6F8;
+    --sidebar-border: #23415F;
+    --sidebar-ring: #8DB6E6;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--ceat-orange) 30%, transparent);
+  }
+}
+
+/* Theme switch: one short crossfade of the whole page instead of per-element colour transitions. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

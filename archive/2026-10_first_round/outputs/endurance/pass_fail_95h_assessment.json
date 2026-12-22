@@ -1,0 +1,21 @@
+{
+  "decision": "not trained",
+  "reasons": [
+    "Test Result disagrees with a 95 h threshold on 312 of 832 labelled tests (38%): 293 PASS tests ran < 95 h and 19 FAIL tests ran >= 95 h. So Test Result is not a 95 h label.",
+    "A label built as Total Duration >= 95 h would encode schedule length as much as tyre quality: PASS tests stop at their planned end, and the planned schedule is not recorded.",
+    "The data dictionary that would define pass/fail is not available, so neither label can be verified.",
+    "FAIL is the minority class (90 tests across 40 sizes), too few for a reliable group-aware classifier."
+  ],
+  "crosstab_test_result_vs_95h": {
+    "Total < 95 h": {
+      "FAIL": 71,
+      "PASS": 293,
+      "blank": 2
+    },
+    "Total >= 95 h": {
+      "FAIL": 19,
+      "PASS": 449,
+      "blank": 0
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "configuration": "CatBoost | mm",
+  "group_by_physical_tyre": {
+    "MAE": 2.5766790650708504,
+    "RMSE": 4.627873724242162,
+    "R2": 0.9879424655132449,
+    "MedAE": 1.6912580112620006,
+    "MAPE_%": 3.540302862016615
+  },
+  "group_by_size": {
+    "stage": "B algorithm",
+    "candidate": "CatBoost | mm",
+    "form": "mm",
+    "learner": "CatBoost",
+    "cv_MAE_mean": 4.152769845521195,
+    "cv_RMSE_mean": 6.5522955946649954,
+    "cv_R2_mean": 0.9752435043820803,
+    "cv_MedAE_mean": 2.6433236517299497,
+    "cv_MAPE_%_mean": 5.610488544692275,
+    "cv_MAE_Bias_mean": 6.8388287300312856,
+    "cv_MAPE_Bias_%_mean": 9.84186278401344,
+    "cv_MAE_Radial_mean": 3.737223576240395,
+    "cv_MAPE_Radial_%_mean": 4.828555503242155,
+    "cv_MAE_std": 0.651626904171954,
+    "cv_RMSE_std": 0.9943490039883268,
+    "cv_R2_std": 0.006978352924539923,
+    "cv_MedAE_std": 0.24911457027397776,
+    "cv_MAPE_%_std": 0.6645701075159831,
+    "cv_MAE_Bias_std": 5.035067196122313,
+    "cv_MAPE_Bias_%_std": 6.367538013409606,
+    "cv_MAE_Radial_std": 0.18381429681368713,
+    "cv_MAPE_Radial_%_std": 0.3852559865105613,
+    "splits": 5,
+    "seconds": 17.9
+  },
+  "note": "Grouping by physical tyre lets sister tyres of the same Size sit in training; the gap measures how much a seen Size helps. Size grouping (strict) is used for all model selection."
+}

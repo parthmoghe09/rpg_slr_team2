@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CEAT SLR - Deployment, Configuration and Security Boundaries",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-deployment-security.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "Server / proxy"
+        },
+        "external": {
+          "label": "Person / 3rd party"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      40,
+      90
+    ],
+    "cols": 5,
+    "cellW": 156,
+    "cellH": 64,
+    "gapX": 120,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Engineer",
+      "sublabel": "any browser",
+      "row": 0,
+      "col": 0,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "react",
+      "type": "frontend",
+      "label": "React UI bundle",
+      "sublabel": "Next.js 16, React 19",
+      "row": 0,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "next",
+      "type": "cloud",
+      "label": "Next.js server",
+      "sublabel": "next dev / start",
+      "row": 0,
+      "col": 2,
+      "size": [
+        156,
+        64
+      ],
+      "tag": ":3000"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI + uvicorn",
+      "sublabel": "start cmd undocumented",
+      "row": 0,
+      "col": 3,
+      "size": [
+        156,
+        64
+      ],
+      "tag": ":8000"
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Local files",
+      "sublabel": "pkl, CSV, registry",
+      "row": 0,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "analytics",
+      "type": "external",
+      "label": "Vercel Analytics",
+      "sublabel": "production only",
+      "row": 1,
+      "col": 0,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "localStorage",
+      "sublabel": "auth + inputs",
+      "row": 1,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "config",
+      "type": "security",
+      "label": "next.config.mjs",
+      "sublabel": "rewrite, ignore TS errors",
+      "row": 1,
+      "col": 2,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "cors",
+      "type": "security",
+      "label": "CORS * + creds",
+      "sublabel": "no auth dependency",
+      "row": 1,
+      "col": 3,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "open"
+    },
+    {
+      "id": "exposure",
+      "type": "security",
+      "label": "Raw data to browser",
+      "sublabel": "datasets + sample row",
+      "row": 1,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "risk"
+    },
+    {
+      "id": "creds",
+      "type": "security",
+      "label": "Demo credentials",
+      "sublabel": "in JS bundle",
+      "row": 2,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "risk"
+    },
+    {
+      "id": "gitignore",
+      "type": "security",
+      "label": ".gitignore",
+      "sublabel": "data/, *.pkl excluded",
+      "row": 2,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser",
+      "wraps": [
+        "react",
+        "storage",
+        "creds"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Developer machine (no deployment files found)",
+      "wraps": [
+        "next",
+        "config",
+        "api",
+        "cors",
+        "files",
+        "exposure",
+        "gitignore"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "FastAPI process",
+      "wraps": [
+        "api",
+        "cors"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-react",
+      "from": "user",
+      "to": "react",
+      "label": "HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "react-next",
+      "from": "react",
+      "to": "next",
+      "label": "/api/backend",
+      "variant": "emphasis"
+    },
+    {
+      "id": "next-api",
+      "from": "next",
+      "to": "api",
+      "label": "127.0.0.1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-files",
+      "from": "api",
+      "to": "files",
+      "label": "read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "react-analytics",
+      "from": "react",
+      "to": "analytics",
+      "label": "beacon",
+      "variant": "dashed"
+    },
+    {
+      "id": "react-storage",
+      "from": "react",
+      "to": "storage",
+      "label": "persist"
+    },
+    {
+      "id": "creds-storage",
+      "from": "creds",
+      "to": "storage",
+      "label": "auth state",
+      "variant": "security"
+    },
+    {
+      "id": "next-config",
+      "from": "next",
+      "to": "config",
+      "label": "loads"
+    },
+    {
+      "id": "api-cors",
+      "from": "api",
+      "to": "cors",
+      "label": "middleware",
+      "variant": "security"
+    },
+    {
+      "id": "files-exposure",
+      "from": "files",
+      "to": "exposure",
+      "label": "served",
+      "variant": "security"
+    },
+    {
+      "id": "exposure-gitignore",
+      "from": "exposure",
+      "to": "gitignore",
+      "label": "source files",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Missing controls (verified absent)",
+      "items": [
+        "No server-side authentication or authorization on any endpoint",
+        "No input schema beyond 'inputs is a dict'",
+        "No HTTPS / TLS configuration in the repository"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Not found in the repository",
+      "items": [
+        "Dockerfile, compose, Procfile, vercel.json, .env, requirements file",
+        "CI workflows and automated tests",
+        "A documented backend start command (only a local, gitignored .venv)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Configuration that exists",
+      "items": [
+        "Rewrite /api/backend/* to http://127.0.0.1:8000/api/*",
+        "typescript.ignoreBuildErrors = true",
+        "Model and data paths are hard-coded in src/api/main.py"
+      ]
+    }
+  ]
+}

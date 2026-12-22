@@ -1,0 +1,183 @@
+{
+  "finalist": "S|et|F3|T2",
+  "deploy_training_variant": "all_rows",
+  "primary_result": "finalist|all_rows",
+  "holdout": {
+    "rows": 599,
+    "groups": 23,
+    "consistent_rows": 575,
+    "consistent_coverage_pct": 95.99,
+    "ood_rows": 21
+  },
+  "results": {
+    "finalist|all_rows": {
+      "full": {
+        "mape": 2.149370478473092,
+        "mae": 12.329135562619705,
+        "rmse": 18.845569587975895,
+        "r2": 0.9857175601490735,
+        "n": 599
+      },
+      "consistent_load_subset": {
+        "mape": 2.0396431945043467,
+        "mae": 11.554557425898965,
+        "rmse": 17.757549493634087,
+        "r2": 0.9876539212084964,
+        "n": 575
+      },
+      "in_domain": {
+        "mape": 2.182854601561962,
+        "mae": 12.548906376518781,
+        "rmse": 19.137449798132973,
+        "r2": 0.9856396852716218,
+        "n": 578
+      },
+      "ood": {
+        "mape": 1.2277598525032372,
+        "mae": 6.2802055419689395,
+        "rmse": 7.071987541357373,
+        "r2": 0.9583959784001577,
+        "n": 21
+      },
+      "group": {
+        "group_mape_median": 1.9652344731194245,
+        "group_mape_p90": 3.8787569142540708,
+        "group_mape_max": 7.044662443879145,
+        "n_groups": 23
+      }
+    },
+    "finalist|qa_filtered": {
+      "full": {
+        "mape": 2.33741403568709,
+        "mae": 13.43754574199299,
+        "rmse": 20.288228946773497,
+        "r2": 0.9834471743070287,
+        "n": 599
+      },
+      "consistent_load_subset": {
+        "mape": 2.1544374614940573,
+        "mae": 12.168696544963344,
+        "rmse": 18.248751999673548,
+        "r2": 0.9869614494529301,
+        "n": 575
+      },
+      "in_domain": {
+        "mape": 2.3779080408767093,
+        "mae": 13.698425578717126,
+        "rmse": 20.60863311355282,
+        "r2": 0.983346933939513,
+        "n": 578
+      },
+      "ood": {
+        "mape": 1.2228647499918734,
+        "mae": 6.257138807395377,
+        "rmse": 7.138158534728044,
+        "r2": 0.9576137770952674,
+        "n": 21
+      },
+      "group": {
+        "group_mape_median": 1.9161011654206852,
+        "group_mape_p90": 3.8064414575610397,
+        "group_mape_max": 6.471179792078293,
+        "n_groups": 23
+      }
+    },
+    "baseline_config|all_rows": {
+      "full": {
+        "mape": 4.179769279999124,
+        "mae": 21.927192228138207,
+        "rmse": 26.920730986944232,
+        "r2": 0.9708554359085826,
+        "n": 599
+      },
+      "consistent_load_subset": {
+        "mape": 4.092674790123135,
+        "mae": 21.15902884189297,
+        "rmse": 25.996358443323405,
+        "r2": 0.9735401115094446,
+        "n": 575
+      },
+      "in_domain": {
+        "mape": 4.239806118945848,
+        "mae": 22.248973703013135,
+        "rmse": 27.277031342973537,
+        "r2": 0.9708263992772114,
+        "n": 578
+      },
+      "ood": {
+        "mape": 2.527326760417886,
+        "mae": 13.070540205390062,
+        "rmse": 13.900439681511571,
+        "r2": 0.8392653849590658,
+        "n": 21
+      },
+      "group": {
+        "group_mape_median": 2.527326760417886,
+        "group_mape_p90": 7.037646172907212,
+        "group_mape_max": 11.43921638882924,
+        "n_groups": 23
+      }
+    },
+    "baseline_config|qa_filtered": {
+      "full": {
+        "mape": 4.2024977325484185,
+        "mae": 22.35068250786215,
+        "rmse": 27.620675052882316,
+        "r2": 0.9693202056090502,
+        "n": 599
+      },
+      "consistent_load_subset": {
+        "mape": 4.036230479128979,
+        "mae": 21.084610337749474,
+        "rmse": 25.707996289513925,
+        "r2": 0.9741238634803069,
+        "n": 575
+      },
+      "in_domain": {
+        "mape": 4.268188088445029,
+        "mae": 22.71373663236908,
+        "rmse": 27.999626745675705,
+        "r2": 0.9692602512703259,
+        "n": 578
+      },
+      "ood": {
+        "mape": 2.394448889298827,
+        "mae": 12.358049938099859,
+        "rmse": 13.519287722881108,
+        "r2": 0.8479592646921452,
+        "n": 21
+      },
+      "group": {
+        "group_mape_median": 2.787571215513932,
+        "group_mape_p90": 7.559859665777166,
+        "group_mape_max": 11.156448638872487,
+        "n_groups": 23
+      }
+    }
+  },
+  "head_to_head_vs_baseline_config": {
+    "all_rows": {
+      "finalist_mape": 2.149370478473092,
+      "baseline_config_mape": 4.179769279999124,
+      "delta_pp": -2.0303988015260317
+    },
+    "qa_filtered": {
+      "finalist_mape": 2.33741403568709,
+      "baseline_config_mape": 4.2024977325484185,
+      "delta_pp": -1.8650836968613285
+    }
+  },
+  "historical_context": {
+    "legacy_tuned_rf_test_mape": 3.2913,
+    "note": "Different (burned) legacy test set; the Tuned RF trained on some new-holdout groups, so it is NOT a head-to-head comparison."
+  },
+  "target_mape": 1.5,
+  "verdict": {
+    "full_holdout_below_target": false,
+    "gap_full_pp": 0.649370478473092,
+    "consistent_subset_below_target": false,
+    "gap_consistent_pp": 0.5396431945043467
+  },
+  "one_time_disclosure": "Opened once; results did not feed back into features, tuning or selection.",
+  "candidate_dir": "models\\v2_candidates\\slr_v2_20261005_000314"
+}

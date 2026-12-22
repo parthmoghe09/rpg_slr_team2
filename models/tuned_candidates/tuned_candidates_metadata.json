@@ -1,0 +1,121 @@
+{
+  "pipeline_stage": "Phase 1 & Phase 2: Controlled HPO & Stacking",
+  "baseline_reference": "Baseline v1 \u2014 Force-Excluded Group-Aware Baseline",
+  "dataset_source": "data/processed/slr_feature_engineered.csv",
+  "target": "slr_mm",
+  "group_column": "tyre_size",
+  "features_count": 29,
+  "features": [
+    "outer_dia_(mm)",
+    "section_width_(mm)",
+    "nsd_(mm)",
+    "std._inflation_pressure_(dim._report)_psi",
+    "tread_width_(mm)",
+    "tread_development",
+    "shoulder_dia_(mm)",
+    "qty_plies",
+    "qty_breakers",
+    "rim_width",
+    "rim_height",
+    "ply_epi_numeric",
+    "unloaded_radius",
+    "od_section_width_ratio",
+    "tread_width_section_width_ratio",
+    "shoulder_dia_od_ratio",
+    "rim_width_section_width_ratio",
+    "rim_height_od_ratio",
+    "tread_development_od_ratio",
+    "nsd_tread_width_ratio",
+    "nsd_section_width_ratio",
+    "nsd_od_ratio",
+    "ply_reinforcement_index",
+    "breaker_to_ply_ratio",
+    "load_percent",
+    "pressure_psi",
+    "tyre_size",
+    "ply_material",
+    "rim_code"
+  ],
+  "excluded_features": [
+    "force_kgf",
+    "deflection",
+    "deflection_test_pressure_psi",
+    "radial_stiffness",
+    "match",
+    "tyre",
+    "slr_mm"
+  ],
+  "tuning_configurations": {
+    "Random Forest": {
+      "n_estimators": 400,
+      "max_depth": 18,
+      "min_samples_split": 3,
+      "min_samples_leaf": 1,
+      "max_features": 0.8,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "XGBoost": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 2,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "CatBoost": {
+      "iterations": 750,
+      "depth": 5,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5.0,
+      "random_seed": 42,
+      "verbose": 0
+    },
+    "Ridge Meta": {
+      "alpha": 10.0,
+      "weights": [
+        0.053762879971629596,
+        0.45178587765135736,
+        0.5173844021207752
+      ],
+      "intercept": -12.427563122855759
+    }
+  },
+  "metrics_summary": {
+    "Baseline RF": {
+      "test_mape": 3.3335
+    },
+    "Tuned RF": {
+      "cv_mape": 3.203123354915097,
+      "test_mape": 3.2913005379777065,
+      "test_mae": 16.035476069590672,
+      "test_rmse": 23.408451160800897,
+      "test_r2": 0.9871769265193693
+    },
+    "Tuned XGBoost": {
+      "cv_mape": 3.127064767997025,
+      "test_mape": 3.654738568208946,
+      "test_mae": 18.833862208984375,
+      "test_rmse": 25.094065999259435,
+      "test_r2": 0.9852636867653352
+    },
+    "Tuned CatBoost": {
+      "cv_mape": 2.938659860200821,
+      "test_mape": 4.489001253650848,
+      "test_mae": 21.312773350901438,
+      "test_rmse": 31.286567705433708,
+      "test_r2": 0.9770932953915563
+    },
+    "Tuned Stacking": {
+      "cv_mape": 2.9573291592699524,
+      "test_mape": 3.8782228052856276,
+      "test_mae": 19.48492043564464,
+      "test_rmse": 26.451838766775747,
+      "test_r2": 0.9836258597382824
+    }
+  },
+  "target_3percent_achieved": false,
+  "selected_model_for_next_stage": "Tuned Random Forest"
+}

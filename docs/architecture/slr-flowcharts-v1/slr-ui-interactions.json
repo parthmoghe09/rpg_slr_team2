@@ -1,0 +1,501 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CEAT SLR UI - Interaction Logic",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-ui-interactions.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "UI element"
+        },
+        "backend": {
+          "label": "Store action"
+        },
+        "security": {
+          "label": "Failure / empty state"
+        },
+        "database": {
+          "label": "Browser-local data"
+        },
+        "cloud": {
+          "label": "API call"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "sync",
+      "label": "Startup sync"
+    },
+    {
+      "id": "predict",
+      "label": "SLR Prediction page"
+    },
+    {
+      "id": "whatif",
+      "label": "What-If page"
+    },
+    {
+      "id": "model",
+      "label": "Model Versioning page"
+    },
+    {
+      "id": "local",
+      "label": "Browser-local only (not sent to API)",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "rehydrate",
+      "lane": "sync",
+      "col": 0,
+      "type": "database",
+      "label": "Store rehydrate",
+      "sublabel": "localStorage",
+      "width": 150
+    },
+    {
+      "id": "sync_call",
+      "lane": "sync",
+      "col": 1,
+      "type": "frontend",
+      "label": "syncFromBackend",
+      "sublabel": "4 parallel GETs",
+      "width": 150
+    },
+    {
+      "id": "sync_api",
+      "lane": "sync",
+      "col": 2,
+      "type": "cloud",
+      "label": "GET metadata",
+      "sublabel": "features, models, datasets",
+      "tag": "telemetry",
+      "width": 150
+    },
+    {
+      "id": "seed",
+      "lane": "sync",
+      "col": 3,
+      "type": "frontend",
+      "label": "Seed form",
+      "sublabel": "sample_baseline record",
+      "width": 150
+    },
+    {
+      "id": "form",
+      "lane": "predict",
+      "col": 0,
+      "type": "frontend",
+      "label": "Feature form",
+      "sublabel": "number + select",
+      "width": 150
+    },
+    {
+      "id": "predict_btn",
+      "lane": "predict",
+      "col": 1,
+      "type": "frontend",
+      "label": "Predict SLR",
+      "sublabel": "disabled until filled",
+      "width": 150
+    },
+    {
+      "id": "run_predict",
+      "lane": "predict",
+      "col": 2,
+      "type": "backend",
+      "label": "runPrediction",
+      "sublabel": "isPredicting spinner",
+      "width": 150
+    },
+    {
+      "id": "post_predict",
+      "lane": "predict",
+      "col": 3,
+      "type": "cloud",
+      "label": "POST /predict",
+      "sublabel": "{ inputs }",
+      "width": 150
+    },
+    {
+      "id": "predict_ok",
+      "lane": "predict",
+      "col": 4,
+      "type": "frontend",
+      "label": "Result cards",
+      "sublabel": "SLR, SHAP top-10",
+      "tag": "confidence N/A",
+      "width": 150,
+      "yOffset": -45
+    },
+    {
+      "id": "predict_fail",
+      "lane": "predict",
+      "col": 4,
+      "type": "security",
+      "label": "Silent failure",
+      "sublabel": "spinner off, console",
+      "width": 150,
+      "yOffset": 45
+    },
+    {
+      "id": "wi_page",
+      "lane": "whatif",
+      "col": 0,
+      "type": "frontend",
+      "label": "What-If view",
+      "sublabel": "top-10 by SHAP",
+      "width": 150
+    },
+    {
+      "id": "sliders",
+      "lane": "whatif",
+      "col": 1,
+      "type": "frontend",
+      "label": "Sliders",
+      "sublabel": "-15% to +15%",
+      "width": 150,
+      "yOffset": -45
+    },
+    {
+      "id": "no_baseline",
+      "lane": "whatif",
+      "col": 1,
+      "type": "security",
+      "label": "No baseline yet",
+      "sublabel": "link to prediction",
+      "width": 150,
+      "yOffset": 45
+    },
+    {
+      "id": "run_whatif",
+      "lane": "whatif",
+      "col": 2,
+      "type": "backend",
+      "label": "Quick Calculate",
+      "sublabel": "runWhatIfCalculation",
+      "width": 150
+    },
+    {
+      "id": "post_whatif",
+      "lane": "whatif",
+      "col": 3,
+      "type": "cloud",
+      "label": "POST /what-if",
+      "sublabel": "baseline + simulated",
+      "width": 150
+    },
+    {
+      "id": "whatif_ok",
+      "lane": "whatif",
+      "col": 4,
+      "type": "frontend",
+      "label": "Delta + table",
+      "sublabel": "simulated SLR",
+      "width": 150,
+      "yOffset": -45
+    },
+    {
+      "id": "whatif_fail",
+      "lane": "whatif",
+      "col": 4,
+      "type": "security",
+      "label": "Silent failure",
+      "sublabel": "isSimulating off",
+      "width": 150,
+      "yOffset": 45
+    },
+    {
+      "id": "report",
+      "lane": "whatif",
+      "col": 5,
+      "type": "frontend",
+      "label": "Detailed report",
+      "sublabel": "seeds form, navigates",
+      "width": 150
+    },
+    {
+      "id": "model_page",
+      "lane": "model",
+      "col": 0,
+      "type": "frontend",
+      "label": "Model cards",
+      "sublabel": "from GET /models",
+      "width": 150
+    },
+    {
+      "id": "select_btn",
+      "lane": "model",
+      "col": 1,
+      "type": "frontend",
+      "label": "Select",
+      "sublabel": "success toast at once",
+      "width": 150
+    },
+    {
+      "id": "select_store",
+      "lane": "model",
+      "col": 2,
+      "type": "backend",
+      "label": "selectModel",
+      "sublabel": "optimistic update",
+      "width": 150
+    },
+    {
+      "id": "post_select",
+      "lane": "model",
+      "col": 3,
+      "type": "cloud",
+      "label": "POST /models/select",
+      "sublabel": "{ model_id }",
+      "width": 150
+    },
+    {
+      "id": "select_ok",
+      "lane": "model",
+      "col": 4,
+      "type": "frontend",
+      "label": "Selected badge",
+      "sublabel": "model-tuned-rf only",
+      "width": 150,
+      "yOffset": -45
+    },
+    {
+      "id": "select_reject",
+      "lane": "model",
+      "col": 4,
+      "type": "security",
+      "label": "Reverted",
+      "sublabel": "400 not servable",
+      "width": 150,
+      "yOffset": 45
+    },
+    {
+      "id": "upload_ds",
+      "lane": "local",
+      "col": 0,
+      "type": "database",
+      "label": "Upload dataset",
+      "sublabel": "CSV parsed in browser",
+      "width": 150
+    },
+    {
+      "id": "upload_model",
+      "lane": "local",
+      "col": 1,
+      "type": "database",
+      "label": "Upload model",
+      "sublabel": "random metrics",
+      "tag": "placeholder",
+      "width": 150
+    },
+    {
+      "id": "delete_items",
+      "lane": "local",
+      "col": 2,
+      "type": "database",
+      "label": "Delete / compare",
+      "sublabel": "datasets, models",
+      "width": 150
+    },
+    {
+      "id": "features_sheet",
+      "lane": "local",
+      "col": 3,
+      "type": "database",
+      "label": "Manage features",
+      "sublabel": "admin + master",
+      "width": 150
+    },
+    {
+      "id": "directory",
+      "lane": "local",
+      "col": 4,
+      "type": "database",
+      "label": "Directory actions",
+      "sublabel": "elevate, revoke",
+      "tag": "master",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "rehydrate-sync",
+      "from": "rehydrate",
+      "to": "sync_call",
+      "label": "onRehydrate"
+    },
+    {
+      "id": "sync-get",
+      "from": "sync_call",
+      "to": "sync_api",
+      "label": "fetch"
+    },
+    {
+      "id": "sync-seed",
+      "from": "sync_api",
+      "to": "seed",
+      "label": "if empty"
+    },
+    {
+      "id": "form-btn",
+      "from": "form",
+      "to": "predict_btn",
+      "label": "setInput",
+      "variant": "emphasis"
+    },
+    {
+      "id": "btn-run",
+      "from": "predict_btn",
+      "to": "run_predict",
+      "label": "click",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-post",
+      "from": "run_predict",
+      "to": "post_predict",
+      "label": "fetch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post-ok",
+      "from": "post_predict",
+      "to": "predict_ok",
+      "label": "200",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post-fail",
+      "from": "post_predict",
+      "to": "predict_fail",
+      "label": "non-2xx",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "wi-sliders",
+      "from": "wi_page",
+      "to": "sliders",
+      "label": "baseline",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-none",
+      "from": "wi_page",
+      "to": "no_baseline",
+      "label": "none",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "sliders-run",
+      "from": "sliders",
+      "to": "run_whatif",
+      "label": "click",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-post",
+      "from": "run_whatif",
+      "to": "post_whatif",
+      "label": "fetch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-ok",
+      "from": "post_whatif",
+      "to": "whatif_ok",
+      "label": "200",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-fail",
+      "from": "post_whatif",
+      "to": "whatif_fail",
+      "label": "non-2xx",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "wi-report",
+      "from": "whatif_ok",
+      "to": "report",
+      "label": "button",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "model-select",
+      "from": "model_page",
+      "to": "select_btn",
+      "label": "click",
+      "variant": "emphasis"
+    },
+    {
+      "id": "select-store",
+      "from": "select_btn",
+      "to": "select_store",
+      "label": "call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "store-post",
+      "from": "select_store",
+      "to": "post_select",
+      "label": "fetch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "select-ok",
+      "from": "post_select",
+      "to": "select_ok",
+      "label": "200",
+      "variant": "emphasis"
+    },
+    {
+      "id": "select-no",
+      "from": "post_select",
+      "to": "select_reject",
+      "label": "400",
+      "role": "error",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Validation in the UI",
+      "items": [
+        "Predict is enabled only when every independent field is non-empty",
+        "No range or type checks beyond number inputs",
+        "Failed requests return null; no error message is shown"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Discrepancies",
+      "items": [
+        "Select shows a success toast before the API answers; on 400 the badge reverts",
+        "Model upload metrics are random (mockMetrics)",
+        "Local edits are overwritten by the next backend sync"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "What-if specifics",
+      "items": [
+        "Only numeric independent features get sliders",
+        "Categoricals and untouched fields stay at baseline",
+        "Detailed report seeds the form; Predict must be pressed again"
+      ]
+    }
+  ]
+}

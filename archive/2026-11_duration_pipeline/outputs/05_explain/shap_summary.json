@@ -1,0 +1,148 @@
+{
+  "unit": "hours",
+  "additivity_max_abs_error_holdout": 4.8770171446221866e-05,
+  "ensemble_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "share_of_attribution_on_missing_indicators": 0.05151739963434757,
+  "group_share": {
+    "construction": 0.4727,
+    "engineered": 0.2525,
+    "tyre specification": 0.1264,
+    "physical properties": 0.1062,
+    "initial test conditions": 0.0421
+  },
+  "top_features": {
+    "FE Load per Envelope": {
+      "mean_abs_shap_development": 2.22511,
+      "mean_abs_shap_holdout": 1.91042,
+      "group": "engineered"
+    },
+    "Tread Compound Code": {
+      "mean_abs_shap_development": 1.59885,
+      "mean_abs_shap_holdout": 1.77323,
+      "group": "construction"
+    },
+    "Chaffer Height 1 (Layout, mm)": {
+      "mean_abs_shap_development": 1.39956,
+      "mean_abs_shap_holdout": 1.32677,
+      "group": "construction"
+    },
+    "VF/IF": {
+      "mean_abs_shap_development": 1.30416,
+      "mean_abs_shap_holdout": 1.31605,
+      "group": "tyre specification"
+    },
+    "Weight (kgf)": {
+      "mean_abs_shap_development": 1.21851,
+      "mean_abs_shap_holdout": 0.94871,
+      "group": "physical properties"
+    },
+    "LI 2": {
+      "mean_abs_shap_development": 1.17381,
+      "mean_abs_shap_holdout": 1.19754,
+      "group": "tyre specification"
+    },
+    "FE Bead Wires per Load": {
+      "mean_abs_shap_development": 1.10459,
+      "mean_abs_shap_holdout": 1.01213,
+      "group": "engineered"
+    },
+    "FE Load per Weight": {
+      "mean_abs_shap_development": 0.94733,
+      "mean_abs_shap_holdout": 0.81058,
+      "group": "engineered"
+    },
+    "Cured Mat Under Bead (Layout, mm)": {
+      "mean_abs_shap_development": 0.87488,
+      "mean_abs_shap_holdout": 0.80738,
+      "group": "construction"
+    },
+    "Rubber RCL F1 (Layout, mm)": {
+      "mean_abs_shap_development": 0.87,
+      "mean_abs_shap_holdout": 0.86215,
+      "group": "construction"
+    },
+    "Under Tread Shoulder UT1 (Layout, mm)": {
+      "mean_abs_shap_development": 0.79398,
+      "mean_abs_shap_holdout": 0.79103,
+      "group": "construction"
+    },
+    "Rubber Off-Shoulder C3 (Layout, mm)": {
+      "mean_abs_shap_development": 0.7899,
+      "mean_abs_shap_holdout": 0.71231,
+      "group": "construction"
+    },
+    "FE Carcass Strength per Load": {
+      "mean_abs_shap_development": 0.75507,
+      "mean_abs_shap_holdout": 0.65023,
+      "group": "engineered"
+    },
+    "Rubber SW F (Layout, mm)": {
+      "mean_abs_shap_development": 0.74222,
+      "mean_abs_shap_holdout": 0.82708,
+      "group": "construction"
+    },
+    "Hardness SW": {
+      "mean_abs_shap_development": 0.72405,
+      "mean_abs_shap_holdout": 0.63111,
+      "group": "physical properties"
+    }
+  },
+  "local_cases": [
+    {
+      "case": "closest to median error",
+      "Size": "420/70R24",
+      "actual_h": 87.0,
+      "predicted_h": 89.28159091744463,
+      "top_contributions": {
+        "FE Load per Envelope": 2.0084,
+        "Under Tread Shoulder UT1 (Layout, mm)": 1.0376,
+        "Chaffer Height 1 (Layout, mm)": 1.0291,
+        "LI 2": 0.9756,
+        "SS 2": 0.9606
+      }
+    },
+    {
+      "case": "best prediction",
+      "Size": "420/65R20",
+      "actual_h": 95.0,
+      "predicted_h": 94.35518663944747,
+      "top_contributions": {
+        "FE Load per Weight": 2.4115,
+        "Chaffer Height 1 (Layout, mm)": 2.075,
+        "FE Load per Envelope": 1.8738,
+        "Hardness SW": 1.7457,
+        "Hardness Tread": 1.3768
+      }
+    },
+    {
+      "case": "largest over-prediction",
+      "Size": "14.9-24",
+      "actual_h": 47.0,
+      "predicted_h": 130.8468186492925,
+      "top_contributions": {
+        "FE Load per Weight": 3.6372,
+        "Pressure (PSI)": 2.9553,
+        "FE Load per Envelope": 2.5455,
+        "FE Carcass Strength per Load": 1.8634,
+        "FE Bead Wires per Load": 1.8501
+      }
+    },
+    {
+      "case": "largest under-prediction",
+      "Size": "710/75R42",
+      "actual_h": 290.0,
+      "predicted_h": 77.60920811943629,
+      "top_contributions": {
+        "Pressure (PSI)": 6.6792,
+        "VF/IF": 4.9196,
+        "Rubber RCL F1 (Layout, mm)": 4.2074,
+        "Tread Compound Code": 3.2105,
+        "FE Load per Pressure": 2.68
+      }
+    }
+  ]
+}

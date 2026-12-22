@@ -1,0 +1,5 @@
+# Only for the notebooks and the legacy trial script (python setup_project.py --extras).
+jupyter
+seaborn==0.12.2
+statsmodels
+mlflow

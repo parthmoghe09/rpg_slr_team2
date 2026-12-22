@@ -1,0 +1,88 @@
+{
+  "random_row_vs_group_cv": {
+    "model": "ExtraTrees",
+    "random_row_KFold": {
+      "cv_MAPE_%_mean": 32.05130206195862,
+      "cv_MAPE_%_std": 9.575062010284391,
+      "cv_MAE_mean": 19.34317541060693,
+      "cv_MAE_std": 1.6603517625997952,
+      "cv_RMSE_mean": 27.113503735457336,
+      "cv_RMSE_std": 1.7750536347060368,
+      "cv_R2_mean": 0.3179278267286797,
+      "cv_R2_std": 0.0870987239895078,
+      "cv_MedAE_mean": 12.991520028409093,
+      "cv_MedAE_std": 2.2743766561431316
+    },
+    "group_KFold": {
+      "cv_MAPE_%_mean": 52.057917802198475,
+      "cv_MAPE_%_std": 32.442709976673704,
+      "cv_MAE_mean": 21.751888877905262,
+      "cv_MAE_std": 3.2547294056988325,
+      "cv_RMSE_mean": 30.000342225705648,
+      "cv_RMSE_std": 4.220450159003014,
+      "cv_R2_mean": 0.15284064866575534,
+      "cv_R2_std": 0.13892688684001603,
+      "cv_MedAE_mean": 14.039445785984878,
+      "cv_MedAE_std": 3.1683357036430726
+    },
+    "note": "Random-row CV puts tests of the same Size in train and validation; the gap is the optimism from memorising Sizes."
+  },
+  "noise_ceiling_identical_specification": {
+    "definition": "tests whose every pre-test specification and test-condition field is identical (per-tyre measured dimensions/weight/hardness ignored)",
+    "tests": 145,
+    "specifications": 63,
+    "leave_one_out_same_spec_mean": {
+      "MAPE_%": 42.6716080168345,
+      "MAE": 18.215229885057468,
+      "RMSE": 29.104712025185293,
+      "R2": 0.3025546117890985,
+      "MedAE": 7.75
+    },
+    "within_spec_share_of_variance": 0.21048194164958448,
+    "examples": [
+      "23.02, 25.52, 45.66, 66.79, 74.02",
+      "56.48, 63.55, 105.58, 111.32",
+      "62.07, 63.12, 64.05, 64.08",
+      "91.98, 94.33, 95, 95.06",
+      "69.92, 76.71, 90.94",
+      "77.14, 80.56, 82.27",
+      "14.32, 23.31, 35.1",
+      "72.52, 78.5, 79.37"
+    ],
+    "note": "Identical pre-test inputs, different durations: no pre-test model can fit both. The LOO same-spec mean is the best a perfect pre-test model could do on these tests."
+  },
+  "schedule_oracle_NOT_A_CANDIDATE": {
+    "inputs_added": [
+      "Stage 1 Duration (hrs)",
+      "Stage 1 Load %",
+      "Stage 1 Speed (km/h)",
+      "Max Speed (km/h)",
+      "PASS"
+    ],
+    "pre_test_plus_schedule_proxy": {
+      "cv_MAPE_%_mean": 50.27700327006419,
+      "cv_MAPE_%_std": 37.30283915491789,
+      "cv_MAE_mean": 20.224046407110468,
+      "cv_MAE_std": 2.565181802896289,
+      "cv_RMSE_mean": 28.26942994450458,
+      "cv_RMSE_std": 3.412331986534219,
+      "cv_R2_mean": 0.246512066246599,
+      "cv_R2_std": 0.10086047949497132,
+      "cv_MedAE_mean": 12.957152287301566,
+      "cv_MedAE_std": 2.8931568249151516
+    },
+    "schedule_proxy_only": {
+      "cv_MAPE_%_mean": 49.6813342772524,
+      "cv_MAPE_%_std": 37.508932607814806,
+      "cv_MAE_mean": 21.017491385045602,
+      "cv_MAE_std": 2.332647232465538,
+      "cv_RMSE_mean": 30.004871655022143,
+      "cv_RMSE_std": 2.960369249917807,
+      "cv_R2_mean": 0.1486221380676366,
+      "cv_R2_std": 0.10119049308895728,
+      "cv_MedAE_mean": 10.356421632137755,
+      "cv_MedAE_std": 3.433573664509449
+    },
+    "note": "Leaky by construction (post-test fields as a stand-in for the planned schedule and censoring status). Shows where the variance lives; never used for selection or the final model."
+  }
+}

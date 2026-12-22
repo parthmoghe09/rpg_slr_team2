@@ -1,0 +1,16 @@
+{
+  "target": {
+    "n": 671,
+    "mean": 93.18441132637854,
+    "median": 95.0,
+    "std": 33.126995127581324,
+    "skewness": 0.13273541254760843,
+    "excess_kurtosis": 0.48389604991343926,
+    "share_at_5_most_common_values": 0.5543964232488823,
+    "below_10h": 4
+  },
+  "strongest_abs_spearman": 0.296869951682058,
+  "n_features_abs_rho_ge_0.2": 4,
+  "vif_gt_10": 59,
+  "pairs_abs_rho_gt_0.9": 83
+}

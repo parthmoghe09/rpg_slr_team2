@@ -1,0 +1,41 @@
+{
+  "deflection": {
+    "file": "deflection/deflection_model.joblib",
+    "sha256": "17bc40bd12086566004930479dbf9a891bb43bd144302a7f86eb874736b6dff4",
+    "name": "CatBoost + ExtraTrees ensemble",
+    "holdout": {
+      "MAE": 5.064,
+      "R2": 0.976,
+      "MAPE": 5.63,
+      "RMSE": 7.178,
+      "rows": 2096,
+      "sizes": 38
+    }
+  },
+  "endurance_duration": {
+    "file": "endurance/duration_model.joblib",
+    "sha256": "3cfe29206951aef35773f3daaaccadba7fea074f5868df17e4686806a2d2ee48",
+    "name": "Extra Trees",
+    "holdout": {
+      "MAE": 17.065,
+      "R2": 0.384,
+      "MAPE": 25.03,
+      "RMSE": 23.475,
+      "rows": 163,
+      "sizes": 54
+    }
+  },
+  "endurance_final_load": {
+    "file": "endurance/final_load_model.joblib",
+    "sha256": "31477c66627c29efb2abc5b80f33ba8e043cff0be3c20c5fd772e54d87245339",
+    "name": "Random Forest (ratio to rated load)",
+    "holdout": {
+      "MAE": 322.257,
+      "R2": 0.984,
+      "MAPE": 5.03,
+      "RMSE": 466.523,
+      "rows": 163,
+      "sizes": 54
+    }
+  }
+}

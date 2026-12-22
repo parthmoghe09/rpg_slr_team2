@@ -1,0 +1,182 @@
+{
+  "raw_rows": 834,
+  "clean_rows": 834,
+  "modelling_rows": 832,
+  "excluded_rows": [
+    {
+      "source_row": 233,
+      "Excluded from modelling": "Total Duration contradicts its own stage durations by > 10 h"
+    },
+    {
+      "source_row": 302,
+      "Excluded from modelling": "Total Duration contradicts its own stage durations by > 10 h"
+    }
+  ],
+  "development_rows": 671,
+  "development_groups": 220,
+  "holdout_rows": 161,
+  "holdout_groups": 55,
+  "cells_changed": 124,
+  "steps": [
+    {
+      "step": "normalise codes: SS 1",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: SS 2",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: TL/TT",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Type (TL/TT)",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Belt Type",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Construction Turn-up (U)",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Construction Turn-down (D)",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Construction Breaker / Belt (B)",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Breaker Cord Type",
+      "rows_affected": 775,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Breaker Cord (Denier / Steel construction)",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Tread Compound Code",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Rim Code",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: VF/IF",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: CHO/CFO/NRO",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Tyre Type",
+      "rows_affected": 834,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "normalise codes: Size",
+      "rows_affected": 0,
+      "detail": "strip + upper-case"
+    },
+    {
+      "step": "parse numeric: Tyre Weight D&D Spec. (kg)",
+      "rows_affected": 24,
+      "detail": "2 format fixes, 22 non-numeric -> NaN: ['Proto Spec.', 'Tentative']"
+    },
+    {
+      "step": "parse numeric: Tyre Weight Plant Spec. (kg)",
+      "rows_affected": 6,
+      "detail": "1 format fixes, 5 non-numeric -> NaN: ['Pilot Run spec. not available .', 'Taken from SAP']"
+    },
+    {
+      "step": "parse numeric: Qty of Breakers",
+      "rows_affected": 7,
+      "detail": "0 format fixes, 7 non-numeric -> NaN: ['1890/2-19EPI', '840/2-B34-14EPI']"
+    },
+    {
+      "step": "parse numeric: Rubber Off-Shoulder C2 (Layout, mm)",
+      "rows_affected": 1,
+      "detail": "0 format fixes, 1 non-numeric -> NaN: ['1/2\"']"
+    },
+    {
+      "step": "parse numeric: Rubber Off-Shoulder C4 (Layout, mm)",
+      "rows_affected": 1,
+      "detail": "0 format fixes, 1 non-numeric -> NaN: ['1/2\"']"
+    },
+    {
+      "step": "Qty of Breakers from construction code",
+      "rows_affected": 58,
+      "detail": "code and quantity agree on 740/744 rows"
+    },
+    {
+      "step": "breaker cord family",
+      "rows_affected": 775,
+      "detail": "19 raw spellings -> 9 families"
+    },
+    {
+      "step": "rim diameter vs Size",
+      "rows_affected": 17,
+      "detail": "size unparsed for 0 rows; nominal width disagrees with Size on 0 metric rows; aspect ratio disagrees on 0"
+    },
+    {
+      "step": "implausible: Pressure (PSI)",
+      "rows_affected": 1,
+      "detail": "pressure > 200 psi"
+    },
+    {
+      "step": "implausible: Width (mm)",
+      "rows_affected": 5,
+      "detail": "measured width outside (0.75, 1.35) x nominal width"
+    },
+    {
+      "step": "implausible: Weight (kgf)",
+      "rows_affected": 2,
+      "detail": "weight <= 0"
+    },
+    {
+      "step": "implausible: Hardness SW",
+      "rows_affected": 1,
+      "detail": "hardness <= 0"
+    },
+    {
+      "step": "implausible: Hardness Tread",
+      "rows_affected": 0,
+      "detail": "hardness <= 0"
+    },
+    {
+      "step": "implausible: Weight (kgf) vs spec",
+      "rows_affected": 1,
+      "detail": "measured weight vs spec weight"
+    },
+    {
+      "step": "flag only: Sec. Height vs (OD - rim)/2",
+      "rows_affected": 0,
+      "detail": "outside (0.8, 1.2); kept (cannot tell which of OD, rim or height is wrong)"
+    },
+    {
+      "step": "exclude: target inconsistent",
+      "rows_affected": 2,
+      "detail": "rows kept in the cleaned file, flagged, excluded from training and evaluation"
+    }
+  ]
+}

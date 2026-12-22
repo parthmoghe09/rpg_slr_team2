@@ -1,0 +1,305 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CEAT SLR Backend - Prediction and What-If Request Lifecycle",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-backend-inference.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Frontend client"
+        },
+        "backend": {
+          "label": "Server handler / logic"
+        },
+        "security": {
+          "label": "Error branch"
+        },
+        "database": {
+          "label": "Model artifact"
+        },
+        "cloud": {
+          "label": "Proxy"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "client",
+      "label": "Frontend client (ui/lib/slr-model.ts)"
+    },
+    {
+      "id": "proxy",
+      "label": "Next.js rewrite"
+    },
+    {
+      "id": "api",
+      "label": "FastAPI handlers (src/api/main.py)"
+    },
+    {
+      "id": "logic",
+      "label": "compute_instance_shap"
+    },
+    {
+      "id": "model",
+      "label": "Served model artifacts"
+    },
+    {
+      "id": "err",
+      "label": "Error branches",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c_pred",
+      "lane": "client",
+      "col": 0,
+      "type": "frontend",
+      "label": "predictSLRAsync",
+      "sublabel": "{ inputs }",
+      "width": 160,
+      "yOffset": -45
+    },
+    {
+      "id": "c_wi",
+      "lane": "client",
+      "col": 0,
+      "type": "frontend",
+      "label": "calculateWhatIfAsync",
+      "sublabel": "baseline + simulated",
+      "width": 160,
+      "yOffset": 45
+    },
+    {
+      "id": "c_done",
+      "lane": "client",
+      "col": 5,
+      "type": "frontend",
+      "label": "Store update",
+      "sublabel": "result fields",
+      "width": 160
+    },
+    {
+      "id": "rewrite",
+      "lane": "proxy",
+      "col": 1,
+      "type": "cloud",
+      "label": "/api/backend/*",
+      "sublabel": "to 127.0.0.1:8000/api",
+      "width": 160
+    },
+    {
+      "id": "ep_pred",
+      "lane": "api",
+      "col": 2,
+      "type": "backend",
+      "label": "POST /api/predict",
+      "sublabel": "PredictRequest",
+      "tag": "counter += 1",
+      "width": 160
+    },
+    {
+      "id": "ep_wi",
+      "lane": "api",
+      "col": 3,
+      "type": "backend",
+      "label": "POST /api/what-if",
+      "sublabel": "WhatIfRequest",
+      "tag": "2 calls",
+      "width": 160
+    },
+    {
+      "id": "eng",
+      "lane": "logic",
+      "col": 3,
+      "type": "backend",
+      "label": "Feature engineering",
+      "sublabel": "+12 derived values",
+      "width": 160
+    },
+    {
+      "id": "order",
+      "lane": "logic",
+      "col": 4,
+      "type": "backend",
+      "label": "Approved columns",
+      "sublabel": "29, missing = NaN",
+      "width": 160
+    },
+    {
+      "id": "rf",
+      "lane": "model",
+      "col": 4,
+      "type": "database",
+      "label": "Tuned RF pipeline",
+      "sublabel": "impute, one-hot, RF",
+      "width": 160
+    },
+    {
+      "id": "shap",
+      "lane": "model",
+      "col": 5,
+      "type": "backend",
+      "label": "TreeExplainer",
+      "sublabel": "one-hot summed",
+      "width": 160
+    },
+    {
+      "id": "e422",
+      "lane": "err",
+      "col": 2,
+      "type": "security",
+      "label": "422 validation",
+      "sublabel": "body shape only",
+      "width": 160
+    },
+    {
+      "id": "e500",
+      "lane": "err",
+      "col": 3,
+      "type": "security",
+      "label": "500 wrapped error",
+      "sublabel": "incl. 503 not loaded",
+      "width": 160
+    },
+    {
+      "id": "ui_null",
+      "lane": "err",
+      "col": 5,
+      "type": "security",
+      "label": "Client gets null",
+      "sublabel": "console.error only",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "pred-fetch",
+      "from": "c_pred",
+      "to": "rewrite",
+      "label": "POST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-fetch",
+      "from": "c_wi",
+      "to": "rewrite",
+      "label": "POST"
+    },
+    {
+      "id": "proxy-pred",
+      "from": "rewrite",
+      "to": "ep_pred",
+      "label": "/predict",
+      "variant": "emphasis"
+    },
+    {
+      "id": "proxy-wi",
+      "from": "rewrite",
+      "to": "ep_wi",
+      "label": "/what-if"
+    },
+    {
+      "id": "pred-eng",
+      "from": "ep_pred",
+      "to": "eng",
+      "label": "inputs dict",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wi-eng",
+      "from": "ep_wi",
+      "to": "eng",
+      "label": "each input"
+    },
+    {
+      "id": "eng-order",
+      "from": "eng",
+      "to": "order",
+      "label": "row",
+      "variant": "emphasis"
+    },
+    {
+      "id": "order-rf",
+      "from": "order",
+      "to": "rf",
+      "label": "transform",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rf-shap",
+      "from": "rf",
+      "to": "shap",
+      "label": "X_proc",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shap-return",
+      "from": "shap",
+      "to": "c_done",
+      "label": "200 JSON",
+      "role": "return",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pred-422",
+      "from": "ep_pred",
+      "to": "e422",
+      "label": "bad body",
+      "role": "error",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "eng-500",
+      "from": "eng",
+      "to": "e500",
+      "label": "exception",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "error-to-null",
+      "from": "e500",
+      "to": "ui_null",
+      "label": "non-2xx",
+      "role": "error",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Response fields",
+      "items": [
+        "predict: predicted_slr_mm, derived_features, metrics (from registry), shap, confidence = null",
+        "what-if: baseline_slr_mm, simulated_slr_mm, delta_slr_mm, top_10_contributions"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Validation reality",
+      "items": [
+        "Pydantic checks only that inputs is a dict",
+        "Missing fields become NaN and are median-imputed (an empty request still returns 200)",
+        "Unseen categories are ignored by OneHotEncoder"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Error handling",
+      "items": [
+        "Any exception in predict / what-if becomes HTTP 500",
+        "The 503 for an unloaded model is caught and re-raised as 500",
+        "422 also yields null in the client (422 node sublabel)"
+      ]
+    }
+  ]
+}

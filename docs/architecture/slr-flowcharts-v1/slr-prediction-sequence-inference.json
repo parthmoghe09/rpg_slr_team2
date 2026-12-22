@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CEAT SLR - Prediction Sequence (2/2): Inference and Response",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-prediction-sequence-inference.html",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "column_fit": "spread",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "security": {
+          "label": "error path"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "store",
+      "type": "frontend",
+      "label": "Store",
+      "sublabel": "useAppStore"
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "API client",
+      "sublabel": "slr-model.ts"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "main.py"
+    },
+    {
+      "id": "fe",
+      "type": "backend",
+      "label": "Feature code",
+      "sublabel": "29 inputs"
+    },
+    {
+      "id": "model",
+      "type": "database",
+      "label": "Tuned RF",
+      "sublabel": "+ TreeSHAP"
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 374,
+      "label": "Inference"
+    },
+    {
+      "from": 382,
+      "to": 502,
+      "label": "Response or error"
+    }
+  ],
+  "messages": [
+    {
+      "id": "post",
+      "from": "client",
+      "to": "api",
+      "label": "POST /api/predict",
+      "variant": "emphasis",
+      "note": "body checked only as { inputs: dict }",
+      "y": 170
+    },
+    {
+      "id": "engineer",
+      "from": "api",
+      "to": "fe",
+      "label": "engineer",
+      "variant": "emphasis",
+      "y": 202
+    },
+    {
+      "id": "row",
+      "from": "fe",
+      "to": "api",
+      "label": "29 columns",
+      "variant": "return",
+      "y": 234
+    },
+    {
+      "id": "predict",
+      "from": "api",
+      "to": "model",
+      "label": "transform + predict",
+      "variant": "emphasis",
+      "y": 266
+    },
+    {
+      "id": "slr",
+      "from": "model",
+      "to": "api",
+      "label": "SLR mm",
+      "variant": "return",
+      "y": 298
+    },
+    {
+      "id": "shap",
+      "from": "api",
+      "to": "model",
+      "label": "shap_values",
+      "y": 330
+    },
+    {
+      "id": "contrib",
+      "from": "model",
+      "to": "api",
+      "label": "contributions",
+      "variant": "return",
+      "y": 362
+    },
+    {
+      "id": "response",
+      "from": "api",
+      "to": "client",
+      "label": "200 PredictResponse",
+      "variant": "return",
+      "y": 394
+    },
+    {
+      "id": "result",
+      "from": "client",
+      "to": "store",
+      "label": "PredictionResult",
+      "variant": "return",
+      "y": 426
+    },
+    {
+      "id": "error",
+      "from": "api",
+      "to": "client",
+      "label": "500 on exception",
+      "variant": "security",
+      "note": "incl. model not loaded",
+      "y": 458
+    },
+    {
+      "id": "null",
+      "from": "client",
+      "to": "store",
+      "label": "null, spinner off",
+      "variant": "return",
+      "y": 490
+    }
+  ],
+  "activations": [
+    {
+      "participant": "client",
+      "from": 165,
+      "to": 495,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 165,
+      "to": 463,
+      "type": "backend"
+    },
+    {
+      "participant": "fe",
+      "from": 197,
+      "to": 239,
+      "type": "backend"
+    },
+    {
+      "participant": "model",
+      "from": 261,
+      "to": 367,
+      "type": "database"
+    },
+    {
+      "participant": "store",
+      "from": 421,
+      "to": 495,
+      "type": "frontend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Response",
+      "items": [
+        "predicted_slr_mm, derived_features, metrics (registry), shap; confidence null",
+        "Page shows SLR, top-10 SHAP chart, base value and additivity check"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Error branch",
+      "items": [
+        "Any exception (and the 503 for an unloaded model) becomes HTTP 500",
+        "The UI shows no error message; only the console logs it"
+      ]
+    }
+  ]
+}

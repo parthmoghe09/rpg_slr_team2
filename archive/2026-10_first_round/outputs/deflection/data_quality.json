@@ -1,0 +1,238 @@
+{
+  "rows": 10296,
+  "columns": 86,
+  "duplicate_rows": 0,
+  "duplicate_rows_ignoring_row_id": 1084,
+  "target": "Deflection (mm)",
+  "target_missing": 0,
+  "target_distribution": {
+    "count": 10296.0,
+    "mean": 82.5149,
+    "std": 43.3013,
+    "min": 10.63,
+    "5%": 28.68,
+    "25%": 49.08,
+    "50%": 73.53,
+    "75%": 106.7225,
+    "95%": 168.36,
+    "max": 276.04
+  },
+  "group_column": "Size",
+  "n_groups": 187,
+  "rows_per_group": {
+    "count": 187.0,
+    "mean": 55.06,
+    "std": 73.86,
+    "min": 2.0,
+    "25%": 24.0,
+    "50%": 24.0,
+    "75%": 48.0,
+    "max": 701.0
+  },
+  "columns_with_missing": {
+    "CHO/CFO/NRO": 0.9295,
+    "Ply Rating (num)": 0.7819,
+    "Turn-up Height Ply3 Q3 (Layout, mm)": 0.7811,
+    "VF/IF": 0.764,
+    "LI 2": 0.515,
+    "SS 2": 0.515,
+    "Rubber Off-Shoulder C6 (Layout, mm)": 0.4927,
+    "Turn-up Height Ply2 Q2 (Layout, mm)": 0.4077,
+    "Breaker Width #2 (Layout, mm)": 0.2787,
+    "Rubber Off-Shoulder C5 (Layout, mm)": 0.2499,
+    "Cured Mat Under Bead (Layout, mm)": 0.2423,
+    "Aspect Ratio": 0.2042,
+    "Weight (kgf)": 0.1721,
+    "Load 100% (kgf)": 0.1695,
+    "Load %": 0.1569,
+    "Qty of Breakers": 0.1251,
+    "Breaker Cord EPI": 0.1223,
+    "Breaker Cord Type": 0.119,
+    "Breaker Cord (Denier / Steel construction)": 0.119,
+    "Flipper Height 1 (Layout, mm)": 0.1174,
+    "Breaker EPI (Spec)": 0.103,
+    "Breaker Angle (deg) (Spec)": 0.103,
+    "Breaker Width #1 (Layout, mm)": 0.0901,
+    "Type (TL/TT)": 0.0897,
+    "Rubber RCL F1 (Layout, mm)": 0.0864,
+    "Construction Breaker / Belt (B)": 0.0713,
+    "Rubber Off-Shoulder C4 (Layout, mm)": 0.0422,
+    "Rubber Shoulder C1 (Layout, mm)": 0.0398,
+    "Under Tread Shoulder UT1 (Layout, mm)": 0.0398,
+    "Tyre Weight Plant Spec. (kg)": 0.0307,
+    "Rim Code": 0.0299,
+    "Tyre Weight D&D Spec. (kg)": 0.0223,
+    "Hardness SW": 0.0214,
+    "Ply OP EPI (Spec)": 0.0211,
+    "Chaffer Height 1 (Layout, mm)": 0.0206,
+    "Turn-up Height Ply1 Q1 (Layout, mm)": 0.015,
+    "Under Tread Centre UT (Layout, mm)": 0.015,
+    "Ply OP Angle (deg) (Spec)": 0.0142,
+    "Drum Set": 0.0141,
+    "Construction Turn-down (D)": 0.0118,
+    "Tread Compound Code": 0.0116,
+    "Hardness Tread": 0.0112,
+    "Carcass Section Width M2 (Layout, mm)": 0.0095,
+    "Bead Wire Strands (W)": 0.0095,
+    "Ply OP Cord (Denier)": 0.0095,
+    "Ply OP Cord EPI": 0.0095,
+    "Qty of Plies": 0.0095,
+    "Total Shoulder (Layout, mm)": 0.0095,
+    "Rubber SW F (Layout, mm)": 0.0095,
+    "Carcass Centre M (Layout, mm)": 0.0095,
+    "Carcass Shoulder M1 (Layout, mm)": 0.0095,
+    "Toe to Toe Width (Layout, mm)": 0.0095,
+    "Rubber Centre AA (Layout, mm)": 0.0095,
+    "Construction Turn-up (U)": 0.0095,
+    "Bead Width BW (Layout, mm)": 0.0095,
+    "Rubber Off-Shoulder C2 (Layout, mm)": 0.0095,
+    "Total Centre (Layout, mm)": 0.0095,
+    "Total SW (Layout, mm)": 0.0095,
+    "Rubber Off-Shoulder C3 (Layout, mm)": 0.0095,
+    "Bead Wire Turns (T)": 0.0095,
+    "Ply OP Cord Denier (num)": 0.0095,
+    "Ply IP Cord Denier (num)": 0.0095,
+    "Ply IP Cord EPI": 0.0095,
+    "Ply IP Angle (deg) (Spec)": 0.0095,
+    "Ply IP EPI (Spec)": 0.0095,
+    "Ply IP Cord (Denier)": 0.0095,
+    "Belt Type": 0.0082,
+    "TL/TT": 0.0072,
+    "SS 1": 0.0035,
+    "LI 1": 0.0027,
+    "Sec. Height (mm)": 0.0017,
+    "Deflection %": 0.0017,
+    "Tyre OD (mm)": 0.0008,
+    "Width (mm)": 0.0008,
+    "Radial Stiffness (kgf/mm)": 0.0002
+  },
+  "repeated_measures": {
+    "physical_tyres (key: size + spec weight + measured OD/width/height/weight)": 1089,
+    "load_steps_per_tyre_median": 8.0,
+    "load_steps_per_tyre_max": 46,
+    "tyre_pressure_sweeps": 1156,
+    "distinct_Load_%_steps_top": "{60.0: 1194, 100.0: 1185, 80.0: 1138, 120.0: 1087, 150.0: 1062, 200.0: 1012, 40.0: 935, 230.0: 714}"
+  },
+  "tyre_type_rows": {
+    "Radial": 8186,
+    "Bias": 2110
+  },
+  "invalid_or_suspect_values": [
+    {
+      "check": "Deflection <= 0",
+      "rows": 0
+    },
+    {
+      "check": "Force <= 0",
+      "rows": 0
+    },
+    {
+      "check": "Deflection > Sec. Height",
+      "rows": 2
+    },
+    {
+      "check": "Deflection % > 60 (implausibly large)",
+      "rows": 37
+    },
+    {
+      "check": "S.L.R. != OD/2 - Deflection (> 1 mm)",
+      "rows": 73
+    },
+    {
+      "check": "Force != Load% x Load 100% / 100 (> 1 kgf)",
+      "rows": 82
+    },
+    {
+      "check": "Load % blank (Load 100% also blank on all of them)",
+      "rows": 1615
+    },
+    {
+      "check": "Identity: Radial Stiffness = Force / Deflection (within 1%)",
+      "rows": 10290,
+      "of": 10294
+    },
+    {
+      "check": "Identity: Deflection % = Deflection / Sec. Height x 100 (within 0.01)",
+      "rows": 10276,
+      "of": 10278
+    },
+    {
+      "check": "Identity: S.L.R. = OD/2 - Deflection (within 1 mm)",
+      "rows": 10215,
+      "of": 10296
+    },
+    {
+      "check": "Static Load equals the applied Force",
+      "rows": 2460,
+      "of": 10296
+    },
+    {
+      "check": "Static Load equals the maximum Force of its tyre/pressure sweep",
+      "rows": 8055,
+      "of": 10296
+    },
+    {
+      "check": "Tyre/pressure sweeps with more than one Static Load value",
+      "rows": 917,
+      "of": 1156
+    },
+    {
+      "check": "Sweeps where deflection is not monotonic in force",
+      "rows": 285,
+      "of": 1156
+    }
+  ],
+  "text_in_numeric_columns": [
+    {
+      "column": "Tyre Weight D&D Spec. (kg)",
+      "unparsed_values": 382,
+      "examples": [
+        "Tentative"
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Tyre Weight Plant Spec. (kg)",
+      "unparsed_values": 24,
+      "examples": [
+        "306..616"
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Qty of Breakers",
+      "unparsed_values": 397,
+      "examples": [
+        "1890/2-19EPI",
+        "840/2-B34-14EPI"
+      ],
+      "action": "set to NaN + indicator"
+    }
+  ],
+  "construction_dependent_missingness": [
+    {
+      "column": "Turn-up Height Ply2 Q2 (Layout, mm)",
+      "missing": 4198,
+      "missing_when_U_is_1U_or_2U": 2816,
+      "rows_with_U_1U_or_2U": 6383
+    },
+    {
+      "column": "Turn-up Height Ply3 Q3 (Layout, mm)",
+      "missing": 8042,
+      "missing_when_U_is_1U_2U_3U": 7616,
+      "rows_with_U_1U_2U_3U": 9642
+    },
+    {
+      "column": "Breaker Width #2 (Layout, mm)",
+      "missing": 2869,
+      "missing_when_qty_breakers_le_1": 643,
+      "rows_with_qty_breakers_le_1": 667
+    },
+    {
+      "column": "Breaker Angle (deg) (Spec)",
+      "missing": 1061,
+      "missing_when_qty_breakers_0": 24,
+      "rows_with_qty_breakers_0": 24
+    }
+  ]
+}

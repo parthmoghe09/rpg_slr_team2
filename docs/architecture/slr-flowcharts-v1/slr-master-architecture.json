@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CEAT SLR Simulator - Master Architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-master-architecture.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "Server / proxy"
+        },
+        "external": {
+          "label": "Person"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      40,
+      90
+    ],
+    "cols": 5,
+    "cellW": 156,
+    "cellH": 64,
+    "gapX": 120,
+    "gapY": 110
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Engineer",
+      "sublabel": "user / admin / master",
+      "row": 0,
+      "col": 0,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "React UI",
+      "sublabel": "Next.js App Router",
+      "row": 0,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "browser"
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Next.js server",
+      "sublabel": "rewrite /api/backend",
+      "row": 0,
+      "col": 2,
+      "size": [
+        156,
+        64
+      ],
+      "tag": ":3000"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI app",
+      "sublabel": "src/api/main.py",
+      "row": 0,
+      "col": 3,
+      "size": [
+        156,
+        64
+      ],
+      "tag": ":8000"
+    },
+    {
+      "id": "fe",
+      "type": "backend",
+      "label": "Feature engineering",
+      "sublabel": "29 approved inputs",
+      "row": 0,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Zustand store",
+      "sublabel": "localStorage persist",
+      "row": 1,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Processed CSVs",
+      "sublabel": "features, datasets",
+      "row": 1,
+      "col": 2,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "database",
+      "label": "model_registry.json",
+      "sublabel": "12 entries",
+      "row": 1,
+      "col": 3,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "rf",
+      "type": "backend",
+      "label": "Tuned RF (served)",
+      "sublabel": "model-tuned-rf",
+      "row": 1,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "only servable"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Client-side login",
+      "sublabel": "hard-coded demo list",
+      "row": 2,
+      "col": 1,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "no server auth"
+    },
+    {
+      "id": "training",
+      "type": "backend",
+      "label": "Offline training",
+      "sublabel": "notebooks, experiments/v2",
+      "row": 2,
+      "col": 2,
+      "size": [
+        156,
+        64
+      ]
+    },
+    {
+      "id": "candidate",
+      "type": "backend",
+      "label": "v2 ExtraTrees",
+      "sublabel": "registered, not served",
+      "row": 2,
+      "col": 3,
+      "size": [
+        156,
+        64
+      ],
+      "tag": "select -> 400"
+    },
+    {
+      "id": "shap",
+      "type": "backend",
+      "label": "TreeSHAP",
+      "sublabel": "per-request explain",
+      "row": 2,
+      "col": 4,
+      "size": [
+        156,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser",
+      "wraps": [
+        "ui",
+        "store",
+        "auth"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Local host 127.0.0.1 (no deployment config)",
+      "wraps": [
+        "proxy",
+        "api",
+        "fe",
+        "files",
+        "registry",
+        "rf",
+        "training",
+        "candidate",
+        "shap"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "FastAPI process: no auth, CORS *",
+      "wraps": [
+        "api",
+        "fe",
+        "rf",
+        "shap"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-opens-ui",
+      "from": "users",
+      "to": "ui",
+      "label": "HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-fetch",
+      "from": "ui",
+      "to": "proxy",
+      "label": "fetch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "proxy-rewrite",
+      "from": "proxy",
+      "to": "api",
+      "label": "/api/*",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-engineer",
+      "from": "api",
+      "to": "fe",
+      "label": "inputs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fe-predict",
+      "from": "fe",
+      "to": "rf",
+      "label": "29 cols",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rf-explain",
+      "from": "rf",
+      "to": "shap",
+      "label": "SHAP"
+    },
+    {
+      "id": "ui-state",
+      "from": "ui",
+      "to": "store",
+      "label": "state"
+    },
+    {
+      "id": "store-login",
+      "from": "store",
+      "to": "auth",
+      "label": "login()",
+      "variant": "security"
+    },
+    {
+      "id": "api-files",
+      "from": "api",
+      "to": "files",
+      "label": "read CSV"
+    },
+    {
+      "id": "api-registry",
+      "from": "api",
+      "to": "registry",
+      "label": "metrics"
+    },
+    {
+      "id": "registry-candidate",
+      "from": "registry",
+      "to": "candidate",
+      "label": "listed",
+      "variant": "dashed"
+    },
+    {
+      "id": "training-candidate",
+      "from": "training",
+      "to": "candidate",
+      "label": ".pkl",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Served vs candidate",
+      "items": [
+        "Only model-tuned-rf is servable (SERVABLE_MODEL_IDS)",
+        "v2 ExtraTrees is registered; POST /api/models/select returns 400",
+        "9 of 12 registry entries point to files that do not exist"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security as implemented",
+      "items": [
+        "Login and role guard run only in the browser",
+        "API has no authentication; CORS allows * with credentials",
+        "/api/features and /api/datasets return raw records"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Browser-local placeholders",
+      "items": [
+        "Model upload generates random metrics",
+        "Dataset/model delete, feature edits and directory actions stay in localStorage",
+        "Vercel Analytics loads only when NODE_ENV is production"
+      ]
+    }
+  ]
+}

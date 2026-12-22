@@ -1,0 +1,122 @@
+[
+  {
+    "repeat": 0,
+    "fold": 0,
+    "train_rows": 563,
+    "val_rows": 108,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 0,
+    "fold": 1,
+    "train_rows": 580,
+    "val_rows": 91,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 0,
+    "fold": 2,
+    "train_rows": 452,
+    "val_rows": 219,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 0,
+    "fold": 3,
+    "train_rows": 527,
+    "val_rows": 144,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 0,
+    "fold": 4,
+    "train_rows": 562,
+    "val_rows": 109,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 1,
+    "fold": 0,
+    "train_rows": 514,
+    "val_rows": 157,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 1,
+    "fold": 1,
+    "train_rows": 549,
+    "val_rows": 122,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 1,
+    "fold": 2,
+    "train_rows": 536,
+    "val_rows": 135,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 1,
+    "fold": 3,
+    "train_rows": 544,
+    "val_rows": 127,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 1,
+    "fold": 4,
+    "train_rows": 541,
+    "val_rows": 130,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 2,
+    "fold": 0,
+    "train_rows": 509,
+    "val_rows": 162,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 2,
+    "fold": 1,
+    "train_rows": 569,
+    "val_rows": 102,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 2,
+    "fold": 2,
+    "train_rows": 546,
+    "val_rows": 125,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 2,
+    "fold": 3,
+    "train_rows": 495,
+    "val_rows": 176,
+    "train_groups": 176,
+    "val_groups": 44
+  },
+  {
+    "repeat": 2,
+    "fold": 4,
+    "train_rows": 565,
+    "val_rows": 106,
+    "train_groups": 176,
+    "val_groups": 44
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "repeat": 0,
+    "fold": 0,
+    "train_rows": 539,
+    "val_rows": 131,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 0,
+    "fold": 1,
+    "train_rows": 557,
+    "val_rows": 113,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 0,
+    "fold": 2,
+    "train_rows": 503,
+    "val_rows": 167,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 0,
+    "fold": 3,
+    "train_rows": 533,
+    "val_rows": 137,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 0,
+    "fold": 4,
+    "train_rows": 548,
+    "val_rows": 122,
+    "train_groups": 176,
+    "val_groups": 43,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 1,
+    "fold": 0,
+    "train_rows": 530,
+    "val_rows": 140,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 1,
+    "fold": 1,
+    "train_rows": 537,
+    "val_rows": 133,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 1,
+    "fold": 2,
+    "train_rows": 516,
+    "val_rows": 154,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 1,
+    "fold": 3,
+    "train_rows": 535,
+    "val_rows": 135,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 1,
+    "fold": 4,
+    "train_rows": 562,
+    "val_rows": 108,
+    "train_groups": 176,
+    "val_groups": 43,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 2,
+    "fold": 0,
+    "train_rows": 533,
+    "val_rows": 137,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 2,
+    "fold": 1,
+    "train_rows": 526,
+    "val_rows": 144,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 2,
+    "fold": 2,
+    "train_rows": 560,
+    "val_rows": 110,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 2,
+    "fold": 3,
+    "train_rows": 526,
+    "val_rows": 144,
+    "train_groups": 175,
+    "val_groups": 44,
+    "groups_shared": 0
+  },
+  {
+    "repeat": 2,
+    "fold": 4,
+    "train_rows": 535,
+    "val_rows": 135,
+    "train_groups": 176,
+    "val_groups": 43,
+    "groups_shared": 0
+  }
+]

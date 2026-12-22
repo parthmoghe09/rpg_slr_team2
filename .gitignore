@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+catboost_info/
+*.log
+*.tmp
+
+# Web app
+node_modules/
+ui/.next/
+*.tsbuildinfo
+
+# Secrets and server state
+.env
+.env.local
+.env*.local
+instance/
+
+# Confidential CEAT data: kept on disk, never committed
+/data/*
+!/data/README.md
+data_clean/
+/reports/**/*.csv
+/reports/**/*.jsonl
+/reports/**/*.xlsx
+/reports/v2/private/
+
+# Model binaries (large, trained on CEAT data): kept on disk, never committed
+*.pkl
+*.joblib
+
+# Outputs written when training is re-run
+/training/**/outputs/
+
+# Data/model bundle shared outside git
+*.zip
+
+# Written by the Next.js dev server
+ui/AGENTS.md
+ui/CLAUDE.md

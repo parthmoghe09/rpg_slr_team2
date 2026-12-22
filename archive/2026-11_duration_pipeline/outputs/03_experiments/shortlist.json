@@ -1,0 +1,157 @@
+{
+  "registered_at": "2026-11-02 09:15:49",
+  "rule": "3 lowest mean CV MAE among tuned singles and ensembles (15 identical group splits); fixed before the hold-out is read",
+  "feature_configuration": {
+    "features": "base + engineered",
+    "selector": "none",
+    "log_target": false,
+    "rule": "lowest mean CV MAE averaged over ExtraTrees and LightGBM; log target kept only if it lowers that mean"
+  },
+  "candidates": [
+    {
+      "experiment": "I6 Group stacking (top 3 tuned, NN-ridge meta)",
+      "spec": {
+        "kind": "stack",
+        "name": "stack",
+        "members": [
+          {
+            "kind": "single",
+            "name": "ExtraTrees",
+            "model": "ExtraTrees",
+            "params": {
+              "max_depth": null,
+              "max_features": 0.5109418317515857,
+              "min_samples_leaf": 2,
+              "n_estimators": 352
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          },
+          {
+            "kind": "single",
+            "name": "CatBoost",
+            "model": "CatBoost",
+            "params": {
+              "bagging_temperature": 0.8036720768991145,
+              "depth": 6,
+              "iterations": 489,
+              "l2_leaf_reg": 1.453985370564031,
+              "learning_rate": 0.018538412962655976,
+              "random_strength": 1.281323365878769
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          },
+          {
+            "kind": "single",
+            "name": "XGBoost",
+            "model": "XGBoost",
+            "params": {
+              "colsample_bytree": 0.43910097707392065,
+              "learning_rate": 0.010150665434429315,
+              "max_depth": 4,
+              "min_child_weight": 19,
+              "n_estimators": 792,
+              "reg_alpha": 0.7004349545230062,
+              "reg_lambda": 9.06485009136763,
+              "subsample": 0.8029799873905057
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          }
+        ],
+        "features": "base + engineered"
+      },
+      "cv_MAE_mean": 21.469382375451673,
+      "cv_MAE_std": 2.87782925149756,
+      "cv_MAPE_mean": 49.937447364096315,
+      "cv_R2_mean": 0.16031589009638408
+    },
+    {
+      "experiment": "I6 Mean ensemble (top 3 tuned)",
+      "spec": {
+        "kind": "mean",
+        "name": "mean",
+        "members": [
+          {
+            "kind": "single",
+            "name": "ExtraTrees",
+            "model": "ExtraTrees",
+            "params": {
+              "max_depth": null,
+              "max_features": 0.5109418317515857,
+              "min_samples_leaf": 2,
+              "n_estimators": 352
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          },
+          {
+            "kind": "single",
+            "name": "CatBoost",
+            "model": "CatBoost",
+            "params": {
+              "bagging_temperature": 0.8036720768991145,
+              "depth": 6,
+              "iterations": 489,
+              "l2_leaf_reg": 1.453985370564031,
+              "learning_rate": 0.018538412962655976,
+              "random_strength": 1.281323365878769
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          },
+          {
+            "kind": "single",
+            "name": "XGBoost",
+            "model": "XGBoost",
+            "params": {
+              "colsample_bytree": 0.43910097707392065,
+              "learning_rate": 0.010150665434429315,
+              "max_depth": 4,
+              "min_child_weight": 19,
+              "n_estimators": 792,
+              "reg_alpha": 0.7004349545230062,
+              "reg_lambda": 9.06485009136763,
+              "subsample": 0.8029799873905057
+            },
+            "selector": "none",
+            "log_target": false,
+            "features": "base + engineered"
+          }
+        ],
+        "features": "base + engineered"
+      },
+      "cv_MAE_mean": 21.64541064471413,
+      "cv_MAE_std": 2.855146663041023,
+      "cv_MAPE_mean": 51.688268321769414,
+      "cv_R2_mean": 0.17756534539562122
+    },
+    {
+      "experiment": "I5 ExtraTrees tuned (15 splits, params from full-dev search)",
+      "spec": {
+        "kind": "single",
+        "name": "ExtraTrees",
+        "model": "ExtraTrees",
+        "params": {
+          "max_depth": null,
+          "max_features": 0.5109418317515857,
+          "min_samples_leaf": 2,
+          "n_estimators": 352
+        },
+        "selector": "none",
+        "log_target": false,
+        "features": "base + engineered"
+      },
+      "cv_MAE_mean": 21.751888877905262,
+      "cv_MAE_std": 3.2547294056988325,
+      "cv_MAPE_mean": 52.057917802198475,
+      "cv_R2_mean": 0.15284064866575534
+    }
+  ]
+}

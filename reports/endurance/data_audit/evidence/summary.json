@@ -1,0 +1,323 @@
+{
+  "rows": 834,
+  "columns": 129,
+  "row_id_unique": true,
+  "row_id_range": [
+    1,
+    834
+  ],
+  "row_id_gaps": 0,
+  "exact_duplicate_rows": 0,
+  "duplicate_rows_ignoring_row_id": 3,
+  "sequencing": {
+    "tests_with_a_gap_(stage_i_empty_but_later_stage_filled)": 0,
+    "tests_where_load/kg/speed/duration_filled_pattern_differs": 0,
+    "stages_recorded_equals_filled_stage_columns": 800,
+    "stages_recorded_gt_10": 34,
+    "stages_recorded_lt_filled": 0,
+    "filled_stage_count_distribution": {
+      "1": 22,
+      "2": 4,
+      "3": 52,
+      "4": 83,
+      "5": 477,
+      "6": 32,
+      "7": 25,
+      "8": 103,
+      "9": 2,
+      "10": 34
+    },
+    "stages_recorded_distribution": {
+      "1": 22,
+      "2": 4,
+      "3": 52,
+      "4": 83,
+      "5": 477,
+      "6": 32,
+      "7": 25,
+      "8": 103,
+      "9": 2,
+      "12": 1,
+      "14": 2,
+      "15": 1,
+      "16": 3,
+      "18": 1,
+      "20": 4,
+      "21": 1,
+      "28": 1,
+      "30": 1,
+      "38": 1,
+      "42": 2,
+      "43": 1,
+      "59": 1,
+      "61": 1,
+      "66": 2,
+      "80": 1,
+      "82": 1,
+      "83": 1,
+      "90": 1,
+      "115": 1,
+      "116": 1,
+      "119": 3,
+      "120": 1,
+      "121": 1
+    }
+  },
+  "stage_transitions": {
+    "transitions": 3618,
+    "load_pct_increases": 2650,
+    "load_pct_unchanged": 895,
+    "load_pct_decreases": 73,
+    "speed_increases": 748,
+    "speed_unchanged": 2767,
+    "speed_decreases": 103,
+    "tests_with_constant_speed": 641
+  },
+  "reconstruction": {
+    "all_tests": 834,
+    "match_within_0.05h": 780,
+    "mismatch": 54,
+    "mismatch_among_tests_with_<=10_stages": 20,
+    "mismatch_among_tests_with_>10_stages": 34,
+    "tests_with_>10_stages_that_still_match": 0,
+    "abs_diff_distribution_mismatches": {
+      "count": 54.0,
+      "mean": 37.015,
+      "std": 39.088,
+      "min": 0.11,
+      "25%": 1.963,
+      "50%": 22.0,
+      "75%": 71.35,
+      "max": 116.0
+    },
+    "sign_of_mismatch_(recon_minus_total)": {
+      "recon_lower": 37,
+      "recon_higher": 17
+    }
+  },
+  "final_stage": {
+    "Final Stage Load % == last recorded stage Load % (+-0.01)": 817,
+    "Final Stage Load (kg) == last recorded stage Load (kg) (+-0.5)": 833,
+    "Duration in Last Stage == last recorded stage duration (+-0.05)": 787,
+    "Final Stage Load % == Final Stage Load kg / Load 100% x 100 (+-0.1)": 807,
+    "Final Stage Load % == ... (+-1.0)": 822,
+    "Stage-i Load % == Stage-i kg / Load 100% x 100 (+-0.1), all recorded stages": 804,
+    "Total Distance == sum(speed x duration) (+-1 km)": 697,
+    "Max Speed == highest recorded stage speed": 834,
+    "Final Stage Load % blank or 0": 2
+  },
+  "last_stage_status_by_result": {
+    "FAIL": {
+      "full (equals completed reference)": 4,
+      "longer than completed reference": 27,
+      "no reference": 27,
+      "partial (shorter than completed reference)": 32
+    },
+    "PASS": {
+      "full (equals completed reference)": 95,
+      "longer than completed reference": 452,
+      "no reference": 62,
+      "partial (shorter than completed reference)": 133
+    },
+    "blank": {
+      "full (equals completed reference)": 0,
+      "longer than completed reference": 0,
+      "no reference": 0,
+      "partial (shorter than completed reference)": 2
+    }
+  },
+  "rule_95h": {
+    "valid_total_duration": 834,
+    "derived_PASS": 468,
+    "derived_FAIL": 366,
+    "stored_result_present": 832,
+    "stored_blank": 2,
+    "agree": 520,
+    "disagree": 312,
+    "disagree_pct": 37.5,
+    "crosstab_stored_vs_derived": {
+      "FAIL": {
+        "FAIL": 71,
+        "PASS": 293,
+        "blank": 2
+      },
+      "PASS": {
+        "FAIL": 19,
+        "PASS": 449,
+        "blank": 0
+      }
+    }
+  },
+  "discrepancy_breakdown": {
+    "stored PASS but < 95 h": {
+      "full (equals completed reference)": 94,
+      "longer than completed reference": 48,
+      "no reference": 35,
+      "partial (shorter than completed reference)": 116
+    },
+    "stored FAIL but >= 95 h": {
+      "longer than completed reference": 12,
+      "no reference": 6,
+      "partial (shorter than completed reference)": 1
+    },
+    "stored PASS < 95 h, by stage-1 setting (top)": {
+      "74%/20km/h": 138,
+      "76%/20km/h": 70,
+      "72%/20km/h": 63,
+      "100%/20km/h": 7,
+      "170%/20km/h": 5,
+      "66%/20km/h": 3,
+      "100%/10km/h": 2,
+      "112%/20km/h": 1
+    },
+    "stored PASS < 95 h, total duration top values": {
+      "87.0": 67,
+      "47.0": 22,
+      "75.0": 18,
+      "24.0": 4,
+      "12.0": 2,
+      "78.0": 2,
+      "74.05": 2,
+      "74.36": 2,
+      "55.0": 2,
+      "76.33": 2
+    },
+    "stored FAIL >= 95 h, total durations": [
+      95.0,
+      95.0,
+      95.0,
+      95.0,
+      95.0,
+      95.0,
+      95.05,
+      95.58,
+      98.42,
+      109.4,
+      109.8,
+      113.0,
+      113.72,
+      114.0,
+      117.22,
+      130.37,
+      131.37,
+      139.15,
+      150.0
+    ],
+    "stored PASS < 95 h with total-duration reconstruction mismatch": 15
+  },
+  "agreement_by_stage1_setting": {
+    "74%/20km/h": {
+      "tests": 400,
+      "agree": 0.642,
+      "stored_fail": 23
+    },
+    "72%/20km/h": {
+      "tests": 178,
+      "agree": 0.629,
+      "stored_fail": 14
+    },
+    "76%/20km/h": {
+      "tests": 141,
+      "agree": 0.504,
+      "stored_fail": 3
+    },
+    "100%/20km/h": {
+      "tests": 72,
+      "agree": 0.75,
+      "stored_fail": 45
+    },
+    "50%/20km/h": {
+      "tests": 7,
+      "agree": 1.0,
+      "stored_fail": 0
+    },
+    "70%/20km/h": {
+      "tests": 7,
+      "agree": 0.857,
+      "stored_fail": 0
+    },
+    "66%/20km/h": {
+      "tests": 5,
+      "agree": 0.4,
+      "stored_fail": 0
+    },
+    "170%/20km/h": {
+      "tests": 5,
+      "agree": 0.0,
+      "stored_fail": 0
+    },
+    "100%/30km/h": {
+      "tests": 4,
+      "agree": 0.75,
+      "stored_fail": 3
+    },
+    "100%/10km/h": {
+      "tests": 2,
+      "agree": 0.0,
+      "stored_fail": 0
+    },
+    "76%/15km/h": {
+      "tests": 2,
+      "agree": 0.5,
+      "stored_fail": 1
+    },
+    "104%/30km/h": {
+      "tests": 1,
+      "agree": 1.0,
+      "stored_fail": 1
+    }
+  },
+  "stage_wise": {
+    "stage_rows_(tests_with_<=10_stages)": 4112,
+    "tests_used": 800,
+    "failure_events": 68,
+    "tests_with_>10_stages_(sequence_truncated)": 34,
+    "failures_among_truncated": 22
+  },
+  "test_result_counts": {
+    "PASS": 742,
+    "FAIL": 90,
+    "blank": 2
+  },
+  "total_duration_top_values": {
+    "95.0": 243,
+    "150.0": 115,
+    "87.0": 67,
+    "47.0": 22,
+    "75.0": 18,
+    "24.0": 4,
+    "56.48": 2,
+    "46.0": 2,
+    "82.06": 2,
+    "74.05": 2
+  },
+  "stage1_setting_counts": {
+    "74%/20km/h": 401,
+    "72%/20km/h": 178,
+    "76%/20km/h": 141,
+    "100%/20km/h": 72,
+    "70%/20km/h": 7,
+    "50%/20km/h": 7,
+    "66%/20km/h": 6,
+    "170%/20km/h": 5,
+    "100%/30km/h": 4,
+    "100%/10km/h": 2
+  },
+  "first_stage_signature_counts": {
+    "7h@75%/20": 222,
+    "7h@73%/20": 210,
+    "7h@74%/20": 154,
+    "7h@72%/20": 64,
+    "2h@100%/20": 62,
+    "7h@71%/20": 35,
+    "7h@76%/20": 30,
+    "84h@49%/20": 7,
+    "2h@73%/20": 5,
+    "7h@66%/20": 5
+  },
+  "OD_growth_by_result_nonnull": {
+    "FAIL": 7,
+    "PASS": 511,
+    "blank": 0
+  }
+}

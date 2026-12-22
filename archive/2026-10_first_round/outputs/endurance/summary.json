@@ -1,0 +1,6 @@
+{
+  "total_duration": "NOT RELIABLE: best CV MAE is only 3.0% below the best baseline (Baseline: mean (DummyRegressor)), hold-out R2 0.0743. Evaluation kept for the record; no model artifact saved.",
+  "final_stage_load_pct": "trained and evaluated",
+  "pass_fail_95h": "not trained",
+  "runtime_seconds": 52.2
+}

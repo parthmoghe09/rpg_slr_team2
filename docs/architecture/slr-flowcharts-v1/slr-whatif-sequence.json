@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CEAT SLR - What-If Sequence",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-whatif-sequence.html",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Engineer",
+      "sublabel": "browser"
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "What-If page",
+      "sublabel": "WhatIfView"
+    },
+    {
+      "id": "store",
+      "type": "frontend",
+      "label": "Store",
+      "sublabel": "useAppStore"
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "API client",
+      "sublabel": "slr-model.ts"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "POST /api/what-if"
+    },
+    {
+      "id": "model",
+      "type": "database",
+      "label": "Served model",
+      "sublabel": "features, RF, SHAP"
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 238,
+      "label": "Adjust"
+    },
+    {
+      "from": 242,
+      "to": 350,
+      "label": "Submit"
+    },
+    {
+      "from": 354,
+      "to": 462,
+      "label": "Two inferences"
+    },
+    {
+      "from": 466,
+      "to": 574,
+      "label": "Render"
+    }
+  ],
+  "messages": [
+    {
+      "id": "open",
+      "from": "user",
+      "to": "page",
+      "label": "open What-If",
+      "note": "reads baseline + SHAP from store",
+      "y": 170
+    },
+    {
+      "id": "slide",
+      "from": "user",
+      "to": "page",
+      "label": "move sliders",
+      "note": "top-10 numeric features",
+      "y": 198
+    },
+    {
+      "id": "delta",
+      "from": "page",
+      "to": "store",
+      "label": "setSliderDelta",
+      "y": 226
+    },
+    {
+      "id": "calc",
+      "from": "user",
+      "to": "page",
+      "label": "Quick Calculate",
+      "variant": "emphasis",
+      "y": 254
+    },
+    {
+      "id": "run",
+      "from": "page",
+      "to": "store",
+      "label": "runWhatIfCalculation",
+      "variant": "emphasis",
+      "note": "simulated = base x (1 + pct/100)",
+      "y": 282
+    },
+    {
+      "id": "call",
+      "from": "store",
+      "to": "client",
+      "label": "calculateWhatIfAsync",
+      "variant": "emphasis",
+      "y": 310
+    },
+    {
+      "id": "post",
+      "from": "client",
+      "to": "api",
+      "label": "POST /api/what-if",
+      "variant": "emphasis",
+      "note": "baseline + simulated inputs",
+      "y": 338
+    },
+    {
+      "id": "base-pred",
+      "from": "api",
+      "to": "model",
+      "label": "baseline predict",
+      "variant": "emphasis",
+      "y": 366
+    },
+    {
+      "id": "base-slr",
+      "from": "model",
+      "to": "api",
+      "label": "baseline SLR",
+      "variant": "return",
+      "y": 394
+    },
+    {
+      "id": "sim-pred",
+      "from": "api",
+      "to": "model",
+      "label": "simulated + SHAP",
+      "variant": "emphasis",
+      "y": 422
+    },
+    {
+      "id": "sim-slr",
+      "from": "model",
+      "to": "api",
+      "label": "SLR + contributions",
+      "variant": "return",
+      "y": 450
+    },
+    {
+      "id": "resp",
+      "from": "api",
+      "to": "client",
+      "label": "200 delta + top-10",
+      "variant": "return",
+      "y": 478
+    },
+    {
+      "id": "result",
+      "from": "client",
+      "to": "store",
+      "label": "WhatIfResult",
+      "variant": "return",
+      "y": 506
+    },
+    {
+      "id": "update",
+      "from": "store",
+      "to": "page",
+      "label": "simulated SLR, delta",
+      "variant": "return",
+      "y": 534
+    },
+    {
+      "id": "show",
+      "from": "page",
+      "to": "user",
+      "label": "table + chart",
+      "variant": "return",
+      "y": 562
+    }
+  ],
+  "activations": [
+    {
+      "participant": "page",
+      "from": 165,
+      "to": 567,
+      "type": "frontend"
+    },
+    {
+      "participant": "store",
+      "from": 221,
+      "to": 539,
+      "type": "frontend"
+    },
+    {
+      "participant": "client",
+      "from": 305,
+      "to": 511,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 333,
+      "to": 483,
+      "type": "backend"
+    },
+    {
+      "participant": "model",
+      "from": 361,
+      "to": 455,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Held constant",
+      "items": [
+        "Categoricals (tyre_size, ply_material, rim_code) and all non-slider fields",
+        "Sliders range -15% to +15% in 1% steps; not live, button-triggered"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Differences from prediction",
+      "items": [
+        "Backend recomputes the baseline; delta = simulated - baseline",
+        "Returns top-10 SHAP for the simulated input only; no metrics"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Failure + follow-up",
+      "items": [
+        "Non-2xx returns null; isSimulating resets silently",
+        "Detailed report seeds the prediction form; Predict must be pressed again"
+      ]
+    }
+  ]
+}

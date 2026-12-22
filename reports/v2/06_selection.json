@@ -1,0 +1,10 @@
+{
+  "finalist": "S|et|F3|T2",
+  "kind": "single",
+  "rule": "(fixed before running): lowest repeated-CV MAPE; candidates whose paired fold\ndifference to the best is within 1 SD of that paired difference are 'tied'; among tied candidates\npick the simplest (single untuned < single tuned < stack), tie-break by lower fold-SD.",
+  "best_by_mean": "T|et|F3|T2",
+  "model": "et",
+  "fs": "F3",
+  "target": "T2",
+  "params": {}
+}

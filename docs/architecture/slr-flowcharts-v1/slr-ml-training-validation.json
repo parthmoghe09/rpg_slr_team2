@@ -1,0 +1,338 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CEAT SLR - Training and Validation Protocols",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-ml-training-validation.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Training / validation step"
+        },
+        "security": {
+          "label": "Control / known gap"
+        },
+        "database": {
+          "label": "Data / artifact"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "legacy",
+      "label": "Legacy v1 (notebooks 04 / 05)"
+    },
+    {
+      "id": "v2",
+      "label": "v2 protocol (experiments/v2)"
+    },
+    {
+      "id": "post",
+      "label": "After selection (no feedback)"
+    },
+    {
+      "id": "gaps",
+      "label": "Known gaps",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l_table",
+      "lane": "legacy",
+      "col": 0,
+      "type": "database",
+      "label": "v1 feature table",
+      "sublabel": "3,101 rows",
+      "width": 140
+    },
+    {
+      "id": "l_split",
+      "lane": "legacy",
+      "col": 1,
+      "type": "backend",
+      "label": "GroupShuffleSplit",
+      "sublabel": "80/20 by tyre_size",
+      "width": 140
+    },
+    {
+      "id": "l_cv",
+      "lane": "legacy",
+      "col": 2,
+      "type": "backend",
+      "label": "5-fold GroupKFold",
+      "sublabel": "on legacy train",
+      "width": 140
+    },
+    {
+      "id": "l_tune",
+      "lane": "legacy",
+      "col": 3,
+      "type": "backend",
+      "label": "Tuned candidates",
+      "sublabel": "RF, XGB, Cat, stack",
+      "width": 140
+    },
+    {
+      "id": "l_test",
+      "lane": "legacy",
+      "col": 4,
+      "type": "security",
+      "label": "Legacy test",
+      "sublabel": "reused to choose",
+      "tag": "not independent",
+      "width": 140
+    },
+    {
+      "id": "l_served",
+      "lane": "legacy",
+      "col": 5,
+      "type": "database",
+      "label": "Tuned RF .pkl",
+      "sublabel": "served model",
+      "width": 140
+    },
+    {
+      "id": "v_qa",
+      "lane": "v2",
+      "col": 0,
+      "type": "security",
+      "label": "QA rule frozen",
+      "sublabel": "no SLR used",
+      "width": 140
+    },
+    {
+      "id": "v_lock",
+      "lane": "v2",
+      "col": 1,
+      "type": "security",
+      "label": "Locked holdout",
+      "sublabel": "18 components",
+      "tag": "hashed",
+      "width": 140
+    },
+    {
+      "id": "v_folds",
+      "lane": "v2",
+      "col": 2,
+      "type": "backend",
+      "label": "Size-grouped folds",
+      "sublabel": "5 folds x 3 seeds",
+      "width": 140
+    },
+    {
+      "id": "v_matrix",
+      "lane": "v2",
+      "col": 3,
+      "type": "backend",
+      "label": "Fold-safe matrix",
+      "sublabel": "F0-F4 x T0-T2",
+      "width": 140
+    },
+    {
+      "id": "v_select",
+      "lane": "v2",
+      "col": 4,
+      "type": "backend",
+      "label": "Pre-set selection",
+      "sublabel": "ET F3 T2 untuned",
+      "width": 140
+    },
+    {
+      "id": "v_holdout",
+      "lane": "v2",
+      "col": 5,
+      "type": "security",
+      "label": "Holdout opened once",
+      "sublabel": "MAPE 2.149%",
+      "width": 140
+    },
+    {
+      "id": "p_explain",
+      "lane": "post",
+      "col": 3,
+      "type": "backend",
+      "label": "Explain + intervals",
+      "sublabel": "SHAP, ablation",
+      "tag": "post-hoc",
+      "width": 140
+    },
+    {
+      "id": "p_candidate",
+      "lane": "post",
+      "col": 4,
+      "type": "database",
+      "label": "v2 candidate .pkl",
+      "sublabel": "run 20261005",
+      "width": 140
+    },
+    {
+      "id": "p_registry",
+      "lane": "post",
+      "col": 5,
+      "type": "database",
+      "label": "Registry entry",
+      "sublabel": "servable: false",
+      "width": 140
+    },
+    {
+      "id": "g_domain",
+      "lane": "gaps",
+      "col": 1,
+      "type": "security",
+      "label": "Holdout coverage",
+      "sublabel": "no IF/VF, no small OD",
+      "width": 140
+    },
+    {
+      "id": "g_component",
+      "lane": "gaps",
+      "col": 2,
+      "type": "security",
+      "label": "Component CV",
+      "sublabel": "defined, never run",
+      "width": 140
+    }
+  ],
+  "edges": [
+    {
+      "id": "l1",
+      "from": "l_table",
+      "to": "l_split",
+      "label": "seed 42",
+      "variant": "emphasis"
+    },
+    {
+      "id": "l2",
+      "from": "l_split",
+      "to": "l_cv",
+      "label": "train",
+      "variant": "emphasis"
+    },
+    {
+      "id": "l3",
+      "from": "l_cv",
+      "to": "l_tune",
+      "label": "CV MAPE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "l4",
+      "from": "l_tune",
+      "to": "l_test",
+      "label": "compare",
+      "variant": "security"
+    },
+    {
+      "id": "l5",
+      "from": "l_test",
+      "to": "l_served",
+      "label": "RF chosen",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v1",
+      "from": "v_qa",
+      "to": "v_lock",
+      "label": "then",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v2e",
+      "from": "v_lock",
+      "to": "v_folds",
+      "label": "train split",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v3",
+      "from": "v_folds",
+      "to": "v_matrix",
+      "label": "same folds",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v4",
+      "from": "v_matrix",
+      "to": "v_select",
+      "label": "CV only",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v5",
+      "from": "v_select",
+      "to": "v_holdout",
+      "label": "finalist",
+      "variant": "emphasis"
+    },
+    {
+      "id": "p1",
+      "from": "v_holdout",
+      "to": "p_candidate",
+      "label": "save",
+      "variant": "dashed"
+    },
+    {
+      "id": "p2",
+      "from": "p_candidate",
+      "to": "p_registry",
+      "label": "register",
+      "variant": "dashed"
+    },
+    {
+      "id": "p3",
+      "from": "p_candidate",
+      "to": "p_explain",
+      "label": "analyse",
+      "variant": "dashed"
+    },
+    {
+      "id": "gap1",
+      "from": "v_lock",
+      "to": "g_domain",
+      "label": "limits",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "gap2",
+      "from": "v_folds",
+      "to": "g_component",
+      "label": "missing check",
+      "role": "error",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "v2 results (aggregate)",
+      "items": [
+        "CV MAPE 2.039% +/- 0.385 (15 fold evaluations)",
+        "Holdout 2.149%; baseline config on same rows 4.180%",
+        "Target T2 = (R0 - SLR) / H, inverted to mm"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Leakage controls",
+      "items": [
+        "Imputation and encoding fitted inside each training fold",
+        "Nested tuning and stacking use inner group folds only",
+        "force, deflection, SLR and qa_* never enter predictors"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Policy conflict",
+      "items": [
+        "Project docs exclude Load % and Test Pressure as inputs",
+        "Every shipped model uses load_percent and pressure_psi"
+      ]
+    }
+  ]
+}

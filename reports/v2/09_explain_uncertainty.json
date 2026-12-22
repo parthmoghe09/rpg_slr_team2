@@ -1,0 +1,94 @@
+{
+  "candidate_dir": "models\\v2_candidates\\slr_v2_20261005_000314",
+  "finalist": "S|et|F3|T2",
+  "shap": {
+    "explained_rows": {
+      "holdout": 251,
+      "train_sample": 250,
+      "note": "fixed random sample (seed 0) for compute reasons; exact TreeSHAP, not approximated"
+    },
+    "method": "TreeSHAP on the fitted regressor in transformed-target space, mapped exactly to mm via the per-row affine inverse (T1: x R0; T2: x (-H), sign reversed); one-hot columns summed per source feature",
+    "additivity_max_abs_error_mm": {
+      "holdout": 2.8421709430404007e-12,
+      "train_sample": 4.661160346586257e-12
+    },
+    "additivity_tolerance_mm": 1e-06,
+    "tolerance_note": "1e-6 mm for float64 tree models; XGBoost computes in single precision, so for it the bound is relaxed to 5e-3 mm and the observed error is reported",
+    "base_value_note": "base_mm is instance-specific for T1/T2 (a + b*E[z]); it is constant only for T0",
+    "top10_mean_abs_mm": {
+      "load_percent": 22.352,
+      "pressure_psi": 7.354,
+      "relative_inflation": 5.537,
+      "rim_code": 1.745,
+      "ply_material": 1.018,
+      "flexion_class": 0.991,
+      "carcass_strength_index": 0.694,
+      "qty_plies": 0.647,
+      "ply_reinforcement_index": 0.625,
+      "rim_width": 0.6
+    },
+    "dependence_binned_mean_mm": {
+      "load_percent": {
+        "(39.81, 71.667]": 28.63,
+        "(71.667, 103.333]": 0.44,
+        "(103.333, 135.0]": -5.22,
+        "(135.0, 166.667]": -19.02,
+        "(198.333, 230.0]": -48.54
+      },
+      "pressure_psi": {
+        "(5.898, 23.0]": -13.63,
+        "(23.0, 40.0]": 1.12,
+        "(40.0, 57.0]": 5.92,
+        "(57.0, 74.0]": 7.66,
+        "(74.0, 91.0]": 11.19,
+        "(91.0, 108.0]": 11.14
+      },
+      "relative_inflation": {
+        "(0.117, 0.432]": -25.79,
+        "(0.432, 0.746]": -7.21,
+        "(0.746, 1.059]": 1.24,
+        "(1.059, 1.373]": 6.3,
+        "(1.373, 1.686]": 6.05,
+        "(1.686, 2.0]": 8.32
+      }
+    }
+  },
+  "ablation_config": {
+    "model": "et",
+    "fs": "F3",
+    "target": "T2"
+  },
+  "uncertainty": {
+    "method": "split-conformal style relative intervals from group-CV OOF residuals.\n  score_i = |y_i - yhat_i| / yhat_i  on the training split (fold set size_seed0, finalist final params)\n  q = ceil((n+1)(1-alpha))/n empirical quantile;  interval = yhat * (1 -/+ q)\nValidity assumes exchangeability of tyre groups; residuals within a group are correlated, so coverage is\nchecked empirically on the holdout overall, per OD band and per group. Not exposed by the API.",
+    "levels": {
+      "90%": {
+        "relative_half_width": 0.046204628654661836,
+        "median_half_width_mm": 25.925856470098587,
+        "holdout_coverage": 0.8881469115191987,
+        "coverage_by_od_band": {
+          "<1100": 0.97,
+          "1100-1400": 0.809,
+          "1400-1700": 0.963,
+          ">1700": 0.95
+        },
+        "groups_below_nominal_minus_10pp": 5,
+        "n_groups": 23
+      },
+      "80%": {
+        "relative_half_width": 0.029286081100763823,
+        "median_half_width_mm": 16.432698569333986,
+        "holdout_coverage": 0.7729549248747913,
+        "coverage_by_od_band": {
+          "<1100": 0.896,
+          "1100-1400": 0.646,
+          "1400-1700": 0.866,
+          ">1700": 0.938
+        },
+        "groups_below_nominal_minus_10pp": 10,
+        "n_groups": 23
+      }
+    },
+    "validated": true,
+    "status": "Empirical coverage within +/-5 pp of nominal 90% on the holdout; per-group coverage varies (within-group residual correlation). API keeps confidence=None."
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "models": {
+    "deflection": {
+      "title": "Deflection",
+      "unit": "mm",
+      "live": "deflection",
+      "trainedOn": "Deflection_Database (10,296 load steps)",
+      "caveat": "Less accurate on Bias tyres and above 150% of rated load.",
+      "baseline": null,
+      "versions": [
+        {
+          "version": "v2",
+          "date": "2026-12-01",
+          "model": "CatBoost + ExtraTrees ensemble, physics features",
+          "data": "Deflection_Database",
+          "holdout": {
+            "mae": 5.064,
+            "rmse": 7.178,
+            "r2": 0.976,
+            "mape": 5.63,
+            "rows": 2096,
+            "sizes": 38
+          },
+          "status": "live",
+          "note": "Same hold-out sizes as v1."
+        },
+        {
+          "version": "v1",
+          "date": "2026-10-26",
+          "model": "Hist gradient boosting",
+          "data": "Deflection_Database",
+          "holdout": {
+            "mae": 6.1896,
+            "rmse": 8.8569,
+            "r2": 0.9636,
+            "mape": 6.672,
+            "rows": 2096,
+            "sizes": 38
+          },
+          "status": "superseded",
+          "note": "First model; no physics features."
+        }
+      ]
+    },
+    "endurance_duration": {
+      "title": "Endurance: total duration",
+      "unit": "h",
+      "live": "endurance_duration",
+      "trainedOn": "Endurance_Model_Clean (805 tests)",
+      "caveat": "Modest accuracy. Predictions of 80 to 95 h are uncertain: the planned schedule is not recorded.",
+      "baseline": {
+        "model": "Median hours per protocol family",
+        "holdout": {
+          "mae": 19.4709,
+          "rmse": 30.753,
+          "r2": -0.0572,
+          "mape": 25.2958,
+          "rows": 163,
+          "sizes": 54
+        }
+      },
+      "versions": [
+        {
+          "version": "v4",
+          "date": "2026-12-21",
+          "model": "Extra Trees",
+          "data": "Endurance_Model_Clean (test level)",
+          "holdout": {
+            "mae": 17.065,
+            "rmse": 23.475,
+            "r2": 0.384,
+            "mape": 25.03,
+            "rows": 163,
+            "sizes": 54
+          },
+          "status": "live",
+          "note": "First version to use the protocol family."
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-01",
+          "model": "Extra Trees with stage-1 settings",
+          "data": "Endurance_Database export",
+          "holdout": {
+            "mae": 25.4825,
+            "rmse": 35.8984,
+            "r2": 0.1056,
+            "mape": 37.875,
+            "rows": 161,
+            "sizes": 55
+          },
+          "status": "not-released",
+          "note": "Failed the reliability rule."
+        },
+        {
+          "version": "v2",
+          "date": "2026-11-02",
+          "model": "Mean of ExtraTrees, CatBoost, XGBoost",
+          "data": "Endurance_Database export",
+          "holdout": {
+            "mae": 26.2667,
+            "rmse": 36.8359,
+            "r2": 0.0582,
+            "mape": 42.1109,
+            "rows": 161,
+            "sizes": 55
+          },
+          "status": "not-released",
+          "note": "Barely better than the median."
+        },
+        {
+          "version": "v1",
+          "date": "2026-10-26",
+          "model": "Extra trees",
+          "data": "Endurance_Database export",
+          "holdout": {
+            "mae": 26.03,
+            "rmse": 36.5208,
+            "r2": 0.0743,
+            "mape": 40.672,
+            "rows": 161,
+            "sizes": 55
+          },
+          "status": "not-released",
+          "note": "Barely better than the mean."
+        }
+      ]
+    },
+    "endurance_final_load": {
+      "title": "Endurance: final stage load",
+      "unit": "kg",
+      "live": "endurance_final_load",
+      "trainedOn": "Endurance_Model_Clean (805 tests) + final load from the export",
+      "caveat": "Mostly set by rated load and protocol; typical error is about equal to the simple rule.",
+      "baseline": {
+        "model": "Rated load x median ratio per protocol",
+        "holdout": {
+          "mae": 303.6437,
+          "rmse": 539.2196,
+          "r2": 0.9786,
+          "mape": 4.7548,
+          "rows": 163,
+          "sizes": 54
+        }
+      },
+      "versions": [
+        {
+          "version": "v2",
+          "date": "2026-12-21",
+          "model": "Random Forest on load / rated load",
+          "data": "Endurance_Model_Clean (test level)",
+          "holdout": {
+            "mae": 322.257,
+            "rmse": 466.523,
+            "r2": 0.984,
+            "mape": 5.03,
+            "rows": 163,
+            "sizes": 54
+          },
+          "status": "live",
+          "note": "Predicts the load step, then converts to kg."
+        },
+        {
+          "version": "v1",
+          "date": "2026-12-01",
+          "model": "XGBoost, direct kg",
+          "data": "Endurance_Database export",
+          "holdout": {
+            "mae": 988.6584,
+            "rmse": 1861.3509,
+            "r2": 0.7051,
+            "mape": 18.4245,
+            "rows": 161,
+            "sizes": 55
+          },
+          "status": "not-released",
+          "note": "Worse than rated load x ratio."
+        }
+      ]
+    }
+  },
+  "datasets": [
+    {
+      "id": "ds-4",
+      "file": "Deflection_Database(Deflection_Data).csv",
+      "label": "Deflection load-step data",
+      "task": "Deflection",
+      "date": "2026-10-26",
+      "status": "current",
+      "note": "One row per load step.",
+      "trains": [
+        "deflection"
+      ],
+      "encoding": "utf-8"
+    },
+    {
+      "id": "ds-6",
+      "file": "Endurance_Model_Clean_Database(Test_Level).csv",
+      "label": "Cleaned endurance data, test level",
+      "task": "Endurance",
+      "date": "2026-12-21",
+      "status": "current",
+      "note": "Adds protocol family and 8 new product tests. No final stage load.",
+      "trains": [
+        "endurance_duration",
+        "endurance_final_load"
+      ],
+      "encoding": "cp1252"
+    },
+    {
+      "id": "ds-5",
+      "file": "Endurance_Database(Endurance_Data).csv",
+      "label": "Endurance export with load stages",
+      "task": "Endurance",
+      "date": "2026-10-26",
+      "status": "reference",
+      "note": "Replaced for training; still supplies final stage load.",
+      "trains": [
+        "endurance_final_load"
+      ],
+      "encoding": "utf-8"
+    }
+  ],
+  "slrDatasets": {
+    "ds-1": [
+      "current",
+      "Training data of the served SLR model."
+    ],
+    "ds-2": [
+      "reference",
+      "Engineered features from the first modelling round."
+    ],
+    "ds-3": [
+      "source",
+      "Original radial SLR data."
+    ]
+  }
+}

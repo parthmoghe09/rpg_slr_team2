@@ -1,0 +1,142 @@
+{
+  "source_sha256": "d4106556a3dc0318732d883113173e5594599e97cb495dc6daa959ffa3ae44b8",
+  "rows": 20,
+  "columns": [
+    "TYRE SIZES",
+    "BASE WIDTH",
+    "SHOULDER DROP",
+    "TURN_UP HEIGHT",
+    "TREAD ARC RADIUS",
+    "PATTERN TYPE",
+    "MAX_HARDNESS",
+    "MIN_HARDNESS"
+  ],
+  "has_slr_target": false,
+  "identifier_columns": [
+    "TYRE SIZES"
+  ],
+  "keys_with_whitespace": 6,
+  "dtypes": {
+    "BASE WIDTH": "int64",
+    "SHOULDER DROP": "float64",
+    "TURN_UP HEIGHT": "float64",
+    "TREAD ARC RADIUS": "float64",
+    "PATTERN TYPE": "object",
+    "MAX_HARDNESS": "int64",
+    "MIN_HARDNESS": "int64"
+  },
+  "missing": {
+    "BASE WIDTH": 0,
+    "SHOULDER DROP": 0,
+    "TURN_UP HEIGHT": 0,
+    "TREAD ARC RADIUS": 0,
+    "PATTERN TYPE": 0,
+    "MAX_HARDNESS": 0,
+    "MIN_HARDNESS": 0
+  },
+  "exact_duplicate_rows": 0,
+  "distinct_sizes": 14,
+  "sizes_with_multiple_records": 6,
+  "sizes_with_conflicting_records": 6,
+  "pattern_type_separates_conflicts": 0,
+  "note_separation": "A field 'separates' records only in the trivial sense that its values differ; no column is an identifier (no tyre code / spec id / pattern code), so no defensible variant key exists.",
+  "main_specs_per_size_max": 1,
+  "mapping": {
+    "unique 1:1": 6,
+    "ambiguous (1:many)": 6,
+    "unmatched": 2
+  },
+  "coverage": {
+    "main_groups": 118,
+    "groups_unique_match": 6,
+    "groups_ambiguous": 6,
+    "rows_unique_match": 290,
+    "rows_ambiguous": 415,
+    "main_rows": 3101,
+    "pct_groups_any_match": 10.2,
+    "pct_groups_unique": 5.1
+  },
+  "within_vs_across_spread": {
+    "BASE WIDTH": {
+      "median_within_size_range": 7.0,
+      "across_size_std": 146.81896230496827
+    },
+    "SHOULDER DROP": {
+      "median_within_size_range": 0.03999999999999915,
+      "across_size_std": 0.7346787628721716
+    },
+    "TURN_UP HEIGHT": {
+      "median_within_size_range": 3.8000000000000114,
+      "across_size_std": 68.84608985201766
+    },
+    "TREAD ARC RADIUS": {
+      "median_within_size_range": 4.3700000000000045,
+      "across_size_std": 134.7807299890219
+    },
+    "MAX_HARDNESS": {
+      "median_within_size_range": 0.5,
+      "across_size_std": 1.4373357526806552
+    },
+    "MIN_HARDNESS": {
+      "median_within_size_range": 1.5,
+      "across_size_std": 1.3926810257774176
+    }
+  },
+  "exploratory_association": {
+    "n_sizes": 6,
+    "label": "EXPLORATORY - n is tiny; not used for selection/deployment",
+    "base_width_minus_section_width_mm": {
+      "mean": -5.305000000000007,
+      "min": -23.670000000000016,
+      "max": 16.16999999999996
+    },
+    "corr_base_width_section_width": 0.9958731666064063,
+    "corr_tread_arc_radius_od": 0.9985925135815826,
+    "tread_arc_radius_over_od": {
+      "min": 0.44965166908563137,
+      "max": 0.4627771679473106
+    }
+  },
+  "values_summary": {
+    "BASE WIDTH": {
+      "min": 229.0,
+      "max": 726.0
+    },
+    "SHOULDER DROP": {
+      "min": 17.14,
+      "max": 19.63
+    },
+    "TURN_UP HEIGHT": {
+      "min": 175.2,
+      "max": 438.32
+    },
+    "TREAD ARC RADIUS": {
+      "min": 571.32,
+      "max": 948.06
+    },
+    "PATTERN TYPE": {
+      "LUG": 19,
+      "BLOCK": 1
+    },
+    "MAX_HARDNESS": {
+      "min": 63.0,
+      "max": 70.0
+    },
+    "MIN_HARDNESS": {
+      "min": 50.0,
+      "max": 58.0
+    }
+  },
+  "hardness_order_valid": true,
+  "documentation_evidence": "Problem statement PDF ('4. AI-Driven prediction of SLR...') lists 'Base width', 'Shoulder drop', 'Tread radius' among tyre geometry/construction inputs available from the design database; no project document defines TURN_UP HEIGHT, PATTERN TYPE or hardness, or their units/measurement basis.",
+  "shoulder_drop_vs_base_width": {
+    "pearson_r": 0.9999906033017426,
+    "linear_fit": [
+      0.005002433172049171,
+      15.998854697488408
+    ],
+    "max_abs_residual": 0.005380296363238557,
+    "interpretation": "SHOULDER DROP is an (almost exact) linear function of BASE WIDTH -> no independent information"
+  },
+  "conclusion": "Insufficient to decide / requires a finer specification key. Rows appear to describe design variants (6 sizes carry 2 different geometries while the main data holds one spec per size), there is no variant identifier, no SLR target, and at most 10.2% of groups are touched (5.1% uniquely). Only PATTERN TYPE behaves as class-level, but with a single non-LUG size it carries no usable contrast. All fields stay excluded from the production schema."
+}

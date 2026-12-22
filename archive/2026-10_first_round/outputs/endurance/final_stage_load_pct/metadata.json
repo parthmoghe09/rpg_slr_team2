@@ -1,0 +1,263 @@
+{
+  "task": "Endurance final stage load",
+  "target": "Final Stage Load %",
+  "unit": "% of rated load",
+  "selected_model": "XGBoost",
+  "estimator": "XGBRegressor",
+  "hyperparameters": {
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.7,
+    "min_child_weight": 5,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": 8
+  },
+  "selection_rule": "lowest mean group-CV MAE on the training groups",
+  "features_numeric": [
+    "Nominal Section Width (mm)",
+    "Aspect Ratio",
+    "LI 1",
+    "LI 2",
+    "Ply Rating (num)",
+    "Tyre Weight D&D Spec. (kg)",
+    "Tyre Weight Plant Spec. (kg)",
+    "Drum Set",
+    "Bead Width BW (Layout, mm)",
+    "Toe to Toe Width (Layout, mm)",
+    "Under Tread Centre UT (Layout, mm)",
+    "Under Tread Shoulder UT1 (Layout, mm)",
+    "Rubber Centre AA (Layout, mm)",
+    "Rubber Shoulder C1 (Layout, mm)",
+    "Rubber Off-Shoulder C2 (Layout, mm)",
+    "Rubber Off-Shoulder C3 (Layout, mm)",
+    "Rubber Off-Shoulder C4 (Layout, mm)",
+    "Rubber Off-Shoulder C5 (Layout, mm)",
+    "Rubber Off-Shoulder C6 (Layout, mm)",
+    "Rubber RCL F1 (Layout, mm)",
+    "Rubber SW F (Layout, mm)",
+    "Carcass Centre M (Layout, mm)",
+    "Carcass Shoulder M1 (Layout, mm)",
+    "Carcass Section Width M2 (Layout, mm)",
+    "Total Centre (Layout, mm)",
+    "Total Shoulder (Layout, mm)",
+    "Total SW (Layout, mm)",
+    "Breaker Width #1 (Layout, mm)",
+    "Breaker Width #2 (Layout, mm)",
+    "Cured Mat Under Bead (Layout, mm)",
+    "Turn-up Height Ply1 Q1 (Layout, mm)",
+    "Turn-up Height Ply2 Q2 (Layout, mm)",
+    "Turn-up Height Ply3 Q3 (Layout, mm)",
+    "Flipper Height 1 (Layout, mm)",
+    "Chaffer Height 1 (Layout, mm)",
+    "Ply IP Angle (deg) (Spec)",
+    "Ply IP EPI (Spec)",
+    "Ply OP Angle (deg) (Spec)",
+    "Ply OP EPI (Spec)",
+    "Breaker Angle (deg) (Spec)",
+    "Breaker EPI (Spec)",
+    "Ply IP Cord EPI",
+    "Ply OP Cord EPI",
+    "Qty of Plies",
+    "Breaker Cord EPI",
+    "Qty of Breakers",
+    "Bead Wire Strands (W)",
+    "Bead Wire Turns (T)",
+    "Ply IP Cord Denier (num)",
+    "Ply OP Cord Denier (num)",
+    "Weight (kgf)",
+    "Tyre OD (mm)",
+    "Width (mm)",
+    "Sec. Height (mm)",
+    "Hardness Tread",
+    "Hardness SW",
+    "Rim Width (in)",
+    "Rim Diameter (in)",
+    "Pressure (PSI)",
+    "Load 100% (kgf)",
+    "Stage 1 Load (kg)",
+    "Stage 1 Load %",
+    "Stage 1 Speed (km/h)",
+    "Qty of Breakers is text",
+    "Tyre Weight D&D Spec. is Tentative"
+  ],
+  "features_categorical": [
+    "Tyre Type",
+    "VF/IF",
+    "CHO/CFO/NRO",
+    "SS 1",
+    "SS 2",
+    "TL/TT",
+    "Belt Type",
+    "Construction Turn-up (U)",
+    "Construction Turn-down (D)",
+    "Construction Breaker / Belt (B)",
+    "Breaker Cord Type",
+    "Breaker Cord (Denier / Steel construction)",
+    "Tread Compound Code",
+    "Type (TL/TT)",
+    "Rim Code"
+  ],
+  "n_features": 80,
+  "split": {
+    "seed": 42,
+    "holdout": "GroupShuffleSplit(test_size=0.2) on 'Size'",
+    "cv": "GroupKFold(n_splits=5, shuffle=True) on 'Size' within the training groups",
+    "train_rows": 679,
+    "test_rows": 153,
+    "train_groups": 219,
+    "test_groups": 55,
+    "groups_in_both_train_and_test": 0,
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 559,
+        "val_rows": 120,
+        "val_groups": 44
+      },
+      {
+        "fold": 2,
+        "train_rows": 586,
+        "val_rows": 93,
+        "val_groups": 44
+      },
+      {
+        "fold": 3,
+        "train_rows": 502,
+        "val_rows": 177,
+        "val_groups": 44
+      },
+      {
+        "fold": 4,
+        "train_rows": 496,
+        "val_rows": 183,
+        "val_groups": 44
+      },
+      {
+        "fold": 5,
+        "train_rows": 573,
+        "val_rows": 106,
+        "val_groups": 43
+      }
+    ]
+  },
+  "cv_selected": {
+    "cv_MAE_mean": 10.5608,
+    "cv_MAE_std": 0.5997,
+    "cv_RMSE_mean": 12.9485,
+    "cv_RMSE_std": 0.8734,
+    "cv_R2_mean": 0.3799,
+    "cv_R2_std": 0.2824,
+    "cv_MAPE_%_mean": 8.1188,
+    "cv_MAPE_%_std": 1.1082
+  },
+  "test": {
+    "MAE": 11.1096,
+    "RMSE": 14.8217,
+    "R2": 0.2349,
+    "MAPE_%": 8.6917
+  },
+  "baselines_cv_MAE": {
+    "Baseline: median per stage-1 load step": 12.8229,
+    "Baseline: mean (DummyRegressor)": 14.2256,
+    "Baseline: ridge regression": 14.5963
+  },
+  "best_baseline": "Baseline: median per stage-1 load step",
+  "skill_vs_best_baseline": 0.1764,
+  "reliable": true,
+  "reliability_rule": "a non-baseline model wins CV, its CV MAE is at least 10% below the best baseline's, and hold-out R2 > 0",
+  "holdout_slices": {
+    "Test Result": [
+      {
+        "slice": "FAIL",
+        "rows": 18,
+        "MAE": 15.299,
+        "mean_residual": -12.59
+      },
+      {
+        "slice": "PASS",
+        "rows": 135,
+        "MAE": 10.551,
+        "mean_residual": -2.479
+      }
+    ],
+    "Stage 1 Speed (km/h)": [
+      {
+        "slice": 10,
+        "rows": 2,
+        "MAE": 35.011,
+        "mean_residual": -35.011
+      },
+      {
+        "slice": 15,
+        "rows": 2,
+        "MAE": 32.867,
+        "mean_residual": -32.867
+      },
+      {
+        "slice": 20,
+        "rows": 146,
+        "MAE": 10.65,
+        "mean_residual": -2.977
+      },
+      {
+        "slice": 30,
+        "rows": 3,
+        "MAE": 3.056,
+        "mean_residual": 3.056
+      }
+    ],
+    "Tyre Type": [
+      {
+        "slice": "Bias",
+        "rows": 13,
+        "MAE": 23.072,
+        "mean_residual": -20.677
+      },
+      {
+        "slice": "Radial",
+        "rows": 140,
+        "MAE": 9.999,
+        "mean_residual": -2.089
+      }
+    ]
+  },
+  "importance_method": "mean |SHAP| (TreeSHAP) on hold-out rows",
+  "top_features": {
+    "Stage 1 Load %": 3.476599931716919,
+    "Pressure (PSI)": 2.045099973678589,
+    "SS 1": 1.5830999612808228,
+    "Weight (kgf)": 1.5520000457763672,
+    "Cured Mat Under Bead (Layout, mm)": 1.1229000091552734,
+    "Sec. Height (mm)": 1.0713000297546387,
+    "Tread Compound Code": 0.957099974155426,
+    "Turn-up Height Ply1 Q1 (Layout, mm)": 0.8876000046730042,
+    "Stage 1 Load (kg)": 0.8361999988555908,
+    "Rubber RCL F1 (Layout, mm)": 0.7304999828338623,
+    "Flipper Height 1 (Layout, mm)": 0.6988999843597412,
+    "Breaker EPI (Spec)": 0.6273000240325928,
+    "Breaker Width #2 (Layout, mm)": 0.6187000274658203,
+    "Tyre Weight Plant Spec. (kg)": 0.5626000165939331,
+    "Hardness Tread": 0.5443000197410583
+  },
+  "environment": {
+    "python": "3.10.8",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "xgboost": "3.2.0",
+    "shap": "0.49.1"
+  },
+  "artifact": "model.joblib (sklearn Pipeline: preprocessing + estimator, fitted on the training groups)",
+  "status": "trained and evaluated",
+  "source_file": "data/Endurance_Database(Endurance_Data).csv",
+  "rows_used": 832,
+  "rows_dropped": {
+    "blank label": 1,
+    "label = 0 (impossible final load)": 1
+  },
+  "why_percent_not_kg": "Final Stage Load (kg) scales with the tyre's rated load; the % form is the load-schedule step reached and is comparable across sizes. % = kg / Load 100% on most rows (data-quality checks).",
+  "label_caveat": "Same right-censoring as Total Duration: a PASS test's final load is the last planned step, not a failure load."
+}

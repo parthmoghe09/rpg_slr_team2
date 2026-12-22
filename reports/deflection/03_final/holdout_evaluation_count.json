@@ -1,0 +1,5 @@
+{
+  "count": 2,
+  "last_run": "2026-12-01 12:35:27",
+  "note": "Run 1 scored the hold-out, then crashed in the consistency check; the rerun reproduces the same deterministic numbers (compare holdout_comparison_run1.csv)."
+}

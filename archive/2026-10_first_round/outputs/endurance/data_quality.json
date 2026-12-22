@@ -1,0 +1,330 @@
+{
+  "rows": 834,
+  "columns": 129,
+  "duplicate_rows": 0,
+  "duplicate_rows_ignoring_row_id": 3,
+  "target": "Total Duration (hrs)",
+  "target_missing": 0,
+  "target_distribution": {
+    "count": 834.0,
+    "mean": 94.2818,
+    "std": 34.2678,
+    "min": 1.28,
+    "5%": 34.79,
+    "25%": 78.485,
+    "50%": 95.0,
+    "75%": 99.0825,
+    "95%": 150.0,
+    "max": 290.0
+  },
+  "group_column": "Size",
+  "n_groups": 275,
+  "rows_per_group": {
+    "count": 275.0,
+    "mean": 3.03,
+    "std": 3.96,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 2.0,
+    "75%": 3.0,
+    "max": 34.0
+  },
+  "columns_with_missing": {
+    "Stage 10 Load %": 0.9592,
+    "Stage 10 Speed (km/h)": 0.9592,
+    "Stage 10 Duration (hrs)": 0.9592,
+    "Stage 10 Load (kg)": 0.9592,
+    "Stage 9 Load %": 0.9568,
+    "Stage 9 Speed (km/h)": 0.9568,
+    "Stage 9 Duration (hrs)": 0.9568,
+    "Stage 9 Load (kg)": 0.9568,
+    "CHO/CFO/NRO": 0.9077,
+    "Ply Rating (num)": 0.9005,
+    "Stage 8 Load (kg)": 0.8333,
+    "Stage 8 Duration (hrs)": 0.8333,
+    "Stage 8 Speed (km/h)": 0.8333,
+    "Stage 8 Load %": 0.8333,
+    "Stage 7 Duration (hrs)": 0.8034,
+    "Stage 7 Load (kg)": 0.8034,
+    "Stage 7 Load %": 0.8034,
+    "Stage 7 Speed (km/h)": 0.8034,
+    "Turn-up Height Ply3 Q3 (Layout, mm)": 0.7878,
+    "Stage 6 Duration (hrs)": 0.765,
+    "Stage 6 Speed (km/h)": 0.765,
+    "Stage 6 Load %": 0.765,
+    "Stage 6 Load (kg)": 0.765,
+    "VF/IF": 0.7506,
+    "Rubber Off-Shoulder C6 (Layout, mm)": 0.5408,
+    "LI 2": 0.4976,
+    "SS 2": 0.4976,
+    "Turn-up Height Ply2 Q2 (Layout, mm)": 0.4221,
+    "OD Growth (%)": 0.3789,
+    "Rubber Off-Shoulder C5 (Layout, mm)": 0.2818,
+    "Stage 5 Load (kg)": 0.193,
+    "Stage 5 Load %": 0.193,
+    "Stage 5 Speed (km/h)": 0.193,
+    "Stage 5 Duration (hrs)": 0.193,
+    "Breaker Width #2 (Layout, mm)": 0.1894,
+    "Flipper Height 1 (Layout, mm)": 0.1882,
+    "Weight (kgf)": 0.1775,
+    "Cured Mat Under Bead (Layout, mm)": 0.1643,
+    "Qty of Breakers": 0.0995,
+    "Stage 4 Speed (km/h)": 0.0935,
+    "Stage 4 Duration (hrs)": 0.0935,
+    "Stage 4 Load %": 0.0935,
+    "Stage 4 Load (kg)": 0.0935,
+    "Hardness SW": 0.0839,
+    "Hardness Tread": 0.0839,
+    "Aspect Ratio": 0.0755,
+    "Breaker Cord EPI": 0.0755,
+    "Breaker Angle (deg) (Spec)": 0.0719,
+    "Breaker EPI (Spec)": 0.0719,
+    "Breaker Cord Type": 0.0707,
+    "Breaker Cord (Denier / Steel construction)": 0.0707,
+    "Rubber RCL F1 (Layout, mm)": 0.0695,
+    "Breaker Width #1 (Layout, mm)": 0.0576,
+    "Type (TL/TT)": 0.0552,
+    "Rubber Off-Shoulder C4 (Layout, mm)": 0.0528,
+    "Under Tread Shoulder UT1 (Layout, mm)": 0.048,
+    "Tyre Weight D&D Spec. (kg)": 0.0432,
+    "Rubber Shoulder C1 (Layout, mm)": 0.042,
+    "Ply OP EPI (Spec)": 0.0408,
+    "Tyre Weight Plant Spec. (kg)": 0.0408,
+    "Chaffer Height 1 (Layout, mm)": 0.0396,
+    "Ply OP Angle (deg) (Spec)": 0.0384,
+    "Construction Breaker / Belt (B)": 0.0384,
+    "Turn-up Height Ply1 Q1 (Layout, mm)": 0.0372,
+    "Ply IP EPI (Spec)": 0.0372,
+    "Ply IP Angle (deg) (Spec)": 0.0372,
+    "Rim Code": 0.036,
+    "Drum Set": 0.0324,
+    "Tread Compound Code": 0.0324,
+    "Stage 3 Speed (km/h)": 0.0312,
+    "Stage 3 Duration (hrs)": 0.0312,
+    "Stage 3 Load (kg)": 0.0312,
+    "Stage 3 Load %": 0.0312,
+    "Under Tread Centre UT (Layout, mm)": 0.03,
+    "Construction Turn-down (D)": 0.0288,
+    "Ply OP Cord Denier (num)": 0.0276,
+    "Ply OP Cord EPI": 0.0276,
+    "Ply OP Cord (Denier)": 0.0276,
+    "Carcass Section Width M2 (Layout, mm)": 0.0264,
+    "Total Shoulder (Layout, mm)": 0.0264,
+    "Rubber SW F (Layout, mm)": 0.0264,
+    "Carcass Shoulder M1 (Layout, mm)": 0.0264,
+    "Carcass Centre M (Layout, mm)": 0.0264,
+    "Bead Width BW (Layout, mm)": 0.0264,
+    "Rubber Off-Shoulder C3 (Layout, mm)": 0.0264,
+    "Construction Turn-up (U)": 0.0264,
+    "Toe to Toe Width (Layout, mm)": 0.0264,
+    "Rubber Centre AA (Layout, mm)": 0.0264,
+    "Total Centre (Layout, mm)": 0.0264,
+    "Total SW (Layout, mm)": 0.0264,
+    "Rubber Off-Shoulder C2 (Layout, mm)": 0.0264,
+    "Ply IP Cord EPI": 0.0264,
+    "Ply IP Cord (Denier)": 0.0264,
+    "Stage 2 Speed (km/h)": 0.0264,
+    "Stage 2 Load %": 0.0264,
+    "Stage 2 Load (kg)": 0.0264,
+    "Qty of Plies": 0.0264,
+    "Bead Wire Strands (W)": 0.0264,
+    "Bead Wire Turns (T)": 0.0264,
+    "Ply IP Cord Denier (num)": 0.0264,
+    "Stage 2 Duration (hrs)": 0.0264,
+    "Belt Type": 0.0084,
+    "SS 1": 0.0036,
+    "LI 1": 0.0036,
+    "Test Result": 0.0024,
+    "Duration in Last Stage (hrs)": 0.0012,
+    "Final Stage Load %": 0.0012
+  },
+  "test_level_structure": [
+    {
+      "check": "One row per test (no duplicate rows)",
+      "rows": 834,
+      "of": 834
+    },
+    {
+      "check": "Stage durations sum to Total Duration (within 0.05 h)",
+      "rows": 780,
+      "of": 834
+    },
+    {
+      "check": "Last filled stage duration = Duration in Last Stage (within 0.05 h)",
+      "rows": 787,
+      "of": 833
+    },
+    {
+      "check": "Last filled stage load = Final Stage Load (kg)",
+      "rows": 833,
+      "of": 834
+    },
+    {
+      "check": "Max Speed = highest recorded stage speed",
+      "rows": 834,
+      "of": 834
+    },
+    {
+      "check": "Stages Recorded = number of filled stage columns",
+      "rows": 800,
+      "of": 834
+    },
+    {
+      "check": "Tests with more than 10 stages (stage columns truncated at 10)",
+      "rows": 34,
+      "of": 834
+    },
+    {
+      "check": "Initial Circumference = pi x Tyre OD (within 1 mm)",
+      "rows": 832,
+      "of": 834
+    },
+    {
+      "check": "Stage 1 Load % = Stage 1 Load / Load 100% x 100 (within 0.1)",
+      "rows": 822,
+      "of": 834
+    }
+  ],
+  "invalid_or_suspect_values": [
+    {
+      "check": "Total Duration <= 0",
+      "rows": 0
+    },
+    {
+      "check": "Total Duration exactly 95 h",
+      "rows": 243
+    },
+    {
+      "check": "Final Stage Load % = 0",
+      "rows": 1
+    },
+    {
+      "check": "Final Stage Load % blank",
+      "rows": 1
+    },
+    {
+      "check": "Test Result blank",
+      "rows": 2
+    }
+  ],
+  "test_result_vs_95h_threshold": [
+    {
+      "Test Result": "FAIL",
+      "Total < 95 h": 71,
+      "Total >= 95 h": 19
+    },
+    {
+      "Test Result": "PASS",
+      "Total < 95 h": 293,
+      "Total >= 95 h": 449
+    },
+    {
+      "Test Result": "blank",
+      "Total < 95 h": 2,
+      "Total >= 95 h": 0
+    }
+  ],
+  "stage1_duration_and_speed_by_result_top8": [
+    {
+      "stage1": "7.0 h @ 20 km/h",
+      "FAIL": 36,
+      "PASS": 685,
+      "blank": 2
+    },
+    {
+      "stage1": "2.0 h @ 20 km/h",
+      "FAIL": 48,
+      "PASS": 21,
+      "blank": 0
+    },
+    {
+      "stage1": "84.0 h @ 20 km/h",
+      "FAIL": 0,
+      "PASS": 7,
+      "blank": 0
+    },
+    {
+      "stage1": "150.0 h @ 20 km/h",
+      "FAIL": 0,
+      "PASS": 5,
+      "blank": 0
+    },
+    {
+      "stage1": "4.0 h @ 20 km/h",
+      "FAIL": 0,
+      "PASS": 4,
+      "blank": 0
+    },
+    {
+      "stage1": "24.0 h @ 20 km/h",
+      "FAIL": 0,
+      "PASS": 3,
+      "blank": 0
+    },
+    {
+      "stage1": "129.36 h @ 20 km/h",
+      "FAIL": 0,
+      "PASS": 2,
+      "blank": 0
+    },
+    {
+      "stage1": "7.0 h @ 30 km/h",
+      "FAIL": 2,
+      "PASS": 0,
+      "blank": 0
+    }
+  ],
+  "test_result_counts": {
+    "PASS": 742,
+    "FAIL": 90,
+    "nan": 2
+  },
+  "tests_per_size_top": "{'710/70R42': 34, '560/60R22.5': 25, '710/75R42': 20, '460/70R24': 19, '380/90R46': 19}",
+  "text_in_numeric_columns": [
+    {
+      "column": "Tyre Weight D&D Spec. (kg)",
+      "unparsed_values": 24,
+      "examples": [
+        "215,70",
+        "Proto Spec.",
+        "Tentative"
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Tyre Weight Plant Spec. (kg)",
+      "unparsed_values": 6,
+      "examples": [
+        "306..616",
+        "Pilot Run spec. not available .",
+        "Taken from SAP"
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Qty of Breakers",
+      "unparsed_values": 7,
+      "examples": [
+        "1890/2-19EPI",
+        "840/2-B34-14EPI"
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Rubber Off-Shoulder C2 (Layout, mm)",
+      "unparsed_values": 1,
+      "examples": [
+        "1/2\""
+      ],
+      "action": "set to NaN + indicator"
+    },
+    {
+      "column": "Rubber Off-Shoulder C4 (Layout, mm)",
+      "unparsed_values": 1,
+      "examples": [
+        "1/2\""
+      ],
+      "action": "set to NaN + indicator"
+    }
+  ]
+}

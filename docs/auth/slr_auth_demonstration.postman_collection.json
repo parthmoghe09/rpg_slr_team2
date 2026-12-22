@@ -1,0 +1,719 @@
+{
+  "info": {
+    "_postman_id": "slr-auth-authz-demo-collection-v1",
+    "name": "CEAT SLR Authentication & Authorization Demonstration",
+    "description": "Reproducible demonstration collection covering authentication, RBAC tiers (User, Admin, Master Admin), session revocation, audit logging, and last-master safety protection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "PASTE_A_SESSION_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "PASTE_A_SESSION_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "masterToken",
+      "value": "PASTE_A_SESSION_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "revokedToken",
+      "value": "PASTE_A_SESSION_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Unauthenticated Request (Expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/features",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "features"
+          ]
+        },
+        "description": "Verifies that an unauthenticated request to a protected endpoint is rejected with HTTP 401."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "pm.test('Response detail explains not signed in', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.detail).to.include('Not signed in');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Successful User Login & Identity (Expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "me"
+          ]
+        },
+        "description": "Verifies valid user session token, resolving the active account tier from SQLite."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Identity matches demo:user.rpg with user tier', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.account_id).to.eql('demo:user.rpg');",
+              "    pm.expect(json.tier).to.eql('user');",
+              "    pm.expect(json.status).to.eql('active');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Authorized User Request (Expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/features",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "features"
+          ]
+        },
+        "description": "User requests protected feature baseline data successfully."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Features payload contains approved baseline', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json).to.have.property('sample_baseline');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. User Attempting Admin Endpoint (Expect 403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/datasets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "datasets"
+          ]
+        },
+        "description": "User tier attempts to access Admin-only datasets endpoint, expecting 403 Forbidden."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 403 Forbidden', function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              "pm.test('Detail confirms admin tier requirement', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.detail).to.eql('Requires the admin tier.');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Admin Attempting Master Admin Endpoint (Expect 403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts"
+          ]
+        },
+        "description": "Admin tier attempts to access Master Admin accounts directory, expecting 403 Forbidden."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 403 Forbidden', function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              "pm.test('Detail confirms master tier requirement', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.detail).to.eql('Requires the master tier.');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Master Admin Authorized Operation (Expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts"
+          ]
+        },
+        "description": "Master Admin accesses accounts directory successfully."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Accounts list returned', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(Array.isArray(json)).to.be.true;",
+              "    pm.expect(json.length).to.be.at.least(3);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07a. Master Admin Promotes User to Admin (Expect 200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tier\": \"admin\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/demo:user.rpg/tier",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "demo:user.rpg",
+            "tier"
+          ]
+        },
+        "description": "Master Admin updates user.rpg tier to admin in the SQLite database."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Account tier updated to admin', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.tier).to.eql('admin');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07b. Promoted User Accesses Admin Endpoint (Expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/datasets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "datasets"
+          ]
+        },
+        "description": "Verifies that promotion immediately applies to the next request without reissuing the token."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07c. Master Admin Demotes User Back to User (Expect 200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tier\": \"user\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/demo:user.rpg/tier",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "demo:user.rpg",
+            "tier"
+          ]
+        },
+        "description": "Master Admin restores user.rpg tier back to user."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Account tier updated back to user', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.tier).to.eql('user');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07d. Demoted User Blocked from Admin Endpoint (Expect 403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/datasets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "datasets"
+          ]
+        },
+        "description": "Verifies that demotion takes effect immediately on the very next request."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 403 Forbidden', function () {",
+              "    pm.response.to.have.status(403);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Audit Log Verification (Expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/audit",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "audit"
+          ]
+        },
+        "description": "Master Admin inspects immutable security audit log showing who changed what and when."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Audit trail contains tier_changed events', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(Array.isArray(json)).to.be.true;",
+              "    var hasTierChange = json.some(function(e) { return e.action === 'tier_changed'; });",
+              "    pm.expect(hasTierChange).to.be.true;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09a. Session Logout & Revocation (Expect 200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{revokedToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/session/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "session",
+            "logout"
+          ]
+        },
+        "description": "User logs out, causing the backend to store jti in revoked_sessions table."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response confirms signed out', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('signed_out');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09b. Reuse Revoked Session Token (Expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{revokedToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "me"
+          ]
+        },
+        "description": "Reusing the revoked session token must be refused with HTTP 401."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10a. Demote Last Active Master Admin (Expect 409)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tier\": \"admin\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/demo:master.rpg/tier",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "demo:master.rpg",
+            "tier"
+          ]
+        },
+        "description": "Attempt to demote the sole active Master Admin must be rejected with HTTP 409 Conflict."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 409 Conflict', function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test('Detail confirms at least one master admin must remain', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.detail).to.include('At least one active Master Admin must remain');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10b. Revoke Last Active Master Admin (Expect 409)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "slr_session={{masterToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"revoked\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/demo:master.rpg/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "demo:master.rpg",
+            "status"
+          ]
+        },
+        "description": "Attempt to revoke status of the sole active Master Admin must be rejected with HTTP 409 Conflict."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 409 Conflict', function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test('Detail confirms at least one master admin must remain', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.detail).to.include('At least one active Master Admin must remain');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

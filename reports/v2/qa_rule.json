@@ -1,0 +1,47 @@
+{
+  "name": "campaign_aware_load_reference_v1",
+  "inputs": [
+    "tyre_size",
+    "force_kgf",
+    "load_percent"
+  ],
+  "uses_slr": false,
+  "definition": "implied_ref = force_kgf / load_percent * 100. Within each tyre_size, sort unique implied_ref values and cluster consecutive values within relative tolerance 0.02. A cluster is a legitimate campaign regime if it occurs at >= 2 distinct load_percent levels (supported by a load sweep). qa_load_inconsistent = row's implied_ref matches (within tolerance) no legitimate regime of its size.",
+  "rel_tol": 0.02,
+  "min_load_levels": 2,
+  "role": "offline QA only - never a predictor; qa_* columns are blocked by assert_no_forbidden",
+  "rule_sha256": "cca948eed3b0e7d58bff5fef5f7f20660b1c36a29232485a48fabd3c1df0cc76",
+  "counts": {
+    "rows": 3101,
+    "flagged_rows": 115,
+    "flagged_pct": 3.71,
+    "sizes_with_flagged_rows": 49,
+    "flagged_load_percent_values": {
+      "100.0": 115
+    },
+    "flagged_ratio_to_dominant_ref_top": {
+      "0.3": 63,
+      "0.6": 14,
+      "0.33": 5,
+      "0.8": 4,
+      "0.41": 4,
+      "0.9": 4,
+      "0.78": 3,
+      "1.5": 2,
+      "0.4": 2,
+      "0.88": 2
+    },
+    "flagged_rows_inside_size_sweep_block": 115,
+    "sizes_total": 118,
+    "sizes_single_regime": 77,
+    "sizes_multi_regime": 41,
+    "sizes_with_pressure_dependent_regime_use": 41,
+    "unflagged_rows_in_cells_with_multiple_regimes": 442
+  },
+  "semantics_findings": [
+    "load_percent is relative to a campaign-specific reference load; 41+ sizes were tested under more than one reference (e.g. 6150/6300/7500 kgf), so identical (size, load%, pressure) can mean different applied loads.",
+    "Some sizes use different references at different pressures (load-inflation style), counted above.",
+    "All flagged rows are labelled load%=100 and most carry a force equal to ~30% of the dominant reference (e.g. 771 kgf vs 2570 kgf): consistent with a low-load point mislabelled as 100%. Not corrected - only flagged.",
+    "Residual ambiguity from legitimate multi-campaign cells is NOT removed by this flag."
+  ]
+}

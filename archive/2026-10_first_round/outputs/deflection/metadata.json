@@ -1,0 +1,285 @@
+{
+  "task": "Deflection",
+  "target": "Deflection (mm)",
+  "unit": "mm",
+  "selected_model": "Hist gradient boosting",
+  "estimator": "HistGradientBoostingRegressor",
+  "hyperparameters": {
+    "max_iter": 500,
+    "learning_rate": 0.05,
+    "min_samples_leaf": 10,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "selection_rule": "lowest mean group-CV MAE on the training groups",
+  "features_numeric": [
+    "Nominal Section Width (mm)",
+    "Aspect Ratio",
+    "LI 1",
+    "LI 2",
+    "Ply Rating (num)",
+    "Tyre Weight D&D Spec. (kg)",
+    "Tyre Weight Plant Spec. (kg)",
+    "Drum Set",
+    "Bead Width BW (Layout, mm)",
+    "Toe to Toe Width (Layout, mm)",
+    "Under Tread Centre UT (Layout, mm)",
+    "Under Tread Shoulder UT1 (Layout, mm)",
+    "Rubber Centre AA (Layout, mm)",
+    "Rubber Shoulder C1 (Layout, mm)",
+    "Rubber Off-Shoulder C2 (Layout, mm)",
+    "Rubber Off-Shoulder C3 (Layout, mm)",
+    "Rubber Off-Shoulder C4 (Layout, mm)",
+    "Rubber Off-Shoulder C5 (Layout, mm)",
+    "Rubber Off-Shoulder C6 (Layout, mm)",
+    "Rubber RCL F1 (Layout, mm)",
+    "Rubber SW F (Layout, mm)",
+    "Carcass Centre M (Layout, mm)",
+    "Carcass Shoulder M1 (Layout, mm)",
+    "Carcass Section Width M2 (Layout, mm)",
+    "Total Centre (Layout, mm)",
+    "Total Shoulder (Layout, mm)",
+    "Total SW (Layout, mm)",
+    "Breaker Width #1 (Layout, mm)",
+    "Breaker Width #2 (Layout, mm)",
+    "Cured Mat Under Bead (Layout, mm)",
+    "Turn-up Height Ply1 Q1 (Layout, mm)",
+    "Turn-up Height Ply2 Q2 (Layout, mm)",
+    "Turn-up Height Ply3 Q3 (Layout, mm)",
+    "Flipper Height 1 (Layout, mm)",
+    "Chaffer Height 1 (Layout, mm)",
+    "Ply IP Angle (deg) (Spec)",
+    "Ply IP EPI (Spec)",
+    "Ply OP Angle (deg) (Spec)",
+    "Ply OP EPI (Spec)",
+    "Breaker Angle (deg) (Spec)",
+    "Breaker EPI (Spec)",
+    "Ply IP Cord EPI",
+    "Ply OP Cord EPI",
+    "Qty of Plies",
+    "Breaker Cord EPI",
+    "Qty of Breakers",
+    "Bead Wire Strands (W)",
+    "Bead Wire Turns (T)",
+    "Ply IP Cord Denier (num)",
+    "Ply OP Cord Denier (num)",
+    "Weight (kgf)",
+    "Tyre OD (mm)",
+    "Width (mm)",
+    "Sec. Height (mm)",
+    "Hardness Tread",
+    "Hardness SW",
+    "Rim Width (in)",
+    "Rim Diameter (in)",
+    "Pressure (PSI)",
+    "Load 100% (kgf)",
+    "Load %",
+    "Force (kgf)",
+    "Qty of Breakers is text",
+    "Tyre Weight D&D Spec. is Tentative"
+  ],
+  "features_categorical": [
+    "Tyre Type",
+    "VF/IF",
+    "CHO/CFO/NRO",
+    "SS 1",
+    "SS 2",
+    "TL/TT",
+    "Belt Type",
+    "Construction Turn-up (U)",
+    "Construction Turn-down (D)",
+    "Construction Breaker / Belt (B)",
+    "Breaker Cord Type",
+    "Breaker Cord (Denier / Steel construction)",
+    "Tread Compound Code",
+    "Type (TL/TT)",
+    "Rim Code"
+  ],
+  "n_features": 79,
+  "split": {
+    "seed": 42,
+    "holdout": "GroupShuffleSplit(test_size=0.2) on 'Size'",
+    "cv": "GroupKFold(n_splits=5, shuffle=True) on 'Size' within the training groups",
+    "train_rows": 8200,
+    "test_rows": 2096,
+    "train_groups": 149,
+    "test_groups": 38,
+    "groups_in_both_train_and_test": 0,
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 6630,
+        "val_rows": 1570,
+        "val_groups": 30
+      },
+      {
+        "fold": 2,
+        "train_rows": 6944,
+        "val_rows": 1256,
+        "val_groups": 30
+      },
+      {
+        "fold": 3,
+        "train_rows": 6632,
+        "val_rows": 1568,
+        "val_groups": 30
+      },
+      {
+        "fold": 4,
+        "train_rows": 5764,
+        "val_rows": 2436,
+        "val_groups": 30
+      },
+      {
+        "fold": 5,
+        "train_rows": 6830,
+        "val_rows": 1370,
+        "val_groups": 29
+      }
+    ]
+  },
+  "cv_selected": {
+    "cv_MAE_mean": 5.113,
+    "cv_MAE_std": 0.6028,
+    "cv_RMSE_mean": 7.482,
+    "cv_RMSE_std": 1.0488,
+    "cv_R2_mean": 0.9679,
+    "cv_R2_std": 0.0076,
+    "cv_MAPE_%_mean": 6.7526,
+    "cv_MAPE_%_std": 0.6081
+  },
+  "test": {
+    "MAE": 6.1896,
+    "RMSE": 8.8569,
+    "R2": 0.9636,
+    "MAPE_%": 6.672
+  },
+  "baselines_cv_MAE": {
+    "Baseline: ridge regression": 15.3137,
+    "Baseline: mean (DummyRegressor)": 33.5363
+  },
+  "best_baseline": "Baseline: ridge regression",
+  "skill_vs_best_baseline": 0.6661,
+  "reliable": true,
+  "reliability_rule": "a non-baseline model wins CV, its CV MAE is at least 10% below the best baseline's, and hold-out R2 > 0",
+  "holdout_slices": {
+    "Tyre Type": [
+      {
+        "slice": "Bias",
+        "rows": 468,
+        "MAE": 6.841,
+        "mean_residual": 5.356
+      },
+      {
+        "slice": "Radial",
+        "rows": 1628,
+        "MAE": 6.002,
+        "mean_residual": 1.804
+      }
+    ],
+    "Load %": [
+      {
+        "slice": "(100.0, 150.0]",
+        "rows": 489,
+        "MAE": 7.17,
+        "mean_residual": 2.99
+      },
+      {
+        "slice": "(150.0, 230.0]",
+        "rows": 370,
+        "MAE": 10.61,
+        "mean_residual": 7.218
+      },
+      {
+        "slice": "(29.698999999999998, 80.0]",
+        "rows": 684,
+        "MAE": 4.414,
+        "mean_residual": 1.649
+      },
+      {
+        "slice": "(80.0, 100.0]",
+        "rows": 255,
+        "MAE": 5.449,
+        "mean_residual": 1.672
+      },
+      {
+        "slice": "nan",
+        "rows": 298,
+        "MAE": 3.803,
+        "mean_residual": -0.817
+      }
+    ],
+    "Pressure (PSI)": [
+      {
+        "slice": "(25.0, 35.0]",
+        "rows": 521,
+        "MAE": 5.251,
+        "mean_residual": 2.361
+      },
+      {
+        "slice": "(35.0, 47.0]",
+        "rows": 453,
+        "MAE": 6.73,
+        "mean_residual": 5.011
+      },
+      {
+        "slice": "(47.0, 100.0]",
+        "rows": 511,
+        "MAE": 4.204,
+        "mean_residual": -0.108
+      },
+      {
+        "slice": "(5.999, 25.0]",
+        "rows": 611,
+        "MAE": 8.249,
+        "mean_residual": 3.272
+      }
+    ]
+  },
+  "importance_method": "mean |SHAP| (TreeSHAP) on hold-out rows",
+  "top_features": {
+    "Force (kgf)": 30.954,
+    "Pressure (PSI)": 15.653,
+    "Load %": 3.9991,
+    "Qty of Plies": 0.6074,
+    "Breaker Cord (Denier / Steel construction)": 0.5334,
+    "Turn-up Height Ply1 Q1 (Layout, mm)": 0.4792,
+    "Belt Type": 0.4648,
+    "Ply IP Cord Denier (num)": 0.3884,
+    "Width (mm)": 0.3869,
+    "Construction Turn-up (U)": 0.3857,
+    "LI 1": 0.3846,
+    "Cured Mat Under Bead (Layout, mm)": 0.3835,
+    "Tyre Weight D&D Spec. (kg)": 0.3586,
+    "Tyre OD (mm)": 0.3583,
+    "Bead Width BW (Layout, mm)": 0.3042
+  },
+  "environment": {
+    "python": "3.10.8",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "xgboost": "3.2.0",
+    "shap": "0.49.1"
+  },
+  "source_file": "data/Deflection_Database(Deflection_Data).csv",
+  "rows_used": 10296,
+  "rows_dropped": 0,
+  "excluded_features": {
+    "Row ID": "Row number; carries no tyre or test information.",
+    "Size": "Used as the validation group. As a raw category it cannot generalise to unseen sizes; its parts are already present (Nominal Section Width, Aspect Ratio, Rim Diameter).",
+    "S.L.R. (mm)": "Forbidden by the brief. Also S.L.R. = OD/2 - Deflection on almost every row (data-quality identity checks).",
+    "Radial Stiffness (kgf/mm)": "= Force / Deflection (data-quality identity checks): computed from the target.",
+    "Deflection %": "= Deflection / Sec. Height x 100 (data-quality identity checks): computed from the target.",
+    "Static Load (kgf)": "Not the applied force, varies within one tyre/pressure sweep and often equals that sweep's maximum force, so it encodes the other load steps (data-quality checks). No data dictionary to confirm its meaning.",
+    "Ply IP Cord (Denier)": "Text form of 'Ply IP Cord Denier (num)', which is used instead.",
+    "Ply OP Cord (Denier)": "Text form of 'Ply OP Cord Denier (num)', which is used instead."
+  },
+  "runtime_seconds": 68.5,
+  "assumptions": [
+    "Weight, OD, Width, Sec. Height and hardness are measured on the tyre before the deflection test.",
+    "Force (kgf) is the load applied at each step and is known before the test (it is the test setting).",
+    "Size identifies a design family; tyres sharing a Size may share construction and are kept together."
+  ]
+}

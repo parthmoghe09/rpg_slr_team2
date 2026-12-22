@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CEAT SLR Backend - Metadata and Model Endpoints",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-backend-endpoints.html"
+  },
+  "layout": { "mode": "grid", "origin": [40, 90], "cols": 4, "cellW": 176, "cellH": 64, "gapX": 120, "gapY": 46 },
+  "components": [
+    { "id": "f_features", "type": "frontend", "label": "fetchFeatures", "sublabel": "on rehydrate", "row": 0, "col": 0, "size": [176, 64] },
+    { "id": "e_features", "type": "backend", "label": "GET /api/features", "sublabel": "29 feature defs", "row": 0, "col": 1, "size": [176, 64] },
+    { "id": "s_features", "type": "database", "label": "slr_cleaned.csv", "sublabel": "ranges + first row", "row": 0, "col": 2, "size": [176, 64] },
+    { "id": "r_features", "type": "security", "label": "sample_baseline", "sublabel": "includes slr_mm", "row": 0, "col": 3, "size": [176, 64], "tag": "exposure" },
+
+    { "id": "f_models", "type": "frontend", "label": "fetchModels", "sublabel": "on rehydrate", "row": 1, "col": 0, "size": [176, 64] },
+    { "id": "e_models", "type": "backend", "label": "GET /api/models", "sublabel": "adds servable flag", "row": 1, "col": 1, "size": [176, 64] },
+    { "id": "s_models", "type": "database", "label": "model_registry.json", "sublabel": "12 entries", "row": 1, "col": 2, "size": [176, 64] },
+    { "id": "r_models", "type": "backend", "label": "isSelected", "sublabel": "id == selected id", "row": 1, "col": 3, "size": [176, 64] },
+
+    { "id": "f_select", "type": "frontend", "label": "selectModel", "sublabel": "optimistic", "row": 2, "col": 0, "size": [176, 64] },
+    { "id": "e_select", "type": "backend", "label": "POST /models/select", "sublabel": "{ model_id }", "row": 2, "col": 1, "size": [176, 64] },
+    { "id": "s_select", "type": "security", "label": "SERVABLE_MODEL_IDS", "sublabel": "{ model-tuned-rf }", "row": 2, "col": 2, "size": [176, 64] },
+    { "id": "r_select", "type": "security", "label": "400 rejected", "sublabel": "missing or unservable", "row": 2, "col": 3, "size": [176, 64] },
+
+    { "id": "f_datasets", "type": "frontend", "label": "fetchDatasets", "sublabel": "on rehydrate", "row": 3, "col": 0, "size": [176, 64] },
+    { "id": "e_datasets", "type": "backend", "label": "GET /api/datasets", "sublabel": "3 files", "row": 3, "col": 1, "size": [176, 64] },
+    { "id": "s_datasets", "type": "database", "label": "Raw + processed CSVs", "sublabel": "stats per column", "row": 3, "col": 2, "size": [176, 64] },
+    { "id": "r_datasets", "type": "security", "label": "10 preview rows", "sublabel": "force + SLR to browser", "row": 3, "col": 3, "size": [176, 64], "tag": "exposure" },
+
+    { "id": "f_tele", "type": "frontend", "label": "fetchTelemetry", "sublabel": "dashboard", "row": 4, "col": 0, "size": [176, 64] },
+    { "id": "e_tele", "type": "backend", "label": "GET /api/telemetry", "sublabel": "status summary", "row": 4, "col": 1, "size": [176, 64] },
+    { "id": "s_tele", "type": "database", "label": "Row count + counter", "sublabel": "in-memory counter", "row": 4, "col": 2, "size": [176, 64] },
+    { "id": "r_tele", "type": "backend", "label": "mape_benchmark", "sublabel": "legacy holdout label", "row": 4, "col": 3, "size": [176, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Browser store (ui/lib)", "wraps": ["f_features", "f_models", "f_select", "f_datasets", "f_tele"] },
+    { "kind": "security-group", "label": "FastAPI :8000 (no auth)", "wraps": ["e_features", "e_models", "e_select", "e_datasets", "e_tele"] }
+  ],
+  "connections": [
+    { "id": "c-features", "from": "f_features", "to": "e_features", "label": "GET" },
+    { "id": "s-features", "from": "e_features", "to": "s_features", "label": "read" },
+    { "id": "o-features", "from": "s_features", "to": "r_features", "label": "returns", "variant": "security" },
+    { "id": "c-models", "from": "f_models", "to": "e_models", "label": "GET" },
+    { "id": "s-models", "from": "e_models", "to": "s_models", "label": "read" },
+    { "id": "o-models", "from": "s_models", "to": "r_models", "label": "mark" },
+    { "id": "c-select", "from": "f_select", "to": "e_select", "label": "POST", "variant": "emphasis" },
+    { "id": "s-select", "from": "e_select", "to": "s_select", "label": "check" },
+    { "id": "o-select", "from": "s_select", "to": "r_select", "label": "not in set", "variant": "security" },
+    { "id": "c-datasets", "from": "f_datasets", "to": "e_datasets", "label": "GET" },
+    { "id": "s-datasets", "from": "e_datasets", "to": "s_datasets", "label": "read" },
+    { "id": "o-datasets", "from": "s_datasets", "to": "r_datasets", "label": "returns", "variant": "security" },
+    { "id": "c-tele", "from": "f_tele", "to": "e_tele", "label": "GET" },
+    { "id": "s-tele", "from": "e_tele", "to": "s_tele", "label": "read" },
+    { "id": "o-tele", "from": "s_tele", "to": "r_tele", "label": "format" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Transport", "items": ["Every browser call goes to /api/backend/* and Next.js rewrites it to 127.0.0.1:8000/api/*", "The client catches errors and returns empty data or null"] },
+    { "dot": "emerald", "title": "Selection outcome", "items": ["model-tuned-rf returns 200 and becomes selected_model_id", "Inference always uses the Tuned RF regardless of selection"] },
+    { "dot": "rose", "title": "Unused code and edge cases", "items": ["run_inference_for_record has no call sites", "GET /api/features and /api/datasets return 404 or skip files when CSVs are missing"] }
+  ]
+}

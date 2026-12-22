@@ -1,0 +1,6 @@
+{
+  "features": "base + engineered",
+  "selector": "none",
+  "log_target": false,
+  "rule": "lowest mean CV MAE averaged over ExtraTrees and LightGBM; log target kept only if it lowers that mean"
+}

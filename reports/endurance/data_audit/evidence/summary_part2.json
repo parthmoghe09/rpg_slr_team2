@@ -1,0 +1,319 @@
+{
+  "discrepancy_mechanisms": {
+    "FAIL > 95 h: >10 stages (run-to-failure protocol)": 6,
+    "FAIL > 95 h: failed during a schedule longer than 95 h": 7,
+    "FAIL at exactly 95 h": 6,
+    "PASS < 95 h: ended exactly at a stage boundary (completed a shorter schedule)": 113,
+    "PASS < 95 h: ended part-way through a stage (stopped without recorded failure)": 180
+  },
+  "pass_lt95_boundary_totals": {
+    "87.0": 66,
+    "47.0": 21,
+    "75.0": 16,
+    "55.0": 2,
+    "78.0": 2,
+    "4.0": 1,
+    "52.52": 1,
+    "69.41": 1,
+    "24.0": 1,
+    "67.0": 1,
+    "80.57": 1
+  },
+  "pass_lt95_boundary_patterns": {
+    "7 16 24 8 8 8 8 8": 67,
+    "7 16 24": 21,
+    "7 16 24 28": 18,
+    "7 16 24 8": 3,
+    "4": 1,
+    "7 16 24 8 8 8": 1,
+    "8 16": 1,
+    "7 16 24 20": 1
+  },
+  "pass_lt95_midstage_last_stage_index": {
+    "5": 64,
+    "8": 26,
+    "4": 23,
+    "7": 19,
+    "6": 18,
+    "1": 14,
+    "3": 13,
+    "2": 2,
+    "9": 1
+  },
+  "pass_lt95_midstage_patterns_top": {
+    "24": 3,
+    "48": 2,
+    "7 16 24 28 1.33": 2,
+    "7 16 24 8 8 8 3.36": 2,
+    "7 16 24 8 8 8 3.05": 2,
+    "4 4 4": 2,
+    "7 16 24 8 8 12": 2,
+    "7 16 24 8 1.81": 2,
+    "7 16 24 8 8 1.08": 2,
+    "7 16 24 8 8 8 8 1.56": 2
+  },
+  "pass_lt95_midstage_reconstruction_mismatch": 10,
+  "FAIL_end_boundary_vs_midstage": {
+    "boundary": 7,
+    "mid-stage": 83
+  },
+  "PASS_>=95_end_boundary_vs_midstage": {
+    "boundary": 244,
+    "mid-stage": 205
+  },
+  "FAIL_at_95_details": [
+    {
+      "Row ID": 475,
+      "Size": "320/70R15",
+      "_duration_pattern": "7 16 24 28 20",
+      "Final Stage Load %": 151.13,
+      "OD Growth (%)": -1.0
+    },
+    {
+      "Row ID": 657,
+      "Size": "600/55R26.5",
+      "_duration_pattern": "7 16 24 28 20",
+      "Final Stage Load %": 155.72,
+      "OD Growth (%)": 0.15
+    },
+    {
+      "Row ID": 660,
+      "Size": "340/80R18",
+      "_duration_pattern": "7 16 24 28 20",
+      "Final Stage Load %": 152.81,
+      "OD Growth (%)": 0.3
+    },
+    {
+      "Row ID": 692,
+      "Size": "850/50R30.5",
+      "_duration_pattern": "7 16 24 28 20",
+      "Final Stage Load %": 135.16,
+      "OD Growth (%)": NaN
+    },
+    {
+      "Row ID": 702,
+      "Size": "365/70R18",
+      "_duration_pattern": "7 16 24 28 20",
+      "Final Stage Load %": 152.53,
+      "OD Growth (%)": 0.31
+    },
+    {
+      "Row ID": 722,
+      "Size": "240/70R16",
+      "_duration_pattern": "2 8 8 77",
+      "Final Stage Load %": 160.0,
+      "OD Growth (%)": NaN
+    }
+  ],
+  "run_to_failure_like_protocol": {
+    "tests": 64,
+    "FAIL": 45,
+    "PASS": 19,
+    "stages_recorded_median": 10.0,
+    "truncated_>10_stages": 32,
+    "total_duration_range": [
+      7.0,
+      152.0
+    ],
+    "load_patterns_top": {
+      "100 130 120 120 120 120 120 120 120 120": 28,
+      "100 130 120 120 120": 9,
+      "100 130 120 120": 4,
+      "100 130 120 130 120 120 120 120 120 120": 3
+    }
+  },
+  "final_stage_load_pct_mismatch_rows": [
+    {
+      "Row ID": 70,
+      "Size": "340/85R24",
+      "Final Stage Load %": 133.39,
+      "last_recorded_load_pct": 132.39,
+      "stages_recorded": 4
+    },
+    {
+      "Row ID": 75,
+      "Size": "380/85R28",
+      "Final Stage Load %": 155.4,
+      "last_recorded_load_pct": 155.39,
+      "stages_recorded": 6
+    },
+    {
+      "Row ID": 78,
+      "Size": "460/85R38",
+      "Final Stage Load %": 114.1,
+      "last_recorded_load_pct": 114.12,
+      "stages_recorded": 3
+    },
+    {
+      "Row ID": 89,
+      "Size": "420/85R28",
+      "Final Stage Load %": 155.4,
+      "last_recorded_load_pct": 155.39,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 137,
+      "Size": "210/95R32",
+      "Final Stage Load %": 132.2,
+      "last_recorded_load_pct": 132.0,
+      "stages_recorded": 8
+    },
+    {
+      "Row ID": 139,
+      "Size": "600/65R28",
+      "Final Stage Load %": 133.6,
+      "last_recorded_load_pct": 133.2,
+      "stages_recorded": 8
+    },
+    {
+      "Row ID": 185,
+      "Size": "650/75R32",
+      "Final Stage Load %": 158.2,
+      "last_recorded_load_pct": 158.21,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 193,
+      "Size": "320/90R50",
+      "Final Stage Load %": 158.2,
+      "last_recorded_load_pct": 158.21,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 279,
+      "Size": "320/70R20",
+      "Final Stage Load %": 152.6,
+      "last_recorded_load_pct": 152.61,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 320,
+      "Size": "710/75R42",
+      "Final Stage Load %": 49.4,
+      "last_recorded_load_pct": 49.44,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 363,
+      "Size": "210/95R36",
+      "Final Stage Load %": 154.0,
+      "last_recorded_load_pct": 154.02,
+      "stages_recorded": 8
+    },
+    {
+      "Row ID": 463,
+      "Size": "360/70R20",
+      "Final Stage Load %": 152.6,
+      "last_recorded_load_pct": 152.57,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 537,
+      "Size": "420/70R28",
+      "Final Stage Load %": 155.4,
+      "last_recorded_load_pct": 155.39,
+      "stages_recorded": 5
+    },
+    {
+      "Row ID": 541,
+      "Size": "620/75R30",
+      "Final Stage Load %": 135.5,
+      "last_recorded_load_pct": 135.54,
+      "stages_recorded": 4
+    },
+    {
+      "Row ID": 637,
+      "Size": "750/60R30.5",
+      "Final Stage Load %": 0.0,
+      "last_recorded_load_pct": 114.01,
+      "stages_recorded": 3
+    },
+    {
+      "Row ID": 768,
+      "Size": "480/70R24",
+      "Final Stage Load %": 155.4,
+      "last_recorded_load_pct": 155.38,
+      "stages_recorded": 6
+    }
+  ],
+  "total_distance_mismatch": {
+    "tests": 137,
+    "of_which_truncated": 34,
+    "examples": [
+      {
+        "Row ID": 71,
+        "Total Distance (km)": 1687.0,
+        "Total Duration (hrs)": 84.24,
+        "recon_km": 1684.8
+      },
+      {
+        "Row ID": 78,
+        "Total Distance (km)": 883.9,
+        "Total Duration (hrs)": 44.1,
+        "recon_km": 882.0
+      },
+      {
+        "Row ID": 92,
+        "Total Distance (km)": 81.7,
+        "Total Duration (hrs)": 4.0,
+        "recon_km": 80.0
+      },
+      {
+        "Row ID": 96,
+        "Total Distance (km)": 2708.9,
+        "Total Duration (hrs)": 86.31,
+        "recon_km": 2695.15
+      },
+      {
+        "Row ID": 103,
+        "Total Distance (km)": 1882.7,
+        "Total Duration (hrs)": 72.52,
+        "recon_km": 1863.6
+      },
+      {
+        "Row ID": 104,
+        "Total Distance (km)": 2215.0,
+        "Total Duration (hrs)": 78.5,
+        "recon_km": 2192.5
+      },
+      {
+        "Row ID": 105,
+        "Total Distance (km)": 2260.1,
+        "Total Duration (hrs)": 79.37,
+        "recon_km": 2244.05
+      },
+      {
+        "Row ID": 106,
+        "Total Distance (km)": 1953.2,
+        "Total Duration (hrs)": 74.05,
+        "recon_km": 1947.75
+      }
+    ]
+  },
+  "stage1_failures": [
+    {
+      "Row ID": 61,
+      "Size": "710/45-26.5",
+      "Total Duration (hrs)": 27.94,
+      "Stages Recorded": 1
+    }
+  ],
+  "od_growth_presence": {
+    "PASS": 511,
+    "FAIL": 7
+  },
+  "blank_results": [
+    {
+      "Row ID": 401,
+      "Size": "380/55R16.5",
+      "Total Duration (hrs)": 41.04,
+      "_duration_pattern": "7 16 18.04"
+    },
+    {
+      "Row ID": 558,
+      "Size": "600/55R26.5",
+      "Total Duration (hrs)": 74.58,
+      "_duration_pattern": "7 16 24 8 8 8 3.58"
+    }
+  ]
+}

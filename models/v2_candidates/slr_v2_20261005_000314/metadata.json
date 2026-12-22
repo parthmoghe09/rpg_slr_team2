@@ -1,0 +1,130 @@
+{
+  "run_id": "slr_v2_20261005_000314",
+  "status": "Candidate - pending approval (not served)",
+  "selection": {
+    "finalist": "S|et|F3|T2",
+    "kind": "single",
+    "rule": "(fixed before running): lowest repeated-CV MAPE; candidates whose paired fold\ndifference to the best is within 1 SD of that paired difference are 'tied'; among tied candidates\npick the simplest (single untuned < single tuned < stack), tie-break by lower fold-SD.",
+    "best_by_mean": "T|et|F3|T2",
+    "model": "et",
+    "fs": "F3",
+    "target": "T2",
+    "params": {}
+  },
+  "training_variant": "all_rows",
+  "input_columns": [
+    "outer_dia_(mm)",
+    "section_width_(mm)",
+    "nsd_(mm)",
+    "std._inflation_pressure_(dim._report)_psi",
+    "tread_width_(mm)",
+    "tread_development",
+    "shoulder_dia_(mm)",
+    "qty_plies",
+    "qty_breakers",
+    "rim_width",
+    "rim_height",
+    "ply_epi_numeric",
+    "unloaded_radius",
+    "od_section_width_ratio",
+    "tread_width_section_width_ratio",
+    "shoulder_dia_od_ratio",
+    "rim_width_section_width_ratio",
+    "rim_height_od_ratio",
+    "tread_development_od_ratio",
+    "nsd_tread_width_ratio",
+    "nsd_section_width_ratio",
+    "nsd_od_ratio",
+    "ply_reinforcement_index",
+    "breaker_to_ply_ratio",
+    "load_percent",
+    "pressure_psi",
+    "nominal_width_mm",
+    "aspect_series",
+    "nominal_rim_dia_in",
+    "rim_dia_mm",
+    "section_height_mm",
+    "measured_aspect_ratio",
+    "relative_inflation",
+    "cord_dtex",
+    "carcass_strength_index",
+    "ply_material",
+    "rim_code",
+    "flexion_class",
+    "construction"
+  ],
+  "feature_engineering": "src/feature_engineering_pipeline.py::apply_feature_engineering_v2_df / engineer_features_v2_for_input",
+  "target_transform": "(R0-SLR)/H, H=(OD-25.4*rim_height)/2",
+  "excluded_from_predictors": [
+    "force_kgf",
+    "deflection_test_pressure_psi",
+    "match",
+    "tyre",
+    "slr_mm",
+    "qa_*",
+    "radial_stiffness",
+    "deflection",
+    "additional-parameter workbook fields"
+  ],
+  "metrics": {
+    "cv": {
+      "mean": 2.039280085338383,
+      "std": 0.38539887082605645
+    },
+    "new_holdout": {
+      "full": {
+        "mape": 2.149370478473092,
+        "mae": 12.329135562619705,
+        "rmse": 18.845569587975895,
+        "r2": 0.9857175601490735,
+        "n": 599
+      },
+      "consistent_load_subset": {
+        "mape": 2.0396431945043467,
+        "mae": 11.554557425898965,
+        "rmse": 17.757549493634087,
+        "r2": 0.9876539212084964,
+        "n": 575
+      },
+      "in_domain": {
+        "mape": 2.182854601561962,
+        "mae": 12.548906376518781,
+        "rmse": 19.137449798132973,
+        "r2": 0.9856396852716218,
+        "n": 578
+      },
+      "ood": {
+        "mape": 1.2277598525032372,
+        "mae": 6.2802055419689395,
+        "rmse": 7.071987541357373,
+        "r2": 0.9583959784001577,
+        "n": 21
+      },
+      "group": {
+        "group_mape_median": 1.9652344731194245,
+        "group_mape_p90": 3.8787569142540708,
+        "group_mape_max": 7.044662443879145,
+        "n_groups": 23
+      }
+    }
+  },
+  "split_sha256": "afeaba4561b903e17417b5367c1d041ecab5bf00b0d53ae05497ce88cab74994",
+  "qa_rule_sha256": "cca948eed3b0e7d58bff5fef5f7f20660b1c36a29232485a48fabd3c1df0cc76",
+  "data_sha256": {
+    "slr_cleaned.csv": "ad94635e23be2e07fb6e8f6e4eafae94c95879319e8a45342fe49e5364cb580e"
+  },
+  "trained_rows": 2502,
+  "random_seed": 42,
+  "git_head": "249165b2a25c34780316bb442d6a1a4be83bb0de",
+  "git_dirty": true,
+  "environment": {
+    "python": "3.10.8",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "shap": "0.49.1"
+  }
+}

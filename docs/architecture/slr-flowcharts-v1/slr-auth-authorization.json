@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CEAT SLR - Authentication and Authorization Architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "documentation/archify/slr-flowcharts-v1/slr-auth-authorization.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Browser Client & UI"
+        },
+        "cloud": {
+          "label": "Next.js Web Server (:3000)"
+        },
+        "backend": {
+          "label": "FastAPI Application Service (:8000)"
+        },
+        "security": {
+          "label": "Security Enforcement & RBAC"
+        },
+        "database": {
+          "label": "SQLite Store (instance/slr_app.sqlite3)"
+        },
+        "external": {
+          "label": "External Identity & Actor"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      40,
+      90
+    ],
+    "cols": 5,
+    "cellW": 146,
+    "cellH": 64,
+    "gapX": 135,
+    "gapY": 95
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Engineer Browser",
+      "sublabel": "User / Admin / Master",
+      "tag": "Cookie Jar",
+      "row": 0,
+      "col": 0,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "ui_guard",
+      "type": "frontend",
+      "label": "Next.js UI & Guard",
+      "sublabel": "RoleGuard client router",
+      "tag": "React 19",
+      "row": 0,
+      "col": 1,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Next.js Proxy / Server",
+      "sublabel": "proxy.ts & rewrite /api",
+      "tag": ":3000",
+      "row": 0,
+      "col": 2,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "guards",
+      "type": "security",
+      "label": "Request Guards",
+      "sublabel": "CORS, CSRF, 1MB limit",
+      "tag": "Middleware",
+      "row": 0,
+      "col": 3,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "endpoints",
+      "type": "backend",
+      "label": "Protected Endpoints",
+      "sublabel": "User / Admin / Master APIs",
+      "tag": ":8000",
+      "row": 0,
+      "col": 4,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "next_entra",
+      "type": "cloud",
+      "label": "Entra OIDC Controller",
+      "sublabel": "PKCE S256, redeem, JWKS",
+      "tag": "lib/auth/entra.ts",
+      "row": 1,
+      "col": 0,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "next_auth",
+      "type": "cloud",
+      "label": "Next.js Demo Auth",
+      "sublabel": "POST /api/auth/demo",
+      "tag": "timingSafeEqual",
+      "row": 1,
+      "col": 1,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "db_revocations",
+      "type": "database",
+      "label": "Revocation Store",
+      "sublabel": "revoked_sessions (jti)",
+      "tag": "SQLite Table",
+      "row": 1,
+      "col": 2,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "session_mgr",
+      "type": "security",
+      "label": "Session Verifier",
+      "sublabel": "HS256 secret, jti, exp",
+      "tag": "src/api/auth.py",
+      "row": 1,
+      "col": 3,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "entra",
+      "type": "external",
+      "label": "Microsoft Entra ID",
+      "sublabel": "Single-tenant OIDC IdP",
+      "tag": "Azure AD",
+      "row": 2,
+      "col": 0,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "rbac_enforcer",
+      "type": "security",
+      "label": "Tier Authority & RBAC",
+      "sublabel": "User < Admin < Master",
+      "tag": "require_role()",
+      "row": 2,
+      "col": 3,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "db_accounts",
+      "type": "database",
+      "label": "Identity Directory",
+      "sublabel": "accounts (tier, status)",
+      "tag": "SQLite Table",
+      "row": 2,
+      "col": 4,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "admin_cli",
+      "type": "backend",
+      "label": "Break-Glass Admin CLI",
+      "sublabel": "python -m src.api.admin_cli",
+      "tag": "server-cli",
+      "row": 3,
+      "col": 3,
+      "size": [
+        146,
+        64
+      ]
+    },
+    {
+      "id": "db_audit",
+      "type": "database",
+      "label": "Security Audit Log",
+      "sublabel": "tier_audit (ts, actor, diff)",
+      "tag": "SQLite Table",
+      "row": 3,
+      "col": 4,
+      "size": [
+        146,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Client Tier (Browser)",
+      "wraps": [
+        "users",
+        "ui_guard"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Next.js Web Server (:3000)",
+      "wraps": [
+        "proxy",
+        "next_auth",
+        "next_entra"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "FastAPI Application Service (:8000)",
+      "wraps": [
+        "guards",
+        "endpoints",
+        "session_mgr",
+        "rbac_enforcer",
+        "admin_cli"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Persistent Application Database (SQLite WAL)",
+      "wraps": [
+        "db_revocations",
+        "db_accounts",
+        "db_audit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-user-ui",
+      "from": "users",
+      "to": "ui_guard",
+      "label": "User interaction",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-ui-proxy",
+      "from": "ui_guard",
+      "to": "proxy",
+      "label": "UI fetch /api",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-proxy-guards",
+      "from": "proxy",
+      "to": "guards",
+      "label": "Proxy forward",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-guards-endpoints",
+      "from": "guards",
+      "to": "endpoints",
+      "label": "Pass request",
+      "variant": "default"
+    },
+    {
+      "id": "c-ui-demo",
+      "from": "ui_guard",
+      "to": "next_auth",
+      "label": "Demo credentials",
+      "variant": "default"
+    },
+    {
+      "id": "c-ui-entra",
+      "from": "ui_guard",
+      "to": "next_entra",
+      "label": "SSO sign-in",
+      "variant": "default"
+    },
+    {
+      "id": "c-entra-sso",
+      "from": "next_entra",
+      "to": "entra",
+      "label": "OIDC PKCE flow",
+      "variant": "security"
+    },
+    {
+      "id": "c-guards-session",
+      "from": "guards",
+      "to": "session_mgr",
+      "label": "Verify slr_session",
+      "variant": "security"
+    },
+    {
+      "id": "c-session-revocations",
+      "from": "session_mgr",
+      "to": "db_revocations",
+      "label": "Check revoked jti",
+      "variant": "security"
+    },
+    {
+      "id": "c-session-rbac",
+      "from": "session_mgr",
+      "to": "rbac_enforcer",
+      "label": "Pass identity",
+      "variant": "security"
+    },
+    {
+      "id": "c-rbac-accounts",
+      "from": "rbac_enforcer",
+      "to": "db_accounts",
+      "label": "Read active tier",
+      "variant": "security"
+    },
+    {
+      "id": "c-endpoints-accounts",
+      "from": "endpoints",
+      "to": "db_accounts",
+      "label": "Update tier/status",
+      "variant": "default"
+    },
+    {
+      "id": "c-accounts-audit",
+      "from": "db_accounts",
+      "to": "db_audit",
+      "label": "Log tier changes",
+      "variant": "default"
+    },
+    {
+      "id": "c-admin-accounts",
+      "from": "admin_cli",
+      "to": "db_accounts",
+      "label": "Direct tier change",
+      "variant": "security"
+    },
+    {
+      "id": "c-admin-audit",
+      "from": "admin_cli",
+      "to": "db_audit",
+      "label": "Log CLI action",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Role Hierarchy & Access Gates",
+      "items": [
+        "User (rank 0): /api/features, /api/predict, /api/what-if, /api/models, /api/telemetry, /api/me",
+        "Admin (rank 1): Inherits User + /api/models/select, /api/datasets",
+        "Master Admin (rank 2): Inherits Admin + /api/accounts, /api/accounts/audit, /api/accounts/{id}/tier, /api/accounts/{id}/status",
+        "Server-side enforcement: Role claims in session tokens or client state are NEVER trusted; tier is resolved from SQLite on every request"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Session Lifecycle & Revocation",
+      "items": [
+        "Issuance: HS256 JWT cookie slr_session signed with SLR_SESSION_SECRET (>=32 bytes)",
+        "Cookie attributes: HttpOnly, SameSite=Lax, Secure in production, path=/, default TTL=8h (28,800s)",
+        "Payload: sub (account ID), username, name, role, provider, iat, exp, jti (unique UUID)",
+        "Per-session revocation: POST /api/session/logout persists jti into revoked_sessions SQLite table",
+        "Global revocation: invalidate_sessions() increments tokens_valid_after; all older tokens rejected"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Microsoft Entra ID (OIDC / PKCE)",
+      "items": [
+        "Confidential client authorization code flow with PKCE (RFC 7636 S256 challenge)",
+        "Ephemeral state, nonce, and PKCE verifier stored in signed HS256 slr_oidc cookie (10m TTL)",
+        "Single-tenant security: Rejects 'common', 'organizations', and 'consumers' multi-tenant authorities",
+        "Access gate: hasRequiredAppRole() verifies ENTRA_REQUIRED_APP_ROLE or ENTRA_ASSIGNMENT_REQUIRED_CONFIRMED",
+        "ID Token validation: RS256 signature checked against Microsoft JWKS endpoint, strict issuer, audience, tenant & nonce verification"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Identity Directory & Audit Logging",
+      "items": [
+        "Database: SQLite with WAL mode (instance/slr_app.sqlite3, schema user_version=3)",
+        "Seed accounts: demo:user.rpg (user), demo:admin.rpg (admin), demo:master.rpg (master)",
+        "First-time SSO provisioning: New Entra accounts provisioned as 'user' unless listed in SLR_BOOTSTRAP_MASTER_ENTRA_OIDS",
+        "Immutable audit log: tier_audit records timestamp, actor_id, actor_name, target_id, target_name, action, previous_value, new_value",
+        "Last active Master Admin protection: Refuses demotion or revocation of the last active Master Admin (HTTP 409)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Defense in Depth & Request Guards",
+      "items": [
+        "CORS: Explicit origin allowlist (SLR_ALLOWED_ORIGINS) with credentials support",
+        "CSRF protection: State-changing HTTP methods verify Origin header and reject Sec-Fetch-Site: cross-site",
+        "Content-Type enforcement: Mutating requests require application/json",
+        "Payload ceiling: Maximum body size capped at 1,000,000 bytes (HTTP 413)",
+        "Fail-closed auth: Unconfigured SLR_SESSION_SECRET returns HTTP 503 instead of bypassing security"
+      ]
+    }
+  ]
+}
