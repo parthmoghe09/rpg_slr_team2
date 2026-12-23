@@ -43,8 +43,8 @@ You need:
 - `ceat-assets.zip` from the project owner. It holds CEAT's data and the trained models, which are confidential and not stored on GitHub
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/parthmoghe09/rpg_slr_team2.git
+cd rpg_slr_team2
 # put ceat-assets.zip in this folder
 python setup_project.py
 python run.py
